@@ -198,7 +198,7 @@ a { color: inherit; }
 /* ---- Router views ---- */
 .route-view { display: none; }
 .route-view.active { display: block; animation: fadeUp .38s ease; }
-@keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes fadeUp { from { transform: translateY(4px); } to { transform: none; } } /* no opacity ramp: text must be fully readable at first paint */
 
 /* ---- Sections ---- */
 .sec { padding: 76px 0; border-top: 1px solid var(--line); }
@@ -720,6 +720,9 @@ button.chip { appearance: none; font: inherit; }
 .article .abody { font-size: 16.5px; color: var(--body); line-height: 1.9; }
 .article .abody p { margin-bottom: 20px; }
 .article .abody h2 { font-family: var(--disp); font-weight: 700; letter-spacing: -0.02em; color: var(--ink); font-size: 23px; margin: 34px 0 12px; }
+.article .abody h3 { font-family: var(--disp); font-weight: 700; color: var(--ink); font-size: 19px; margin: 26px 0 10px; }
+.article .abody ul, .article .abody ol { margin: 0 0 20px 22px; }
+.article .abody li { margin-bottom: 8px; }
 .cta-sticky {
   position: sticky; bottom: 16px;
   background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--gold);
@@ -896,7 +899,7 @@ button.chip { appearance: none; font: inherit; }
       <a href="/how-it-works" class="nl">How It Works</a>
       <a href="/for-agents" class="nl">For Agents</a>
       <a href="/about" class="nl">About</a>
-      <label class="lang-sel"><span class="sr-only">Language</span><select id="langSelect" aria-label="Language"><option selected>English</option><option disabled>Hindi &mdash; coming soon</option><option disabled>More languages &mdash; coming soon</option></select></label>
+      <label class="lang-sel"><span class="sr-only">Language</span><select id="langSelect" aria-label="Language: English; more languages coming soon" title="More languages coming soon"><option selected>English &middot; more languages coming soon</option><option disabled>Hindi &mdash; coming soon</option><option disabled>More languages &mdash; coming soon</option></select></label>
       <a href="/survey" class="btn btn-dark btn-sm">Rate your agent &mdash; 3 min</a>
     </div>
   </div>
@@ -1059,8 +1062,8 @@ button.chip { appearance: none; font: inherit; }
       <div class="kicker">Guides</div>
       <h2>Read before you sign</h2>
       <div class="grid3">
-        <article class="card card-hover pcard"><h3>How to check if a study abroad agent is genuine</h3><p>The checks that separate a real consultant from a sales operation.</p><a class="view-link" href="/blog">Read the guide</a></article>
-        <article class="card card-hover pcard"><h3>Hidden fees: what agents don't put in writing</h3><p>Processing, documentation, service charges &mdash; and how to pin the total down.</p><a class="view-link" href="/blog">Read the guide</a></article>
+        <article class="card card-hover pcard"><h3>How to check if a study abroad agent is genuine</h3><p>The checks that separate a real consultant from a sales operation.</p><a class="view-link" href="/blog-how-to-check-study-abroad-agent-genuine.html">Read the guide</a></article>
+        <article class="card card-hover pcard"><h3>Hidden fees: what agents don't put in writing</h3><p>Processing, documentation, service charges &mdash; and how to pin the total down.</p><a class="view-link" href="/safety-checklist">Use the safety checklist</a></article>
         <article class="card card-hover pcard"><h3>Visa support vs visa success</h3><p>Why we rate preparation quality, not embassy decisions.</p><a class="view-link" href="/how-it-works">How scores work</a></article>
       </div>
     </div>
@@ -1281,7 +1284,7 @@ button.chip { appearance: none; font: inherit; }
       <p class="small"><b>Know someone else who used an agent?</b> Send them this link &mdash; every verified review protects the next family.</p>
       <div class="srv-nav srv-nav-split">
         <a class="btn btn-dark" id="srvShareWa" target="_blank" rel="noopener" href="https://wa.me/?text=I%20just%20rated%20my%20study%20abroad%20agent%20anonymously%20on%20StudyScore%20%E2%80%94%20India%27s%20first%20independent%20agent%20rating.%20Takes%203%20minutes%3A%20https%3A%2F%2Fstudyscore.in%2Fsurvey">Share on WhatsApp</a>
-        <a class="btn btn-line" href="./studyscore-playbook-2026.pdf" download>Free Safety Playbook (PDF)</a>
+        <a class="btn btn-line" href="/studyscore-playbook-2026.pdf" download>Free Safety Playbook (PDF)</a>
       </div>
       <p class="fineprint">The Safety Playbook is the 10 checks to run before you pay any agent &mdash; keep it, or forward it to a junior who is choosing now.</p>
     </section>
@@ -1759,7 +1762,7 @@ function sandboxInsert(table, row) {
 var CONTACT_EMAIL = "pradeep@studyscore.in";
 var CRM_BASE_URL  = "";     /* absolute origin of your CRM for the profile lead form */
 var DOC_BUCKET    = "verification-vault";   /* PRIVATE storage bucket for document proofs */
-var PLAYBOOK_URL  = "studyscore-playbook-2026.pdf";   /* lead-magnet PDF: commit this file
+var PLAYBOOK_URL  = "/studyscore-playbook-2026.pdf";   /* lead-magnet PDF: commit this file
                                next to index.html in the GitHub Pages repo */
 
 var DEMO_MODE     = false; /* LIVE MODE: real database records only. Flip to true
@@ -2363,7 +2366,7 @@ function renderProfile(citySlug, agentSlug) {
           '<div class="card lm-card">' +
             '<h3>Free Safety Playbook</h3>' +
             '<p class="lm-copy">The 2026 Study Abroad Safety Playbook &mdash; 10 checks before you pay any agent. This profile is unclaimed, so StudyScore does not route messages to ' + esc(a.name) + '.</p>' +
-            '<p style="margin-top:14px;"><a href="./' + PLAYBOOK_URL + '" download="' + PLAYBOOK_URL + '" class="btn btn-dark btn-sm">Download the free playbook</a></p>' +
+            '<p style="margin-top:14px;"><a href="' + PLAYBOOK_URL + '" download="studyscore-playbook-2026.pdf" class="btn btn-dark btn-sm">Download the free playbook</a></p>' +
           '</div>' +
         '</aside>' +
       '</div>';
@@ -3150,7 +3153,7 @@ function submitLeadMagnet(form, sourcePage) {
       '<div class="lm-success" role="status">' +
         '<div class="lms-title">Your playbook is ready.</div>' +
         '<p>Your copy of the 2026 Study Abroad Safety Playbook is ready for download.</p>' +
-        '<a href="./' + PLAYBOOK_URL + '" download="' + PLAYBOOK_URL + '" class="btn btn-dark">&#128229; Download Playbook PDF Instantly</a>' +
+        '<a href="' + PLAYBOOK_URL + '" download="studyscore-playbook-2026.pdf" class="btn btn-dark">&#128229; Download Playbook PDF Instantly</a>' +
       '</div>';
     if (card) {
       card.innerHTML = '<h3>' + esc(leadMagnetHeading(form.getAttribute("data-agency") || "")) + '</h3>' + successHtml;
@@ -3201,14 +3204,31 @@ function blogDate(iso) {
   try { return new Date(iso).toLocaleDateString("en-IN", { year: "numeric", month: "short", day: "numeric" }); }
   catch (e) { return ""; }
 }
+function blogInline(s) {
+  return esc(s)
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener nofollow">$1</a>')
+    .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+    .replace(/__([^_]+)__/g, "<strong>$1</strong>")
+    .replace(/(^|[^*])\*([^*\n]+)\*/g, "$1<em>$2</em>")
+    .replace(/`([^`]+)`/g, "<code>$1</code>");
+}
 function blogParagraphs(txt) {
-  var blocks = String(txt || "").split(/\n{2,}/);
-  return blocks.map(function (b) {
-    var t = b.trim();
-    if (!t) return "";
-    if (t.indexOf("## ") === 0) return "<h2>" + esc(t.slice(3)) + "</h2>";
-    return "<p>" + esc(t).replace(/\n/g, "<br>") + "</p>";
-  }).join("");
+  var lines = String(txt || "").replace(/\r\n?/g, "\n").split("\n");
+  var out = [], para = [], list = null;
+  function flushPara() { if (para.length) { out.push("<p>" + para.map(blogInline).join("<br>") + "</p>"); para = []; } }
+  function flushList() { if (list) { out.push("<" + list.tag + ">" + list.items.map(function (i) { return "<li>" + blogInline(i) + "</li>"; }).join("") + "</" + list.tag + ">"); list = null; } }
+  lines.forEach(function (raw) {
+    var line = raw.trim(), m;
+    if (!line) { flushPara(); flushList(); return; }
+    if ((m = line.match(/^(#{1,6})\s+(.*)$/))) { flushPara(); flushList(); var tag = m[1].length <= 2 ? "h2" : "h3"; out.push("<" + tag + ">" + blogInline(m[2].replace(/\s+#+$/, "")) + "</" + tag + ">"); return; }
+    if (/^(-{3,}|\*{3,}|_{3,})$/.test(line)) { flushPara(); flushList(); out.push("<hr>"); return; }
+    if ((m = line.match(/^[-*+]\s+(.*)$/))) { flushPara(); if (!list || list.tag !== "ul") { flushList(); list = { tag: "ul", items: [] }; } list.items.push(m[1]); return; }
+    if ((m = line.match(/^\d+[.)]\s+(.*)$/))) { flushPara(); if (!list || list.tag !== "ol") { flushList(); list = { tag: "ol", items: [] }; } list.items.push(m[1]); return; }
+    if ((m = line.match(/^>\s?(.*)$/))) { flushPara(); flushList(); out.push("<blockquote><p>" + blogInline(m[1]) + "</p></blockquote>"); return; }
+    flushList(); para.push(line);
+  });
+  flushPara(); flushList();
+  return out.join("");
 }
 function blogCard(b) {
   if (!b || !b.slug) return "";
@@ -3352,11 +3372,22 @@ function reserveEventSeat(eventName) {
 }
 
 /* ------------------------------ Router ------------------------------ */
-var VIEWS = ["view-home", "view-agents", "view-profile", "view-survey", "view-blog-list", "view-blog-single", "view-events", "view-privacy", "view-terms"];
 function activate(id) {
-  VIEWS.forEach(function (v) {
-    var el = document.getElementById(v);
-    if (el) el.classList.toggle("active", v === id);
+  /* Query the DOM, never a hand-maintained list: a stale list left
+     Sprint 3 views (methodology/about/for-agents/faq/independence/
+     safety/city) stacked under the previous view, so links appeared
+     broken. Every <main> carries .route-view. */
+  var target = document.getElementById(id);
+  if (!target || !target.classList.contains("route-view")) {
+    target = document.getElementById("view-home");
+  }
+  document.querySelectorAll(".route-view").forEach(function (el) {
+    el.classList.toggle("active", el === target);
+  });
+}
+function closeAllModals() {
+  document.querySelectorAll(".modal-ov.open").forEach(function (el) {
+    el.classList.remove("open");
   });
 }
 /* ---------------- Clean-URL routing (Sprint 3, SS-13) ----------------
@@ -3439,27 +3470,39 @@ function navigate(path) {
   if (path !== location.pathname + location.search) history.pushState(null, "", path);
   router();
 }
+function cityLabel(slug, rawCity) {
+  var s = String(slug || "").trim().toLowerCase();
+  if (s === "national") return "India-wide";
+  var raw = String(rawCity == null ? "" : rawCity).trim();
+  if (raw && raw.toLowerCase() !== "null" && raw.toLowerCase() !== "undefined") return raw;
+  if (!s || s === "other") return "India";
+  return s.replace(/-/g, " ").replace(/\b\w/g, function (c) { return c.toUpperCase(); });
+}
 function renderCity(citySlug) {
   var grid = document.getElementById("cityGrid");
   grid.innerHTML = '<div class="loading">Loading agents&hellip;</div>';
   loadData(false).then(function (data) {
     var list = data.agents.filter(function (a) { return a.city_slug === citySlug; });
-    var city = list.length ? list[0].city : citySlug.replace(/-/g, " ").replace(/\b\w/g, function (c) { return c.toUpperCase(); });
-    document.getElementById("cityTitle").textContent = "Study abroad agents in " + city;
-    setMeta("Study Abroad Agents in " + city + " — Verified Student Reviews | StudyScore",
-      "Check study abroad agents in " + city + " before you sign. Verified anonymous student reviews, no paid placements. Early scores publish at 10 verified reviews.",
+    var city = cityLabel(citySlug, list.length ? list[0].city : "");
+    var national = String(citySlug || "").toLowerCase() === "national";
+    document.getElementById("cityTitle").textContent = national
+      ? "National study abroad agents in India" : "Study abroad agents in " + city;
+    setMeta((national ? "National Study Abroad Agents in India" : "Study Abroad Agents in " + city) + " — Verified Student Reviews | StudyScore",
+      "Check " + (national ? "national study abroad agents in India" : "study abroad agents in " + city) + " before you sign. Verified anonymous student reviews, no paid placements. Early scores publish at 10 verified reviews.",
       "/agents/" + citySlug);
     var scores = computeScores(data.surveys);
     document.getElementById("cityCount").textContent = list.length +
-      (list.length === 1 ? " agent listed in " : " agents listed in ") + city +
+      (national ? (list.length === 1 ? " national agent listed" : " national agents listed")
+                : (list.length === 1 ? " agent listed in " : " agents listed in ") + city) +
       " \u00b7 Early scores publish at " + DISPLAY_FLOOR + " verified reviews per agent";
     grid.innerHTML = list.length
       ? list.map(function (a) { return agentCard(a, scores, 0, data.demo); }).join("")
-      : '<div class="dir-empty">No agencies listed in ' + esc(city) + ' yet. <a href="/agents">Browse the full directory</a> or <a href="/survey">rate your agent</a>.</div>';
+      : '<div class="dir-empty">No agencies listed ' + (national ? 'nationally' : 'in ' + esc(city)) + ' yet. <a href="/agents">Browse the full directory</a> or <a href="/survey">rate your agent</a>.</div>';
     injectSchema(directorySchemaLD(list));
   });
 }
 function router() {
+  closeAllModals();
   normaliseLegacyHash();
   var query = parseQuery(location.search);
   var parts = location.pathname.split("/").filter(function (p) { return p.length; })
@@ -3571,7 +3614,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (board) {
       var byCity = {};
       (data.agents || []).forEach(function (a) {
-        var slug = a.city_slug || "other", name = a.city || slug;
+        var slug = a.city_slug || "other", name = cityLabel(slug, a.city);
         if (!byCity[slug]) byCity[slug] = { name: name, slug: slug, n: 0, reviews: 0 };
         byCity[slug].n += 1;
       });
