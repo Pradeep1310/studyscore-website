@@ -1,5 +1,5 @@
 -- Score notify-me ("Be the first to know your agent's score").
--- NOT applied live yet; frontend stages honestly until this runs.
+-- Applied live 2026-12-17 (Supabase); frontend inserts directly.
 create table if not exists public.score_notifications (
   id uuid primary key default gen_random_uuid(),
   agent_name text not null,
