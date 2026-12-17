@@ -1329,6 +1329,28 @@ body.modal-open{overflow:hidden}
   .chk-actions,.sticky-actions,.nav,.footer{display:none!important}
   .chk-row{break-inside:avoid}
 }
+
+/* ===== Test-fix pass (functional, design locked) ===== */
+.hp{position:absolute!important;width:1px!important;height:1px!important;left:-9999px!important;top:auto!important;opacity:0!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;pointer-events:none!important}
+.fstatus.err{color:var(--color-risk)!important}
+.modal{max-height:calc(100dvh - 48px);overflow-y:auto;position:relative}
+.modal-close{position:sticky;top:0;float:right;width:44px;height:44px;border:1px solid var(--color-border-strong);background:#fff;border-radius:8px;font-size:20px;line-height:1;cursor:pointer;color:var(--color-text-strong);z-index:2}
+.btn-dark,.btn-dark:visited{color:#fff!important}
+a.btn-dark{color:#fff!important}
+.city-more summary{cursor:pointer}
+@media(max-width:1100px){
+ .nav-inner{padding:12px 16px}
+ .nav-actions{display:flex}
+ .nav-burger{display:flex}
+ .nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--color-canvas);border-bottom:1px solid var(--color-border-strong);flex-direction:column;align-items:stretch;gap:0;padding:8px 16px 16px;box-shadow:var(--shadow-raised);white-space:normal}
+ .nav-links.open{display:flex}
+ .nav-links .nl{padding:12px 8px;min-height:44px;border-bottom:1px solid var(--color-border);font-size:var(--type-body);white-space:nowrap}
+ .nav-links .btn{display:none}
+}
+.nav-links .nl,.nav-links .btn{white-space:nowrap}
+.page-head h1,.hero2 h1{font-size:var(--type-display)}
+#view-directory h1,.dir-head h1{font-size:var(--type-h1)}
+.pf-hero h1{font-size:var(--type-h1)}
 </style>
 
 </head>
@@ -1586,8 +1608,10 @@ body.modal-open{overflow:hidden}
           <input id="srvUnlistedCity" name="unlisted_city" type="text" class="field" placeholder="e.g. Karol Bagh, New Delhi">
         </div>
 
+        <div id="srvCityWrap">
         <label for="srvCity">Which city / branch did you use? <span class="req" aria-hidden="true">*</span></label>
         <input id="srvCity" name="city" type="text" class="field" placeholder="e.g. Delhi, Jalandhar, Mumbai">
+        </div>
 
         <div class="rgrid">
           <div>
@@ -1749,35 +1773,18 @@ body.modal-open{overflow:hidden}
     <div class="page-head">
       <div class="kicker">Global Events</div>
       <h1>Global Immigration &amp; Education Events Ledger</h1>
-      <p class="lede">A B2B directory of major international education industry conferences. Listings below are illustrative placeholders &mdash; dates and delegate pricing are indicative and must be confirmed on each organiser's official site before planning travel or purchase.</p>
+      <p class="lede">Verified international education events will appear here once confirmed with organisers.</p>
     </div>
-    <div class="events-grid">
-      <article class="card card-hover event-card">
-        <span class="tbc-badge">Sample Listing &middot; Details TBC</span>
-        <h3>ICEF New York 2026</h3>
-        <div class="ev-meta">Host &middot; <b>ICEF GmbH</b></div>
-        <div class="ev-meta">Dates &middot; <b>TBC &mdash; confirm at icef.com</b></div>
-        <div class="ev-price">$1,250 <small>USD &middot; INDICATIVE DELEGATE RATE</small></div>
-        <button type="button" class="btn btn-dark btn-sm" onclick="reserveEventSeat(&#39;ICEF New York 2026&#39;)">Secure Delegate Seat / Reserve Ticket (Next Phase Integration)</button>
-      </article>
-      <article class="card card-hover event-card">
-        <span class="tbc-badge">Sample Listing &middot; Details TBC</span>
-        <h3>AIEC &mdash; Australian International Education Conference</h3>
-        <div class="ev-meta">Host &middot; <b>IEAA (Australia)</b></div>
-        <div class="ev-meta">Dates &middot; <b>TBC &mdash; confirm at aiec.idp.com</b></div>
-        <div class="ev-price">A$1,400 <small>AUD &middot; INDICATIVE DELEGATE RATE</small></div>
-        <button type="button" class="btn btn-dark btn-sm" onclick="reserveEventSeat(&#39;AIEC - Australian International Education Conference&#39;)">Secure Delegate Seat / Reserve Ticket (Next Phase Integration)</button>
-      </article>
-      <article class="card card-hover event-card">
-        <span class="tbc-badge">Sample Listing &middot; Details TBC</span>
-        <h3>The PIE Live North America</h3>
-        <div class="ev-meta">Host &middot; <b>The PIE</b></div>
-        <div class="ev-meta">Dates &middot; <b>TBC &mdash; confirm at thepienews.com</b></div>
-        <div class="ev-price">&euro;950 <small>EUR &middot; INDICATIVE DELEGATE RATE</small></div>
-        <button type="button" class="btn btn-dark btn-sm" onclick="reserveEventSeat(&#39;The PIE Live North America&#39;)">Secure Delegate Seat / Reserve Ticket (Next Phase Integration)</button>
-      </article>
-    </div>
+    <div class="card" style="padding:32px;"><h3>No events listed yet</h3><p class="lede">We will list verified education events here once dates and organisers are confirmed. Nothing is for sale on this page.</p><p><a class="btn btn-dark btn-sm" href="/agents">Check an agent</a></p></div>
   </div>
+</main>
+
+<main id="view-not-found" class="route-view" tabindex="-1">
+  <div class="wrap-sm"><div class="page-head"><div class="kicker">404</div>
+  <h1>That page does not exist.</h1>
+  <p class="lede">The link may be old or mistyped. Check an agent, rate your agent, or go home.</p>
+  <p><a class="btn btn-dark" href="/agents">Check an agent</a> <a class="btn btn-line" href="/">Go home</a></p>
+  </div></div>
 </main>
 
 <!-- ============================ PRIVACY (route: #/privacy) ============================ -->
@@ -2070,6 +2077,7 @@ body.modal-open{overflow:hidden}
 <!-- ============================ CLAIM PROFILE MODAL ============================ -->
 <div id="claimOv" class="modal-ov" role="dialog" aria-modal="true" aria-labelledby="claimTitle">
   <div class="modal modal-claim">
+    <button type="button" class="modal-close" aria-label="Close claim form" onclick="closeClaimModal()">&times;</button>
     <h3 id="claimTitle">Is this your agency? Claim your profile</h3>
     <p id="claimAgentLine" style="font-size:var(--type-body);font-weight:600;color:var(--color-text);margin-bottom:4px;"></p>
     <div class="claim-value">
@@ -2086,10 +2094,10 @@ body.modal-open{overflow:hidden}
       <div id="claimStep1">
         <p class="claim-step-label">Step 1 of 2 &middot; Who you are</p>
         <label for="clName">Agency name</label>
-        <input id="clName" type="text" class="field" required autocomplete="organization" placeholder="e.g. Canam Consultants">
+        <input id="clName" aria-describedby="clStatus" type="text" class="field" required autocomplete="organization" placeholder="e.g. Canam Consultants">
         <p class="file-hint">So we match your claim to the right profile.</p>
         <label for="clEmail">Work email</label>
-        <input id="clEmail" type="email" class="field" required autocomplete="email" placeholder="name@yourcompany.com">
+        <input id="clEmail" aria-describedby="clStatus" type="email" class="field" required autocomplete="email" placeholder="name@yourcompany.com">
         <p id="clEmailWarn" class="file-hint" style="display:none;">A company-domain email verifies fastest. A generic mailbox (Gmail and similar) is fine too &mdash; we will simply verify you another way in step 2.</p>
         <p class="file-hint">We contact you here about this claim only. Never shown to students.</p>
         <label for="clMobile">Mobile / WhatsApp <span class="wtag">(optional)</span></label>
@@ -2112,7 +2120,7 @@ body.modal-open{overflow:hidden}
           <button type="submit" id="clBtn" class="btn btn-dark">Submit claim for verification</button>
         </div>
       </div>
-      <div id="clStatus" role="status" class="fstatus"></div>
+      <div id="clStatus" role="alert" aria-live="assertive" class="fstatus"></div>
       <p class="fineprint">Your progress is saved on this device if you close this. Claims are reviewed manually before any profile change. Stuck? Email <a href="mailto:pradeep@studyscore.in">pradeep@studyscore.in</a>. See our <a href="/privacy">Privacy Policy</a>.</p>
     </form>
     <button type="button" class="btn btn-line btn-sm" style="margin-top:12px;width:100%;" onclick="closeClaimModal()">Cancel</button>
@@ -2592,6 +2600,11 @@ function agentCard(a, scores, rank, demo) {
     '<a class="view-link card-rate-link" href="/survey?agent=' + encodeURIComponent(a.slug) + '">Were you a student here? Rate them</a></div>' +
   '</article>';
 }
+function tokenMatch(query, text) {
+  var toks = String(query || "").toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+  var hay = String(text || "").toLowerCase();
+  return toks.every(function (tok) { return hay.indexOf(tok) !== -1; });
+}
 function renderDirectory() {
   var grid = document.getElementById("dirGrid");
   grid.setAttribute('aria-busy','true'); grid.innerHTML = skeletonCards();
@@ -2605,7 +2618,7 @@ function renderDirectory() {
     var scores = computeScores(data.surveys);
     var list = dedupeAgents(data.agents).filter(function (a) {
       var text = ((a.name || "") + " " + (a.city || "") + " " + (a.state || "")).toLowerCase();
-      return (!q || text.indexOf(q) !== -1) &&
+      return tokenMatch(q, text) &&
              (!dest || (a.destinations || []).indexOf(dest) !== -1) &&
              (!city || (a.city || "") === city);
     });
@@ -2687,33 +2700,14 @@ function setDirSegment(mode) {
   document.getElementById("segExplore").classList.toggle("active", mode === "explore");
   document.getElementById("segGateway").classList.toggle("active", mode === "gateway");
 }
-function initSafetyChecklist() {
-  var items = document.querySelectorAll("#safetyChecklist .chk-item");
-  if (!items.length) return;
-  var update = function () {
-    var done = 0;
-    for (var i = 0; i < items.length; i++) { if (items[i].checked) done++; }
-    var pct = Math.round((done / items.length) * 100);
-    var flag, cls;
-    if (pct === 0)      { flag = "Not started \u2014 tick what you have verified"; cls = ""; }
-    else if (pct <= 40) { flag = "Keep verifying before you pay"; cls = "risk-high"; }
-    else if (pct < 100) { flag = "Partial Due Diligence \u2014 Keep Verifying"; cls = "risk-mid"; }
-    else                { flag = "Safe Verified Directory Route"; cls = "risk-ok"; }
-    document.getElementById("chkFill").style.width = pct + "%";
-    var f = document.getElementById("chkFlag");
-    f.textContent = pct === 0 ? flag : pct + "% \u00b7 " + flag;
-    f.className = "chk-flag " + cls;
-  };
-  for (var i = 0; i < items.length; i++) { items[i].addEventListener("change", update); }
-  update();
-}
 function initDirectoryControls() {
-  document.getElementById("dirSearch").addEventListener("input", renderDirectory);
-  document.getElementById("dirDest").addEventListener("change", renderDirectory);
+  var onChange = function () { syncDirectoryUrl(); renderDirectory(); };
+  document.getElementById("dirSearch").addEventListener("input", onChange);
+  document.getElementById("dirDest").addEventListener("change", onChange);
   var city = document.getElementById("dirCity");
-  if (city) city.addEventListener("change", renderDirectory);
+  if (city) city.addEventListener("change", onChange);
   var sort = document.getElementById("dirSort");
-  if (sort) sort.addEventListener("change", renderDirectory);
+  if (sort) sort.addEventListener("change", onChange);
 }
 function fillCityFilter(agents) {
   var sel = document.getElementById("dirCity");
@@ -2969,68 +2963,6 @@ function renderProfile(citySlug, agentSlug) {
   });
 }
 
-/* ------------------ Lead submission (profile inquiry) ------------------ */
-function setLeadStatus(kind, msg) {
-  var status = document.getElementById("lfStatus");
-  status.className = "fstatus " + (kind === "ok" ? "ok" : "err");
-  status.textContent = msg;
-}
-function mailtoFallback(a, payload) {
-  var body =
-    "Agency: " + a.name + " (" + (a.city || "") + ")\n" +
-    "Name: " + payload.contact.name + "\n" +
-    "Email: " + payload.contact.email + "\n" +
-    "Phone: " + (payload.contact.phone || "-") + "\n" +
-    "Destination: " + payload.destination + "\n\n" +
-    payload.message + "\n\n" +
-    "(Sent via StudyScore agent profile: " + payload.page_url + ")";
-  window.location.href = "mailto:" + CONTACT_EMAIL +
-    "?subject=" + encodeURIComponent("StudyScore inquiry: " + a.name) +
-    "&body=" + encodeURIComponent(body);
-}
-function submitLead(a) {
-  var f = document.getElementById("leadForm");
-  var btn = document.getElementById("lfBtn");
-  if (f.website && f.website.value) {
-    setLeadStatus("ok", "Thank you. Your inquiry has been recorded.");
-    return;
-  }
-  if (!f.name.value.trim() || !f.email.value.trim() || !f.message.value.trim()) {
-    setLeadStatus("err", "Please fill in your name, email, and question.");
-    return;
-  }
-  var payload = {
-    source: "studyscore.in",
-    type: "agent_profile_inquiry",
-    agent: { name: a.name, slug: a.slug, city: a.city },
-    contact: { name: f.name.value.trim(), email: f.email.value.trim(), phone: f.phone.value.trim() },
-    destination: f.destination.value,
-    message: f.message.value.trim(),
-    page_url: profileUrl(a),
-    submitted_at: new Date().toISOString()
-  };
-  if (!CRM_BASE_URL) {
-    mailtoFallback(a, payload);
-    setLeadStatus("ok", "An email draft has been opened with your inquiry. Press send in your mail app to complete it.");
-    return;
-  }
-  btn.disabled = true;
-  fetch(CRM_BASE_URL + "/api/public/leads/" + encodeURIComponent(a.slug), {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(payload)
-  }).then(function (res) {
-    if (!res.ok) throw new Error("HTTP " + res.status);
-    btn.disabled = false;
-    f.reset();
-    setLeadStatus("ok", "Thank you. Your inquiry has been sent. We will get back to you shortly.");
-  }).catch(function () {
-    btn.disabled = false;
-    setLeadStatus("err", "We could not reach our lead system, so an email draft has been opened instead.");
-    mailtoFallback(a, payload);
-  });
-}
-
 /* ---------------- Enterprise claim capture (profile_claims) ----------------
    Vanilla fetch() POST to the Supabase REST endpoint. Requires the
    'profile_claims' table + anon INSERT policy (see claims_setup.sql).
@@ -3082,6 +3014,17 @@ function setClaimStatus(kind, msg) {
   var st = document.getElementById("clStatus");
   st.className = "fstatus " + (kind === "ok" ? "ok" : "err");
   st.textContent = msg;
+  if (msg) st.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+function claimValidateStep1() {
+  var nameEl = document.getElementById("clName"), emailEl = document.getElementById("clEmail");
+  var nameOk = !!nameEl.value.trim();
+  var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailEl.value.trim());
+  nameEl.setAttribute("aria-invalid", nameOk ? "false" : "true");
+  emailEl.setAttribute("aria-invalid", emailOk ? "false" : "true");
+  if (!nameOk) { setClaimStatus("err", "Please add the agency name."); nameEl.focus(); return false; }
+  if (!emailOk) { setClaimStatus("err", "Please add a valid work email, e.g. name@yourcompany.com."); emailEl.focus(); return false; }
+  setClaimStatus("ok", ""); return true;
 }
 function claimMailtoFallback(payload) {
   window.location.href = "mailto:" + CONTACT_EMAIL +
@@ -3105,11 +3048,7 @@ function submitClaim() {
   var method = methodEl ? methodEl.value : "domain-email";
   var detail = document.getElementById("clVerifyDetail").value.trim();
   var regId = method + (detail ? ": " + detail : "") + (mobile ? " | mobile: " + mobile : "");
-  if (!claimAgent || !name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    claimShowStep(1);
-    setClaimStatus("err", "Please add the agency name and a valid work email.");
-    return;
-  }
+  if (!claimAgent || !claimValidateStep1()) { claimShowStep(1); return; }
   var payload = {
     agent_id: SEED_AGENT_IDS[claimAgent.id] ? null : claimAgent.id,
     agent_slug: claimAgent.slug,
@@ -3334,7 +3273,7 @@ function srvAgentOptions(filter) {
   var agents = (cache.agents && cache.agents.length) ? cache.agents : SEED_AGENTS;
   var q = (filter || "").toLowerCase();
   return agents.filter(function (a) {
-    return !q || (a.name + " " + (a.city || "")).toLowerCase().indexOf(q) !== -1;
+    return tokenMatch(q, a.name + " " + (a.city || "") + " " + (a.state || ""));
   });
 }
 function srvRenderAgentList(filter) {
@@ -3362,6 +3301,7 @@ function srvSelectAgent(id, slug, name, city) {
   srvEl("srvAgentList").style.display = "none";
   srvEl("srvAgentSearch").setAttribute("aria-expanded", "false");
   srvEl("unlistedAgentWrapper").style.display = "none";
+  var cw = srvEl("srvCityWrap"); if (cw) cw.style.display = "";
   srvEl("srvAgentChosen").textContent = "Selected: " + name + (city ? ", " + city : "") + ". You can change this by typing again.";
   if (city && !srvEl("srvCity").value) srvEl("srvCity").value = city;
 }
@@ -3369,10 +3309,13 @@ function srvSelectUnlisted() {
   srvState.agentId = "UNLISTED"; srvState.agentSlug = ""; srvState.agentName = "";
   srvEl("srvAgentList").style.display = "none";
   srvEl("unlistedAgentWrapper").style.display = "block";
-  srvEl("srvAgentChosen").textContent = "Adding a new agency &mdash; your review still counts once verified.";
+  srvEl("srvAgentChosen").textContent = "Adding a new agency \u2014 your review still counts once verified.";
+  srvEl("srvAgentSearch").value = "";
+  var cityWrap = srvEl("srvCityWrap"); if (cityWrap) cityWrap.style.display = "none";
   srvEl("srvUnlistedName").focus();
 }
 
+function srvClearError() { var e = srvEl("srvStepError"); if (e) { e.style.display = "none"; e.textContent = ""; } }
 function srvValidateStep1() {
   if (!srvState.agentId) { srvError("Please choose your agency from the list, or tap \u201CMy agent isn\u2019t listed\u201D.", "srvAgentSearch"); return false; }
   if (srvState.agentId === "UNLISTED") {
@@ -3449,6 +3392,9 @@ function srvLocalGuard(email, agencyKey) {
 }
 
 function submitSurvey() {
+  if (!srvValidateStep1()) { srvShowStep(1); return; }
+  if (!srvValidateStep2()) { srvShowStep(2); return; }
+  srvShowStep(3);
   var f = srvEl("mainSurveyForm");
   var btn = srvEl("srvBtn");
   if (f.website && f.website.value) { /* honeypot */
@@ -3456,7 +3402,7 @@ function submitSurvey() {
     return;
   }
   var email = srvEl("srvStudentEmail").value.trim();
-  if (!/^\S+@\S+\.\S+$/.test(email)) { srvError("Please enter a valid email address &mdash; it is used only to verify your review.", "srvStudentEmail"); return; }
+  if (!/^\S+@\S+\.\S+$/.test(email)) { srvError("Please enter a valid email address \u2014 it is used only to verify your review.", "srvStudentEmail"); return; }
   if (!srvEl("srvHonest").checked) { srvError("Please confirm this is your own honest experience."); return; }
   var fileInput = srvEl("srvFile");
   var file = fileInput.files && fileInput.files[0] ? fileInput.files[0] : null;
@@ -3641,6 +3587,12 @@ function srvShowThanks(info) {
 }
 
 function initSurveyControls() {
+  var form = srvEl("mainSurveyForm");
+  if (form && !form._clearErr) { form._clearErr = true;
+    form.addEventListener("input", srvClearError);
+    form.addEventListener("change", srvClearError);
+    form.addEventListener("click", function (e) { if (e.target.closest && e.target.closest(".srv-pill,.srv-star,.srv-na")) srvClearError(); });
+  }
   var resend = srvEl("srvResend");
   if (resend) resend.addEventListener("click", function () {
     var st = srvEl("srvResendStatus");
@@ -4038,7 +3990,7 @@ function openModalEl(id) {
   ov.classList.add("open");
   document.body.classList.add("modal-open");
   var items = modalFocusables(ov);
-  var first = ov.querySelector("input:not([type=hidden]),select,textarea") || items[0];
+  var first = ov.querySelector("input:not([type=hidden]):not([name=website]),select,textarea") || items[0];
   if (first) first.focus();
 }
 function closeModalEl(id) {
@@ -4071,18 +4023,15 @@ function enhanceFormA11y(scope) {
     var status = form.querySelector(".fstatus");
     if (status && !status.id) status.id = "status-" + Math.random().toString(36).slice(2, 9);
     form.querySelectorAll("input,select,textarea").forEach(function (field) {
-      if (status && field.type !== "hidden" && field.name !== "website") {
-        var ids = (field.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
-        if (ids.indexOf(status.id) === -1) ids.push(status.id);
-        field.setAttribute("aria-describedby", ids.join(" "));
-      }
+      /* Status regions use role=alert/status; do not attach to every field. */
       if (field.required) field.setAttribute("aria-required", "true");
     });
   });
 }
 document.addEventListener("invalid", function (e) {
-  if (e.target && e.target.setAttribute) e.target.setAttribute("aria-invalid", "true");
+  if (e.target && e.target.setAttribute && e.target.dataset && e.target.dataset.touched) e.target.setAttribute("aria-invalid", "true");
 }, true);
+document.addEventListener("change", function (e) { if (e.target && e.target.dataset) e.target.dataset.touched = "1"; }, true);
 document.addEventListener("input", function (e) {
   if (e.target && e.target.removeAttribute) e.target.removeAttribute("aria-invalid");
 }, true);
@@ -4173,7 +4122,7 @@ function parseQuery(qs) {
   (qs || "").replace(/^\?/, "").split("&").forEach(function (pair) {
     if (!pair) return;
     var kv = pair.split("=");
-    if (kv[0]) query[decodeURIComponent(kv[0])] = decodeURIComponent(kv[1] || "");
+    if (kv[0]) { try { query[decodeURIComponent(kv[0])] = decodeURIComponent(kv[1] || ""); } catch (e) { query[kv[0]] = kv[1] || ""; } }
   });
   return query;
 }
@@ -4241,7 +4190,7 @@ function router() {
   normaliseLegacyHash();
   var query = parseQuery(location.search);
   var parts = location.pathname.split("/").filter(function (p) { return p.length; })
-    .map(function (p) { return decodeURIComponent(p); });
+    .map(function (p) { try { return decodeURIComponent(p); } catch (e) { return p; } });
 
   if (parts[0] === "agents" && parts.length === 3 && parts[1] !== "city") {
     activate("view-profile");
@@ -4256,13 +4205,16 @@ function router() {
     renderCity(parts[2]);
   } else if (parts[0] === "agents") {
     activate("view-agents");
-    if (query.q) document.getElementById("dirSearch").value = query.q;
+    document.getElementById("dirSearch").value = query.q || "";
     loadData(false).then(function (data) {
       fillDestFilter(data.agents);
       fillCityFilter(data.agents);
+      document.getElementById("dirDest").value = query.dest || "";
+      var dc = document.getElementById("dirCity"); if (dc) dc.value = query.city || "";
+      var ds = document.getElementById("dirSort"); if (ds) ds.value = query.sort || "closest";
       injectSchema(directorySchemaLD(data.agents));
+      renderDirectory();
     });
-    renderDirectory();
     routeMeta("agents");
   } else if (parts[0] === "survey" || parts[0] === "rate") {
     if (parts[0] === "rate") {
@@ -4306,7 +4258,7 @@ function router() {
     activate("view-privacy"); routeMeta("privacy"); injectSchema(null);
   } else if (parts[0] === "terms") {
     activate("view-terms"); routeMeta("terms"); injectSchema(null);
-  } else {
+  } else if (parts.length === 0) {
     activate("view-home");
     routeMeta("");
     injectSchema(null);
@@ -4314,6 +4266,10 @@ function router() {
       var el = document.getElementById(location.hash.slice(1));
       if (el) { el.scrollIntoView(); updateNavActive(""); return; }
     }
+  } else {
+    activate("view-not-found");
+    setMeta("Page not found | StudyScore", "That page does not exist. Check an agent or rate your agent on StudyScore.", location.pathname);
+    injectSchema(null);
   }
   updateNavActive(parts.length ? parts[0] : "");
   window.scrollTo(0, 0);
@@ -4331,6 +4287,7 @@ document.addEventListener("DOMContentLoaded", function () {
       if (e.target.closest && e.target.closest("a")) {
         navLinks.classList.remove("open");
         burger.setAttribute("aria-expanded", "false");
+        burger.setAttribute("aria-label", "Open menu");
       }
     });
   }
@@ -4376,7 +4333,7 @@ document.addEventListener("DOMContentLoaded", function () {
       var topCities = realCities.slice(0, 6), restCities = realCities.slice(6);
       board.removeAttribute("aria-busy"); board.innerHTML = realCities.length
         ? '<div class="city-rows">' + topCities.map(cityRow).join("") + '</div>' +
-          (restCities.length ? '<details class="city-more"><summary>Show all ' + realCities.length + ' cities</summary><div class="city-rows">' + restCities.map(cityRow).join("") + '</div></details>' : '') +
+          (restCities.length ? '<details class="city-more" ontoggle="this.querySelector(\'summary\').textContent=this.open?\'Show fewer cities\':\'Show all ' + (realCities.length + indiaWide.length) + ' cities\'"><summary>Show all ' + (realCities.length + indiaWide.length) + ' cities</summary><div class="city-rows">' + restCities.map(cityRow).join("") + '</div></details>' : '') +
           (indiaWide.length ? '<p class="cr-meta" style="margin:16px 0 8px;">India-wide agencies</p><div class="city-rows">' + indiaWide.map(cityRow).join("") + '</div>' : '')
         : '<p class="loading">Cities will appear here as agents are listed.</p>';
     }
@@ -4419,9 +4376,7 @@ document.addEventListener("DOMContentLoaded", function () {
       }).catch(staged);
   });
   loadData(false).then(function (data) {
-    var r = document.getElementById("counterReviews");
     var a = document.getElementById("counterAgents");
-    if (r) r.textContent = String((data.surveys || []).length);
     if (a) a.textContent = String(dedupeAgents(data.agents || []).length);
   }).catch(function () { /* counter keeps honest zero/seed defaults */ });
   initDirectoryControls();
@@ -4448,12 +4403,8 @@ document.addEventListener("DOMContentLoaded", function () {
     document.getElementById("clEmailWarn").style.display = FREE_MAIL_RX.test(this.value) ? "block" : "none";
   });
   document.getElementById("clToStep2").addEventListener("click", function () {
-    var name = document.getElementById("clName").value.trim();
-    var email = document.getElementById("clEmail").value.trim();
-    if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      setClaimStatus("err", "Please add the agency name and a valid work email."); return;
-    }
-    setClaimStatus("ok", ""); claimSaveDraft(); claimShowStep(2);
+    if (!claimValidateStep1()) return;
+    claimSaveDraft(); claimShowStep(2);
   });
   document.getElementById("clBack").addEventListener("click", function () { claimSaveDraft(); claimShowStep(1); });
   document.getElementById("claimForm").addEventListener("input", claimSaveDraft);
