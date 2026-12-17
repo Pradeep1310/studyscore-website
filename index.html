@@ -57,7 +57,7 @@
     { "@type": "Question", "name": "What is StudyScore?",
       "acceptedAnswer": { "@type": "Answer", "text": "StudyScore is India's first independent, student-powered rating system for study abroad agents and overseas education consultants. Think of it as CIBIL for education agents — a transparent, data-driven quality score based on real student experiences." } },
     { "@type": "Question", "name": "Is my identity protected on StudyScore?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Yes. The survey collects your name and email solely to verify that reviews are genuine and to block fake-review spam. These details are stored securely, never published on the public directory, and never shared with any agency. Optional verification documents are likewise stored privately and never published." } },
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. You rate first, and the survey asks for your email only at the end, solely to verify that reviews are genuine and to block fake-review spam. Your name is optional. These details are stored securely, never published on the public directory, and never shared with any agency. Optional verification documents are likewise stored privately and never published." } },
     { "@type": "Question", "name": "How is StudyScore different from Google Reviews?",
       "acceptedAnswer": { "@type": "Answer", "text": "Google Reviews can be manipulated by agents asking staff to post fake reviews. StudyScore collects structured, anonymous feedback on specific parameters like fee transparency, communication quality, and post-visa support. Scores use verified reviews only, weight recent experiences more heavily, and apply a Bayesian stabilisation formula that resists review-bombing." } },
     { "@type": "Question", "name": "Is StudyScore affiliated with any education agency?",
@@ -458,6 +458,58 @@ a { color: inherit; }
 .wtag { font-weight: 400; color: var(--faint); font-size: 11px; font-family: var(--mono); }
 .file-hint { font-size: 11px; color: var(--faint); margin-top: 5px; line-height: 1.6; }
 
+
+/* ---- Sprint 2: 3-step rating-first survey (SS-09..SS-12) ---- */
+.srv-points { list-style: none; margin: 6px 0 18px; }
+.srv-points li { font-size: 14px; color: var(--body); line-height: 1.7; padding: 8px 0 8px 22px; position: relative; border-top: 1px solid var(--line); }
+.srv-points li:first-child { border-top: 0; }
+.srv-points li::before { content: ""; position: absolute; left: 2px; top: 17px; width: 7px; height: 7px; border-radius: 2px; background: var(--coral); }
+.srv-progress { height: 6px; border-radius: 999px; background: #E4E9F2; overflow: hidden; }
+.srv-progress-fill { height: 100%; width: 33.333%; border-radius: 999px; background: var(--ink); transition: width .35s ease; }
+.srv-step-label { font-family: var(--mono); font-size: 10.5px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin: 10px 0 4px; }
+.srv-step { border: 0; margin: 0; padding: 0; min-width: 0; }
+.srv-step > legend { font-family: var(--disp); font-weight: 700; letter-spacing: -0.01em; font-size: 20px; color: var(--ink); padding: 6px 0 4px; }
+.srv-sub { border: 0; margin: 18px 0 0; padding: 0; min-width: 0; }
+.srv-sub > legend { font-size: 12.5px; font-weight: 600; color: var(--ink); padding: 0 0 8px; }
+.srv-nav { margin-top: 22px; }
+.srv-nav .btn { width: 100%; }
+.srv-nav-split { display: flex; gap: 12px; }
+.srv-nav-split .btn { flex: 1; text-align: center; }
+.srv-nav-split .btn-dark { flex: 2; }
+.srv-addnew { width: auto !important; margin-top: 10px; }
+.srv-combo { position: relative; }
+.srv-combo-list { position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 30; background: var(--card); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow-md); max-height: 264px; overflow-y: auto; padding: 6px; }
+.srv-combo-opt { display: block; width: 100%; text-align: left; font: inherit; font-size: 14px; color: var(--body); background: transparent; border: 0; border-radius: 8px; padding: 11px 12px; cursor: pointer; margin: 0 !important; }
+.srv-combo-opt:hover, .srv-combo-opt:focus-visible { background: #EEF2F8; color: var(--ink); }
+.srv-combo-opt small { color: var(--faint); }
+.srv-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.srv-pill { font: inherit; font-size: 13.5px; font-weight: 600; color: var(--body); background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 10px 16px; cursor: pointer; margin: 0 !important; width: auto !important; transition: border-color .15s ease, background .15s ease, color .15s ease; }
+.srv-pill:hover { border-color: var(--ink); }
+.srv-pill[aria-checked="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.srv-q { padding: 16px 0 14px; border-top: 1px solid var(--line); }
+.srv-q:first-of-type { border-top: 0; }
+.srv-q-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.srv-q-title { font-size: 15px; font-weight: 700; color: var(--ink); }
+.srv-q-text { font-size: 13.5px; color: var(--muted); line-height: 1.65; margin: 3px 0 10px; }
+.srv-stars { display: flex; align-items: center; gap: 2px; }
+.srv-star { font-size: 34px; line-height: 1; background: none; border: 0; cursor: pointer; color: #C3CFE0; padding: 4px 5px; margin: 0 !important; width: auto !important; transition: color .12s ease, transform .12s ease; }
+.srv-star:hover { transform: scale(1.12); }
+.srv-star.on { color: #F5A623; }
+.srv-star-ends { display: flex; justify-content: space-between; font-size: 11px; color: var(--faint); margin-top: 2px; max-width: 240px; }
+.srv-na { font: inherit; font-size: 12px; font-weight: 600; color: var(--muted); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 7px 13px; cursor: pointer; margin: 0 0 0 14px !important; width: auto !important; }
+.srv-na[aria-pressed="true"] { background: #EEF2F8; border-color: var(--ink); color: var(--ink); }
+.srv-q.is-na .srv-stars, .srv-q.is-na .srv-star-ends { opacity: 0.35; pointer-events: none; }
+.srv-check { display: flex; align-items: flex-start; gap: 11px; font-size: 14px; font-weight: 500; color: var(--body); line-height: 1.65; margin-top: 16px; cursor: pointer; }
+.srv-check input { margin-top: 4px; width: 17px; height: 17px; accent-color: var(--ink); flex-shrink: 0; cursor: pointer; }
+.srv-next { margin: 14px 0 6px 20px; }
+.srv-next li { font-size: 14px; color: var(--body); line-height: 1.75; margin-bottom: 6px; }
+@media (max-width: 560px) {
+  .rate-form { padding: 24px 18px; }
+  .srv-star { font-size: 38px; padding: 6px 6px; }
+  .srv-nav-split { flex-direction: column-reverse; }
+  .srv-nav-split .btn { width: 100%; }
+}
+
 /* ---- Modal ---- */
 .modal-ov {
   position: fixed; inset: 0; z-index: 100;
@@ -848,7 +900,7 @@ button.chip { appearance: none; font: inherit; }
         <h2>Studied Abroad? Rate Your Agent.</h2>
         <p class="lede" style="max-width:540px;margin:0 0 32px;">3 minutes. Confidential. Your experience will help thousands of future students and parents make better choices. No agent will ever know who you are.</p>
         <a href="#/survey" class="btn btn-dark">Take the 3-Minute Survey &#8594;</a>
-        <p class="hero-note">Your name and email are used only for verification and are never published.<br>The survey covers counselling quality, fee transparency, offer quality, visa support, and post-admit support.</p>
+        <p class="hero-note">You rate first; we ask for your email only at the end, to verify your review. It is never published or shared with any agency.<br>The survey covers counselling quality, fee transparency, offer quality, visa support, and post-admit support.</p>
       </div>
     </div>
   </section>
@@ -903,7 +955,7 @@ button.chip { appearance: none; font: inherit; }
         <h2 style="margin-bottom:40px;">Common Questions About StudyScore</h2>
       </div>
       <article class="card faq-item"><h3>What is StudyScore?</h3><p>StudyScore is India's first independent, student-powered rating system for study abroad agents and overseas education consultants. Think of it as CIBIL for education agents &mdash; a transparent, data-driven quality score based on real student experiences. We are not affiliated with any education agency.</p></article>
-      <article class="card faq-item"><h3>Is my identity protected?</h3><p>Yes. The survey collects your name and email solely to verify that reviews are genuine and to block fake-review spam. These details are stored securely, never published on the public directory, and never shared with any agency. Optional verification documents are likewise stored privately and never published.</p></article>
+      <article class="card faq-item"><h3>Is my identity protected?</h3><p>Yes. You rate first, and the survey asks for your email only at the end, solely to verify that reviews are genuine and to block fake-review spam. Your name is optional. These details are stored securely, never published on the public directory, and never shared with any agency. Optional verification documents are likewise stored privately and never published.</p></article>
       <article class="card faq-item"><h3>How is StudyScore different from Google Reviews?</h3><p>Google Reviews can be manipulated &mdash; agents often ask staff and friends to post fake positive reviews. StudyScore collects structured feedback on specific parameters, counts only verified reviews, weights recent experiences more heavily, and applies a Bayesian stabilisation formula that resists review-bombing and artificial rank manipulation.</p></article>
       <article class="card faq-item"><h3>Is StudyScore affiliated with any education agency?</h3><p>No. StudyScore is completely independent. We are not affiliated with, sponsored by, or funded by any education agent, university, or recruitment company. Our only stakeholder is the student and their family.</p></article>
       <article class="card faq-item"><h3>How will study abroad agents be rated?</h3><p>Each education agent receives a StudyScore from 0 to 100 based on verified student feedback across five parameters: visa support (25%), offer quality (25%), fee transparency (20%), counselling quality (15%), and post-admit support (15%). An Early score publishes at 10 verified reviews and a full StudyScore at 25 or more; the review count is always shown beside the score.</p></article>
@@ -970,112 +1022,174 @@ button.chip { appearance: none; font: inherit; }
   <div class="wrap-sm">
     <div class="page-head">
       <div class="kicker">Student Survey</div>
-      <h1>Rate Your Study Abroad Agent</h1>
-      <p class="lede">3 minutes. Your name and email are collected only to verify your review and are never published. Ratings feed the StudyScore only after verification, so genuine experiences count and fake ones do not.</p>
+      <h1>Rate your study abroad agent</h1>
+      <p class="lede">3 minutes. Anonymous. No login. Your rating helps the next student choose with data &mdash; and no agent will ever know who you are.</p>
     </div>
 
-    <form id="mainSurveyForm" novalidate class="card rate-form lf">
+    <div id="srvVerifiedBanner" class="shield-note" style="display:none;" role="status"></div>
+
+    <!-- Step 0: landing -->
+    <section id="srvLanding" class="card rate-form lf" aria-label="Start the survey">
+      <h3>Your experience, in your words &mdash; and your stars.</h3>
+      <p class="small">You rate first. We ask for your email only at the end, to verify you&rsquo;re a real student. It&rsquo;s never published or shared with any agency, and scores publish only from verified reviews &mdash; an Early score at 10 verified reviews, a full StudyScore at 25+.</p>
+      <ul class="srv-points">
+        <li><b>Anonymous by design</b> &mdash; agents never see who rated them.</li>
+        <li><b>Verified reviews only</b> &mdash; every review is checked before it counts; duplicates are blocked.</li>
+        <li><b>No paid rankings</b> &mdash; no agent can buy a score, a rank, or the removal of a review.</li>
+      </ul>
+      <button type="button" id="srvStartBtn" class="btn btn-dark">Start &mdash; it&rsquo;s anonymous</button>
+      <p class="fineprint">We ask for your email only at the end, to verify you&rsquo;re a real student. It&rsquo;s never published or shared with any agency. See our <a href="#/privacy">Privacy Policy</a>.</p>
+    </section>
+
+    <form id="mainSurveyForm" novalidate class="card rate-form lf" style="display:none;">
       <div class="hp" aria-hidden="true"><label>Leave this field empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
 
-      <label for="srvStudentName">Student full name</label>
-      <input type="text" id="srvStudentName" name="student_name" class="field" required minlength="2" autocomplete="name" placeholder="Your Real Name (Stays Hidden)">
+      <div class="srv-progress" aria-hidden="true"><div class="srv-progress-fill" id="srvProgressFill"></div></div>
+      <p class="srv-step-label" id="srvStepLabel">Step 1 of 3</p>
+      <div id="srvStepError" class="fstatus err" role="alert"></div>
 
-      <label for="srvStudentEmail">Student email address</label>
-      <input type="email" id="srvStudentEmail" name="student_email" class="field" required autocomplete="email" placeholder="Your College/Personal Email (Stays Hidden)">
+      <!-- Step 1: who and where (no identity) -->
+      <fieldset class="srv-step" id="srvStep1">
+        <legend>Who did you use, and where?</legend>
+        <p class="small">30 seconds. No name, no email &mdash; that comes last, only for verification.</p>
 
-      <div class="shield-note">&#128274; <b>Why we ask:</b> your name and email are used only to verify you are a real student and to block fake reviews. They are never published and never shared with any agency.</div>
-
-      <div class="community-note">Agent not listed? Select &ldquo;&#10133; My Agent is Not Listed / Add New Agent&rdquo; below and add their name and branch city, so your review still counts and helps the next student.</div>
-
-      <label for="srvAgent">Which agency did you use?</label>
-      <select id="srvAgent" name="agent" class="field" required>
-        <option value="">Loading agencies&hellip;</option>
-      </select>
-
-      <div id="unlistedAgentWrapper" style="display:none;">
-        <label for="srvUnlistedName">Agency corporate name</label>
-        <input id="srvUnlistedName" name="unlisted_name" type="text" class="field" placeholder="e.g. ABC Overseas Pvt. Ltd.">
-        <label for="srvUnlistedCity">Branch location city</label>
-        <input id="srvUnlistedCity" name="unlisted_city" type="text" class="field" placeholder="e.g. Karol Bagh, New Delhi">
-      </div>
-
-      <div class="rgrid">
-        <div>
-          <label for="srvDest">Destination country</label>
-          <select id="srvDest" name="destination" class="field" required>
-            <option value="">Select&hellip;</option>
-            <option>Canada</option><option>UK</option><option>Australia</option><option>USA</option>
-            <option>Ireland</option><option>Germany</option><option>New Zealand</option>
-            <option>France</option><option>Netherlands</option><option>Other</option>
-          </select>
+        <label for="srvAgentSearch">Which agency did you use?</label>
+        <div class="srv-combo">
+          <input type="text" id="srvAgentSearch" class="field" autocomplete="off" placeholder="Start typing an agency or city&hellip;" role="combobox" aria-expanded="false" aria-controls="srvAgentList" aria-autocomplete="list">
+          <div id="srvAgentList" class="srv-combo-list" role="listbox" style="display:none;"></div>
         </div>
-        <div>
-          <label for="srvUni">University applied to (optional)</label>
-          <input id="srvUni" name="university" type="text" class="field" placeholder="e.g. University of Toronto">
+        <p class="file-hint" id="srvAgentChosen"></p>
+        <button type="button" class="btn btn-line btn-sm srv-addnew" id="srvAddNewBtn">My agent isn&rsquo;t listed &mdash; add them</button>
+
+        <div id="unlistedAgentWrapper" style="display:none;">
+          <label for="srvUnlistedName">Agency name</label>
+          <input id="srvUnlistedName" name="unlisted_name" type="text" class="field" placeholder="e.g. ABC Overseas">
+          <label for="srvUnlistedCity">Branch city</label>
+          <input id="srvUnlistedCity" name="unlisted_city" type="text" class="field" placeholder="e.g. Karol Bagh, New Delhi">
         </div>
-      </div>
 
-      <label for="srvCity">Agent's city (optional)</label>
-      <input id="srvCity" name="city" type="text" class="field" placeholder="e.g. Jalandhar">
+        <label for="srvCity">Which city / branch did you use?</label>
+        <input id="srvCity" name="city" type="text" class="field" placeholder="e.g. Delhi, Jalandhar, Mumbai">
 
-      <div class="rgrid">
-        <div>
-          <label for="srvFee">Fee transparency <span class="wtag">(20% weight)</span></label>
-          <select id="srvFee" class="field" required>
-            <option value="">Rate 1&ndash;5</option>
-            <option value="5">5 &mdash; Everything disclosed upfront</option>
-            <option value="4">4</option><option value="3">3</option><option value="2">2</option>
-            <option value="1">1 &mdash; Major hidden charges</option>
-          </select>
+        <div class="rgrid">
+          <div>
+            <label for="srvDest">Destination country</label>
+            <select id="srvDest" name="destination" class="field">
+              <option value="">Select&hellip;</option>
+              <option>Canada</option><option>UK</option><option>Australia</option><option>USA</option>
+              <option>Ireland</option><option>Germany</option><option>New Zealand</option>
+              <option>France</option><option>Netherlands</option><option>Other</option>
+            </select>
+          </div>
+          <div>
+            <label for="srvIntake">Intake year</label>
+            <select id="srvIntake" name="intake_year" class="field">
+              <option value="">Select&hellip;</option>
+              <option>2027</option><option>2026</option><option>2025</option>
+              <option>2024</option><option>2023</option><option>2022</option><option>Before 2022</option>
+            </select>
+          </div>
         </div>
-        <div>
-          <label for="srvComm">Communication quality <span class="wtag">(15% weight)</span></label>
-          <select id="srvComm" class="field" required>
-            <option value="">Rate 1&ndash;5</option>
-            <option value="5">5 &mdash; Always responsive</option>
-            <option value="4">4</option><option value="3">3</option><option value="2">2</option>
-            <option value="1">1 &mdash; Never picked up</option>
-          </select>
+
+        <label for="srvUni">University (optional)</label>
+        <input id="srvUni" name="university" type="text" class="field" placeholder="e.g. University of Toronto">
+
+        <fieldset class="srv-sub">
+          <legend>How far did you get with this agency?</legend>
+          <div class="srv-pills" id="srvStage" role="radiogroup" aria-label="How far did you get">
+            <button type="button" class="srv-pill" role="radio" aria-checked="false" data-stage="applied">Applied</button>
+            <button type="button" class="srv-pill" role="radio" aria-checked="false" data-stage="offer">Got an offer</button>
+            <button type="button" class="srv-pill" role="radio" aria-checked="false" data-stage="visa_approved">Visa approved</button>
+            <button type="button" class="srv-pill" role="radio" aria-checked="false" data-stage="visa_refused">Visa refused</button>
+            <button type="button" class="srv-pill" role="radio" aria-checked="false" data-stage="withdrew">Withdrew</button>
+          </div>
+        </fieldset>
+
+        <div class="srv-nav">
+          <button type="button" class="btn btn-dark" id="srvToStep2">Continue to rating &#8594;</button>
         </div>
-        <div>
-          <label for="srvVisa">Visa / application support <span class="wtag">(25% weight)</span></label>
-          <select id="srvVisa" class="field" required>
-            <option value="">Rate 1&ndash;5</option>
-            <option value="5">5 &mdash; Thorough and careful</option>
-            <option value="4">4</option><option value="3">3</option><option value="2">2</option>
-            <option value="1">1 &mdash; Careless or copy-paste</option>
-          </select>
+      </fieldset>
+
+      <!-- Step 2: the rating -->
+      <fieldset class="srv-step" id="srvStep2" style="display:none;">
+        <legend>Rate your experience</legend>
+        <p class="small">Tap the stars. Be honest &mdash; good agents deserve credit, and future students deserve warning.</p>
+        <div id="srvStars"></div>
+
+        <fieldset class="srv-sub">
+          <legend>Overall, would you recommend this agent to your younger sibling?</legend>
+          <div class="srv-pills" id="srvRecommend" role="radiogroup" aria-label="Recommend to your younger sibling">
+            <button type="button" class="srv-pill" role="radio" aria-checked="false" data-rec="yes">Yes</button>
+            <button type="button" class="srv-pill" role="radio" aria-checked="false" data-rec="not_sure">Not sure</button>
+            <button type="button" class="srv-pill" role="radio" aria-checked="false" data-rec="no">No</button>
+          </div>
+        </fieldset>
+
+        <label for="srvWentWell">What went well? <span class="wtag">(optional, 280 characters)</span></label>
+        <textarea id="srvWentWell" class="field" maxlength="280" placeholder="What did they do well?"></textarea>
+        <p class="file-hint">Please don&rsquo;t name individual counsellors. Focus on what happened. Free text is reviewed before anything is published.</p>
+
+        <label for="srvWatchOut">What should future students watch out for? <span class="wtag">(optional, 280 characters)</span></label>
+        <textarea id="srvWatchOut" class="field" maxlength="280" placeholder="Anything the next student should check or ask about?"></textarea>
+        <p class="file-hint">Please don&rsquo;t name individual counsellors. Focus on what happened.</p>
+
+        <div class="srv-nav srv-nav-split">
+          <button type="button" class="btn btn-line" id="srvBackTo1">&#8592; Back</button>
+          <button type="button" class="btn btn-dark" id="srvToStep3">Continue &#8594;</button>
         </div>
-        <div>
-          <label for="srvPost">Post-visa support <span class="wtag">(10% weight)</span></label>
-          <select id="srvPost" class="field" required>
-            <option value="">Rate 1&ndash;5</option>
-            <option value="5">5 &mdash; Helped even after landing</option>
-            <option value="4">4</option><option value="3">3</option><option value="2">2</option>
-            <option value="1">1 &mdash; Vanished after the visa</option>
-          </select>
+      </fieldset>
+
+      <!-- Step 3: verification, identity last -->
+      <fieldset class="srv-step" id="srvStep3" style="display:none;">
+        <legend>Last step &mdash; prove you&rsquo;re a real student</legend>
+        <p class="small">Fake reviews would destroy StudyScore, so we verify every rating. Your details are used <b>only</b> for verification. They are never published, never shown to the agent, and never sold.</p>
+
+        <label for="srvStudentEmail">Email address</label>
+        <input type="email" id="srvStudentEmail" name="student_email" class="field" autocomplete="email" placeholder="you@example.com">
+        <p class="file-hint">We&rsquo;ll email you a one-tap verification link. No account, no password. Your review counts only once verified.</p>
+
+        <label for="srvStudentName">Full name <span class="wtag">(optional)</span></label>
+        <input type="text" id="srvStudentName" name="student_name" class="field" autocomplete="name" placeholder="Optional &mdash; helps us block duplicates">
+
+        <label for="srvWhatsapp">WhatsApp <span class="wtag">(optional)</span></label>
+        <input type="tel" id="srvWhatsapp" name="student_whatsapp" class="field" autocomplete="tel" placeholder="Optional &mdash; only if you&rsquo;re willing to answer one follow-up question">
+
+        <label for="srvFile">Verification document <span class="wtag">(optional)</span></label>
+        <input id="srvFile" name="doc" type="file" class="field" accept="image/*,application/pdf">
+        <p class="file-hint">An offer letter, fee receipt, or visa grant strengthens verification. Stored privately, never published, never shared with the agency. Every verified review counts equally &mdash; documents don&rsquo;t add extra weight. A fingerprint of the file blocks duplicate submissions.</p>
+
+        <label class="srv-check"><input type="checkbox" id="srvHonest"> <span>I used this agency myself and this is my honest experience.</span></label>
+        <label class="srv-check"><input type="checkbox" id="srvNotify"> <span>Email me when this agency&rsquo;s score goes live. <span class="wtag">(one email, optional)</span></span></label>
+
+        <div class="shield-note">How we protect the score: email verification, duplicate detection, unusual-volume checks, document spot-checks, and human review of free text before anything is published. Agents can reply to factual errors &mdash; they can never remove a review or see who wrote it.</div>
+
+        <div class="srv-nav srv-nav-split">
+          <button type="button" class="btn btn-line" id="srvBackTo2">&#8592; Back</button>
+          <button type="submit" id="srvBtn" class="btn btn-dark">Submit anonymous review</button>
         </div>
-      </div>
-
-      <label for="srvOverall">Overall satisfaction <span class="wtag">(30% weight)</span></label>
-      <select id="srvOverall" class="field" required>
-        <option value="">Rate 1&ndash;5</option>
-        <option value="5">5 &mdash; Would recommend to family</option>
-        <option value="4">4</option><option value="3">3</option><option value="2">2</option>
-        <option value="1">1 &mdash; Would warn people away</option>
-      </select>
-
-      <label for="srvComment">Anything future students should know? (optional)</label>
-      <textarea id="srvComment" name="comment" class="field" placeholder="Your experience in your own words. Never published with any identifying detail."></textarea>
-
-      <label for="srvFile">Verification document (optional but strengthens your review)</label>
-      <input id="srvFile" name="doc" type="file" class="field" accept="image/*,application/pdf">
-      <p class="file-hint">An offer letter, fee receipt, or visa page helps us verify your review is genuine. It is stored privately, never published, and never shared with the agency. A cryptographic fingerprint (SHA-256) of the file blocks duplicate submissions. Large images are compressed on your device before upload.</p>
-
-      <button type="submit" id="srvBtn" class="btn btn-dark">Submit review</button>
-      <div id="srvStatus" role="status" class="fstatus"></div>
-      <div class="fineprint">Your review enters a verification queue and counts toward the public StudyScore once verified. See our <a href="#/privacy">Privacy Policy</a>.</div>
+        <div id="srvStatus" role="status" class="fstatus"></div>
+        <p class="fineprint">Your review enters verification and counts toward the public StudyScore only once verified. Anonymous funnel counts (starts, completions) help us fix drop-off; they contain no identity. See our <a href="#/privacy">Privacy Policy</a>.</p>
+      </fieldset>
     </form>
+
+    <!-- Thank-you -->
+    <section id="srvThanks" class="card rate-form lf" style="display:none;" aria-label="Thank you">
+      <h3>Thank you &mdash; you&rsquo;re protecting the next family.</h3>
+      <p class="small" id="srvThanksCopy">Your review is saved and pending verification.</p>
+      <div id="srvThanksProgress"></div>
+      <ol class="srv-next">
+        <li><b>Verify</b> &mdash; tap the link in your email (check spam/promotions if it doesn&rsquo;t arrive).</li>
+        <li><b>It counts</b> &mdash; once verified, your review counts toward the agency&rsquo;s score. Unverified reviews never count.</li>
+        <li><b>Score publishes</b> &mdash; an Early score appears at 10 verified reviews; a full StudyScore at 25+.</li>
+      </ol>
+      <p class="small" id="srvThanksNotify"></p>
+      <p class="small"><b>Know someone else who used an agent?</b> Send them this link &mdash; every verified review protects the next family.</p>
+      <div class="srv-nav srv-nav-split">
+        <a class="btn btn-dark" id="srvShareWa" target="_blank" rel="noopener" href="https://wa.me/?text=I%20just%20rated%20my%20study%20abroad%20agent%20anonymously%20on%20StudyScore%20%E2%80%94%20India%27s%20first%20independent%20agent%20rating.%20Takes%203%20minutes%3A%20https%3A%2F%2Fstudyscore.in%2F%23%2Fsurvey">Share on WhatsApp</a>
+        <a class="btn btn-line" href="./studyscore-playbook-2026.pdf" download>Free Safety Playbook (PDF)</a>
+      </div>
+      <p class="fineprint">The Safety Playbook is the 10 checks to run before you pay any agent &mdash; keep it, or forward it to a junior who is choosing now.</p>
+    </section>
   </div>
 </main>
 
@@ -1149,7 +1263,7 @@ button.chip { appearance: none; font: inherit; }
     </div>
     <div class="legal">
       <h2>What we collect</h2>
-      <p>The StudyScore survey collects your name and email address solely to verify that reviews are genuine and to prevent fake-review spam. These identity fields are stored with restricted database access: they are never published, never readable through the public website connection, and never shared with any agency. The survey does not require a login. Responses are stored securely in our own database. Individual survey responses are never published and are never shared with any agency in identifiable form. Only aggregated, anonymised findings and scores appear publicly.</p>
+      <p>The StudyScore survey asks for your email address only at the final verification step (your name is optional), solely to verify that reviews are genuine and to prevent fake-review spam. Anonymous funnel counts (survey starts and completions, with a random session id and no identity) help us fix drop-off. These identity fields are stored with restricted database access: they are never published, never readable through the public website connection, and never shared with any agency. The survey does not require a login. Responses are stored securely in our own database. Individual survey responses are never published and are never shared with any agency in identifiable form. Only aggregated, anonymised findings and scores appear publicly.</p>
       <p>If you choose to attach an optional verification document (such as an offer letter or fee receipt), it is stored privately, used only to verify that the review is genuine, and never published or shared with any agency. We retain a cryptographic fingerprint (SHA-256 hash) of the file to block duplicate submissions. Images may be compressed on your device before upload.</p>
       <p>If you submit an inquiry form on an agent profile page, you choose to share the details you enter (such as your name, contact information, and message). We use that information only to route and respond to your inquiry through our lead management system. We do not sell personal data.</p>
       <h2>Cookies and third parties</h2>
@@ -1221,7 +1335,7 @@ button.chip { appearance: none; font: inherit; }
     <h3 id="guardianTitle">Thank you &mdash; your review is in.</h3>
     <p>Your review now enters verification. Once verified, it counts toward your agent's StudyScore &mdash; Early scores publish at 10 verified reviews. No agent will ever know who you are.</p>
     <p class="guardian-share">Know someone else who used an agent? Send them the survey &mdash; every verified review protects the next family.</p>
-    <a class="btn btn-dark" target="_blank" rel="noopener" href="https://wa.me/?text=I%20just%20anonymously%20rated%20my%20study%20abroad%20agent%20on%20StudyScore%20%E2%80%94%20India%27s%20independent%20consumer%20index.%20Rate%20yours%20and%20protect%20the%20next%20student%3A%20https%3A%2F%2Fstudyscore.in%2F%23%2Fsurvey">Share on WhatsApp</a>
+    <a class="btn btn-dark" target="_blank" rel="noopener" href="https://wa.me/?text=I%20just%20anonymously%20rated%20my%20study%20abroad%20agent%20on%20StudyScore%20%E2%80%94%20India%27s%20first%20independent%20agent%20rating.%20Takes%203%20minutes%3A%20https%3A%2F%2Fstudyscore.in%2F%23%2Fsurvey">Share on WhatsApp</a>
     <button type="button" class="btn btn-line" onclick="closeGuardianOverlay()">Continue</button>
   </div>
 </div>
@@ -1331,7 +1445,7 @@ button.chip { appearance: none; font: inherit; }
       DEMO_MODE ships as false. Flip it to true locally to smoke-test.
 
    SCORING MODEL (verified rows only in production)
-     SurveyScore = 0.20*fee + 0.15*comm + 0.25*visa + 0.10*post + 0.30*overall  (1-5)
+     SurveyScore (locked weights, N/A reweighted) = 0.25*visa + 0.25*offer + 0.20*fee + 0.15*counselling + 0.15*post-admit  (1-5)
      Decay W(t) = exp(-LAMBDA * ageDays), LAMBDA = ln(2)/180 (50% per 180 days)
      R = sum(W*score)/sum(W) per agent; C_global = pooled decayed mean
      FinalScore = ( v/(v+m) )*R + ( m/(v+m) )*C_global, m = 10
@@ -1462,16 +1576,16 @@ var SEED_AGENTS = [
    "collecting", which is exactly what a smoke test must cover.
 -------------------------------------------------------------------- */
 var DEMO_SURVEYS = [
-  { slug: "leap-scholar", daysAgo: 12,  fee: 4, comm: 5, visa: 4, post: 3, overall: 4, destination: "UK",        university: "University of Leeds" },
-  { slug: "leap-scholar", daysAgo: 60,  fee: 3, comm: 4, visa: 4, post: 2, overall: 4, destination: "Canada",    university: "University of Toronto" },
-  { slug: "leap-scholar", daysAgo: 210, fee: 5, comm: 4, visa: 5, post: 4, overall: 5, destination: "Australia", university: "Deakin University" },
-  { slug: "canam-consultants", daysAgo: 25,  fee: 2, comm: 3, visa: 4, post: 2, overall: 3, destination: "Canada",    university: "Conestoga College" },
-  { slug: "canam-consultants", daysAgo: 95,  fee: 3, comm: 3, visa: 3, post: 3, overall: 3, destination: "Canada",    university: "University of Windsor" },
-  { slug: "canam-consultants", daysAgo: 400, fee: 4, comm: 4, visa: 4, post: 3, overall: 4, destination: "UK",        university: "Coventry University" },
-  { slug: "idp-education", daysAgo: 40,  fee: 4, comm: 4, visa: 4, post: 4, overall: 4, destination: "Australia", university: "Monash University" },
-  { slug: "idp-education", daysAgo: 150, fee: 4, comm: 3, visa: 4, post: 3, overall: 4, destination: "UK",        university: "University of Birmingham" },
-  { slug: "edwise-international", daysAgo: 75,  fee: 3, comm: 4, visa: 3, post: 2, overall: 3, destination: "USA",       university: "Arizona State University" },
-  { slug: "pyramid-eservices",    daysAgo: 30,  fee: 4, comm: 4, visa: 5, post: 3, overall: 4, destination: "Canada",    university: "University of Manitoba" }
+  { slug: "leap-scholar", daysAgo: 12,  fee: 4, counselling: 5, offer: 4, visa: 4, post: 3, destination: "UK",        university: "University of Leeds" },
+  { slug: "leap-scholar", daysAgo: 60,  fee: 3, counselling: 4, offer: 4, visa: 4, post: 2, destination: "Canada",    university: "University of Toronto" },
+  { slug: "leap-scholar", daysAgo: 210, fee: 5, counselling: 4, offer: 5, visa: 5, post: 4, destination: "Australia", university: "Deakin University" },
+  { slug: "canam-consultants", daysAgo: 25,  fee: 2, counselling: 3, offer: 4, visa: 4, post: 2, destination: "Canada",    university: "Conestoga College" },
+  { slug: "canam-consultants", daysAgo: 95,  fee: 3, counselling: 3, offer: 3, visa: 3, post: 3, destination: "Canada",    university: "University of Windsor" },
+  { slug: "canam-consultants", daysAgo: 400, fee: 4, counselling: 4, offer: 4, visa: 4, post: 3, destination: "UK",        university: "Coventry University" },
+  { slug: "idp-education", daysAgo: 40,  fee: 4, counselling: 4, offer: 4, visa: 4, post: 4, destination: "Australia", university: "Monash University" },
+  { slug: "idp-education", daysAgo: 150, fee: 4, counselling: 3, offer: 4, visa: 4, post: 3, destination: "UK",        university: "University of Birmingham" },
+  { slug: "edwise-international", daysAgo: 75,  fee: 3, counselling: 4, offer: 3, visa: 3, post: 2, destination: "USA",       university: "Arizona State University" },
+  { slug: "pyramid-eservices",    daysAgo: 30,  fee: 4, counselling: 4, offer: 5, visa: 5, post: 3, destination: "Canada",    university: "University of Manitoba" }
 ];
 
 /* Fast lookup: which dropdown ids are local seed/demo placeholders. */
@@ -1510,10 +1624,11 @@ function mountDemoSurveys(agents) {
       destination: d.destination,
       university: d.university,
       fee_transparency: d.fee,
-      communication: d.comm,
+      counselling_quality: d.counselling,
+      offer_quality: d.offer,
       visa_support: d.visa,
+      post_admit_support: d.post,
       post_visa_support: d.post,
-      overall_satisfaction: d.overall,
       created_at: new Date(Date.now() - d.daysAgo * 86400000).toISOString()
     };
   }).filter(function (r) { return r.agent_id; });
@@ -1540,8 +1655,16 @@ function loadData(force) {
   }
   var agentsQ = sb.from("agents").select("*").order("name", { ascending: true });
   var surveysQ = sb.from("surveys")
-    .select("agent_id, destination, fee_transparency, communication, visa_support, post_visa_support, overall_satisfaction, created_at")
-    .eq("status", "verified");   /* uses surveys_agent_status_idx B-Tree */
+    .select("agent_id, destination, fee_transparency, counselling_quality, offer_quality, visa_support, post_admit_support, post_visa_support, recommend_sibling, created_at")
+    .eq("status", "verified")
+    .then(function (r) {
+      if (r.error) { /* migration not run yet: legacy columns only */
+        return sb.from("surveys")
+          .select("agent_id, destination, fee_transparency, communication, visa_support, post_visa_support, overall_satisfaction, created_at")
+          .eq("status", "verified");
+      }
+      return r;
+    });
   return Promise.all([agentsQ, surveysQ]).then(function (res) {
     var aErr = res[0].error, sErr = res[1].error;
     var agents = (!aErr && res[0].data && res[0].data.length) ? res[0].data : SEED_AGENTS.slice();
@@ -1559,12 +1682,32 @@ function findAgent(agents, citySlug, slug) {
 }
 
 /* --------------- Scoring engine: decay + Bayesian average --------------- */
+/* Locked weights with N/A reweighting: a parameter marked not applicable
+   (null) drops out and the remaining weights renormalise to 100%.
+   Legacy rows that only carry the old fields (communication /
+   overall_satisfaction) return null and never fabricate a score under
+   the new methodology; computeScores skips them. */
+var SCORE_WEIGHTS = [
+  ["visa_support", 0.25], ["offer_quality", 0.25], ["fee_transparency", 0.20],
+  ["counselling_quality", 0.15], ["post_admit_support", 0.15]
+];
 function surveyScore(s) {
-  return 0.20 * s.fee_transparency +
-         0.15 * s.communication +
-         0.25 * s.visa_support +
-         0.10 * s.post_visa_support +
-         0.30 * s.overall_satisfaction;
+  var sum = 0, wsum = 0;
+  for (var i = 0; i < SCORE_WEIGHTS.length; i++) {
+    var v = s[SCORE_WEIGHTS[i][0]];
+    if (v === null || v === undefined) {
+      /* post_admit_support falls back to the legacy column name only when
+         the row is a Sprint 2 row (has offer/counselling fields). */
+      if (SCORE_WEIGHTS[i][0] === "post_admit_support" && s.post_visa_support != null &&
+          (s.offer_quality != null || s.counselling_quality != null)) v = s.post_visa_support;
+      else continue;
+    }
+    sum += SCORE_WEIGHTS[i][1] * v; wsum += SCORE_WEIGHTS[i][1];
+  }
+  /* Require the always-applicable core (fee + counselling + offer) so a
+     partial legacy row can never produce a score. */
+  if (s.fee_transparency == null || s.counselling_quality == null || s.offer_quality == null) return null;
+  return wsum > 0 ? (sum / wsum) : null;
 }
 function decayWeight(createdAt) {
   var ageDays = Math.max(0, (Date.now() - new Date(createdAt).getTime()) / 86400000);
@@ -1575,8 +1718,9 @@ function computeScores(surveys) {
   for (var i = 0; i < surveys.length; i++) {
     var s = surveys[i];
     if (!s.agent_id) continue;
-    var w = decayWeight(s.created_at);
     var sc = surveyScore(s);
+    if (sc === null) continue; /* legacy/partial row: never fabricates a score */
+    var w = decayWeight(s.created_at);
     if (!byAgent[s.agent_id]) byAgent[s.agent_id] = { v: 0, sumW: 0, sumWS: 0 };
     var b = byAgent[s.agent_id];
     b.v += 1; b.sumW += w; b.sumWS += w * sc;
@@ -2190,163 +2334,467 @@ function downscaleImage(file) {
     img.src = url;
   });
 }
-function fillSurveyAgentSelect(agents, preselectSlug) {
-  var sel = document.getElementById("srvAgent");
-  sel.innerHTML = '<option value="">Select your agency&hellip;</option>';
-  agents.forEach(function (a) {
-    var o = document.createElement("option");
-    o.value = a.id;
-    o.textContent = a.name + (a.city ? " (" + a.city + ")" : "");
-    if (preselectSlug && a.slug === preselectSlug) o.selected = true;
-    sel.appendChild(o);
-  });
-  var other = document.createElement("option");
-  other.value = "UNLISTED";
-  other.textContent = "\u2795 My Agent is Not Listed / Add New Agent";
-  sel.appendChild(other);
+/* ================= Sprint 2: rating-first survey (SS-09..SS-12) =================
+   Rating first, identity last. Steps 1-2 collect no identity detail.
+   Analytics (SS-12): anonymous funnel events only — event name, a random
+   per-page-load session id, agency slug, timestamp. No identity, no free
+   text. Events go to dataLayer/console and, when the review_events table
+   exists (see supabase/migrations/20261217_sprint2_survey.sql), to
+   Supabase; every failure is swallowed so analytics can never break the
+   survey. Read funnel numbers in Supabase: select event_name, count(*)
+   from review_events group by 1; completion = submit/survey_start,
+   verification = email_verified/submit. */
+var srvSessionId = "s" + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+function trackEvent(name, meta) {
+  try {
+    var payload = { event_name: name, session_id: srvSessionId, agent_slug: (meta && meta.agent_slug) || null, metadata: meta || {} };
+    if (window.dataLayer) window.dataLayer.push(Object.assign({ event: name }, payload));
+    if (window.console && console.info) console.info("[studyscore-event]", name, payload);
+    if (SANDBOX) { sandboxInsert("review_events", payload); return; }
+    if (sb) {
+      sb.from("review_events").insert(payload).then(function () {}, function () {});
+    }
+  } catch (e) { /* analytics must never break the survey */ }
 }
+
+var SRV_QUESTIONS = [
+  { key: "counselling_quality", title: "Counselling quality", weight: 15, na: false,
+    text: "How good was the advice on courses, universities, and your chances?" },
+  { key: "fee_transparency", title: "Fee transparency", weight: 20, na: false,
+    text: "Were all charges explained upfront, with no surprises later?" },
+  { key: "offer_quality", title: "Offer quality", weight: 25, na: false,
+    text: "Did you get offers from universities that genuinely fit your profile and budget?" },
+  { key: "visa_support", title: "Visa support", weight: 25, na: true,
+    text: "How well did they prepare your visa file and interview?" },
+  { key: "post_admit_support", title: "Post-admit support", weight: 15, na: true,
+    text: "After your visa, did they help with accommodation, loans, forex, and departure?" }
+];
+var srvState = {
+  step: 0, started: false, agentId: "", agentSlug: "", agentName: "",
+  stage: "", recommend: "", ratings: {}, na: {}
+};
+SRV_QUESTIONS.forEach(function (q) { srvState.ratings[q.key] = 0; srvState.na[q.key] = false; });
+
+function srvEl(id) { return document.getElementById(id); }
+function srvShowStep(n) {
+  srvState.step = n;
+  srvEl("srvLanding").style.display = n === 0 ? "" : "none";
+  srvEl("mainSurveyForm").style.display = n >= 1 && n <= 3 ? "" : "none";
+  srvEl("srvThanks").style.display = n === 4 ? "" : "none";
+  [1, 2, 3].forEach(function (i) {
+    var el = srvEl("srvStep" + i);
+    if (el) el.style.display = i === n ? "" : "none";
+  });
+  if (n >= 1 && n <= 3) {
+    srvEl("srvStepLabel").textContent = "Step " + n + " of 3";
+    srvEl("srvProgressFill").style.width = (n * 33.333) + "%";
+  }
+  srvEl("srvStepError").style.display = "none";
+  var view = srvEl("view-survey");
+  if (view && n > 0) view.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+function srvError(msg, focusId) {
+  var e = srvEl("srvStepError");
+  e.textContent = msg;
+  e.style.display = "block";
+  if (focusId && srvEl(focusId)) srvEl(focusId).focus();
+  e.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+function srvRenderStars() {
+  var host = srvEl("srvStars");
+  host.innerHTML = SRV_QUESTIONS.map(function (q) {
+    var stars = "";
+    for (var v = 1; v <= 5; v++) {
+      stars += '<button type="button" class="srv-star' + (srvState.ratings[q.key] >= v ? " on" : "") +
+        '" data-q="' + q.key + '" data-v="' + v + '" role="radio" aria-checked="' + (srvState.ratings[q.key] === v) +
+        '" aria-label="' + q.title + ": " + v + ' of 5">&#9733;</button>';
+    }
+    return '<div class="srv-q' + (srvState.na[q.key] ? " is-na" : "") + '" id="srvQ-' + q.key + '">' +
+      '<div class="srv-q-head"><span class="srv-q-title">' + q.title + '</span>' +
+      '<span class="wtag">' + q.weight + '% of score</span></div>' +
+      '<p class="srv-q-text">' + q.text + '</p>' +
+      '<div class="srv-stars" role="radiogroup" aria-label="' + q.title + '">' + stars +
+      (q.na ? '<button type="button" class="srv-na" data-na="' + q.key + '" aria-pressed="' + srvState.na[q.key] + '">Not applicable</button>' : "") +
+      '</div><div class="srv-star-ends"><span>1 &middot; Very poor</span><span>5 &middot; Excellent</span></div></div>';
+  }).join("");
+  host.querySelectorAll(".srv-star").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var k = b.getAttribute("data-q");
+      srvState.ratings[k] = parseInt(b.getAttribute("data-v"), 10);
+      srvState.na[k] = false;
+      srvRenderStars();
+    });
+  });
+  host.querySelectorAll(".srv-na").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var k = b.getAttribute("data-na");
+      srvState.na[k] = !srvState.na[k];
+      if (srvState.na[k]) srvState.ratings[k] = 0;
+      srvRenderStars();
+    });
+  });
+}
+
+function srvAgentOptions(filter) {
+  var agents = (cache.agents && cache.agents.length) ? cache.agents : SEED_AGENTS;
+  var q = (filter || "").toLowerCase();
+  return agents.filter(function (a) {
+    return !q || (a.name + " " + (a.city || "")).toLowerCase().indexOf(q) !== -1;
+  });
+}
+function srvRenderAgentList(filter) {
+  var list = srvEl("srvAgentList");
+  var opts = srvAgentOptions(filter);
+  list.innerHTML = opts.length
+    ? opts.map(function (a) {
+        return '<button type="button" class="srv-combo-opt" role="option" data-id="' + esc(a.id) +
+          '" data-slug="' + esc(a.slug) + '" data-name="' + esc(a.name) + '" data-city="' + esc(a.city || "") + '">' +
+          esc(a.name) + (a.city ? ' <small>(' + esc(a.city) + ')</small>' : "") + "</button>";
+      }).join("")
+    : '<div class="srv-combo-opt" aria-disabled="true">No match &mdash; use &ldquo;My agent isn&rsquo;t listed&rdquo; below.</div>';
+  list.style.display = "";
+  srvEl("srvAgentSearch").setAttribute("aria-expanded", "true");
+  list.querySelectorAll(".srv-combo-opt[data-id]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      srvSelectAgent(b.getAttribute("data-id"), b.getAttribute("data-slug"),
+        b.getAttribute("data-name"), b.getAttribute("data-city"));
+    });
+  });
+}
+function srvSelectAgent(id, slug, name, city) {
+  srvState.agentId = id; srvState.agentSlug = slug; srvState.agentName = name;
+  srvEl("srvAgentSearch").value = name + (city ? " (" + city + ")" : "");
+  srvEl("srvAgentList").style.display = "none";
+  srvEl("srvAgentSearch").setAttribute("aria-expanded", "false");
+  srvEl("unlistedAgentWrapper").style.display = "none";
+  srvEl("srvAgentChosen").textContent = "Selected: " + name + (city ? ", " + city : "") + ". You can change this by typing again.";
+  if (city && !srvEl("srvCity").value) srvEl("srvCity").value = city;
+}
+function srvSelectUnlisted() {
+  srvState.agentId = "UNLISTED"; srvState.agentSlug = ""; srvState.agentName = "";
+  srvEl("srvAgentList").style.display = "none";
+  srvEl("unlistedAgentWrapper").style.display = "block";
+  srvEl("srvAgentChosen").textContent = "Adding a new agency &mdash; your review still counts once verified.";
+  srvEl("srvUnlistedName").focus();
+}
+
+function srvValidateStep1() {
+  if (!srvState.agentId) { srvError("Please choose your agency from the list, or tap \u201CMy agent isn\u2019t listed\u201D.", "srvAgentSearch"); return false; }
+  if (srvState.agentId === "UNLISTED") {
+    if (!srvEl("srvUnlistedName").value.trim() || !srvEl("srvUnlistedCity").value.trim()) {
+      srvError("Please add the agency name and branch city so your review counts for the right agency.", "srvUnlistedName"); return false;
+    }
+  }
+  if (!srvEl("srvCity").value.trim() && srvState.agentId === "UNLISTED") srvEl("srvCity").value = srvEl("srvUnlistedCity").value.trim();
+  if (!srvEl("srvDest").value) { srvError("Please choose your destination country.", "srvDest"); return false; }
+  if (!srvEl("srvIntake").value) { srvError("Please choose your intake year.", "srvIntake"); return false; }
+  if (!srvState.stage) { srvError("Please tell us how far you got with this agency."); return false; }
+  return true;
+}
+function srvValidateStep2() {
+  for (var i = 0; i < SRV_QUESTIONS.length; i++) {
+    var q = SRV_QUESTIONS[i];
+    if (!srvState.na[q.key] && !srvState.ratings[q.key]) {
+      srvError("Please rate " + q.title.toLowerCase() + (q.na ? ", or mark it Not applicable." : "."));
+      var el = srvEl("srvQ-" + q.key);
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+      return false;
+    }
+  }
+  if (!srvState.recommend) { srvError("One last tap: would you recommend this agent to your younger sibling?"); return false; }
+  return true;
+}
+
 function initSurveyView(preselectSlug) {
   loadData(false).then(function (data) {
-    fillSurveyAgentSelect(data.agents, preselectSlug || "");
+    if (preselectSlug) {
+      var match = null;
+      (data.agents || []).forEach(function (a) { if (a.slug === preselectSlug) match = a; });
+      if (match && !srvState.agentId) srvSelectAgent(match.id, match.slug, match.name, match.city || "");
+    }
+  });
+  /* Returning from the verification email link (?verified=1#/survey). */
+  if (/[?&]verified=1/.test(location.search) && !srvState._verifiedTracked) {
+    srvState._verifiedTracked = true;
+    trackEvent("email_verified", {});
+    var banner = srvEl("srvVerifiedBanner");
+    banner.style.display = "";
+    banner.innerHTML = "<b>Email verified.</b> Thank you &mdash; once moderation checks pass, your review counts toward the agency&rsquo;s StudyScore. Early scores publish at 10 verified reviews.";
+  }
+}
+
+function srvUuid() {
+  if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+  return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function (c) {
+    var r = Math.random() * 16 | 0, v = c === "x" ? r : (r & 0x3 | 0x8);
+    return v.toString(16);
   });
 }
+/* Client-side duplicate/velocity guard (SS-11): remember a hash of
+   email+agency locally so an accidental double-submit is caught before it
+   reaches the database. The database unique index is the real gate. */
+function srvLocalGuard(email, agencyKey) {
+  try {
+    var key = "studyscore_submitted";
+    var arr = JSON.parse(localStorage.getItem(key) || "[]");
+    var stamp = email.toLowerCase() + "|" + agencyKey;
+    var now = Date.now();
+    var duplicate = arr.some(function (e) { return e.k === stamp; });
+    var recent = arr.filter(function (e) { return now - e.t < 3600000; }).length;
+    return { duplicate: duplicate, velocity: recent >= 3,
+      record: function () { arr.push({ k: stamp, t: now }); localStorage.setItem(key, JSON.stringify(arr.slice(-50))); } };
+  } catch (e) { return { duplicate: false, velocity: false, record: function () {} }; }
+}
+
 function submitSurvey() {
-  var f = document.getElementById("mainSurveyForm");
-  var btn = document.getElementById("srvBtn");
-  if (f.website && f.website.value) {   /* honeypot */
-    setSrvStatus("ok", "Thank you. Your review has been recorded.");
+  var f = srvEl("mainSurveyForm");
+  var btn = srvEl("srvBtn");
+  if (f.website && f.website.value) { /* honeypot */
+    srvShowThanks({ agencyName: srvState.agentName || "your agency", verifiedCount: 0, emailSent: false, sandbox: true });
     return;
   }
-  var agentVal = document.getElementById("srvAgent").value;
-  var studentName  = document.getElementById("srvStudentName").value.trim();
-  var studentEmail = document.getElementById("srvStudentEmail").value.trim();
-  var ratings = {
-    fee_transparency: parseInt(document.getElementById("srvFee").value, 10),
-    communication: parseInt(document.getElementById("srvComm").value, 10),
-    visa_support: parseInt(document.getElementById("srvVisa").value, 10),
-    post_visa_support: parseInt(document.getElementById("srvPost").value, 10),
-    overall_satisfaction: parseInt(document.getElementById("srvOverall").value, 10)
-  };
-  var dest = document.getElementById("srvDest").value;
-  if (studentName.length < 2 || !/^\S+@\S+\.\S+$/.test(studentEmail)) {
-    setSrvStatus("err", "Please enter your name and a valid email address. They are used only for verification and are never published.");
-    return;
-  }
-  if (!agentVal || !dest || Object.keys(ratings).some(function (k) { return !ratings[k]; })) {
-    setSrvStatus("err", "Please select your agency, destination, and all five ratings.");
-    return;
-  }
-  var unlistedName = document.getElementById("srvUnlistedName").value.trim();
-  var unlistedCity = document.getElementById("srvUnlistedCity").value.trim();
-  if (agentVal === "UNLISTED" && (!unlistedName || !unlistedCity)) {
-    setSrvStatus("err", "Please enter the agency name and branch city so the community index can track it.");
-    return;
-  }
-  if (!sb) {
-    setSrvStatus("err", "The survey system is being upgraded and is temporarily offline. Please email " + CONTACT_EMAIL + " and we will record your review manually.");
-    return;
-  }
-  var fileInput = document.getElementById("srvFile");   /* matches <input id="srvFile"> in the survey form */
+  var email = srvEl("srvStudentEmail").value.trim();
+  if (!/^\S+@\S+\.\S+$/.test(email)) { srvError("Please enter a valid email address &mdash; it is used only to verify your review.", "srvStudentEmail"); return; }
+  if (!srvEl("srvHonest").checked) { srvError("Please confirm this is your own honest experience."); return; }
+  var fileInput = srvEl("srvFile");
   var file = fileInput.files && fileInput.files[0] ? fileInput.files[0] : null;
-  if (file && file.size > 10 * 1024 * 1024) {
-    setSrvStatus("err", "Please attach a file under 10 MB.");
+  if (file && file.size > 10 * 1024 * 1024) { srvError("Please attach a file under 10 MB.", "srvFile"); return; }
+  if (!sb && !SANDBOX) {
+    setSrvStatus("err", "The survey system is temporarily offline. Please email " + CONTACT_EMAIL + " and we will record your review manually.");
     return;
   }
+
+  var isUnlisted = srvState.agentId === "UNLISTED";
+  var isSeedAgent = !isUnlisted && SEED_AGENT_IDS[srvState.agentId] === true;
+  var agencyName = isUnlisted ? srvEl("srvUnlistedName").value.trim() : srvState.agentName;
+  var agencyKey = isUnlisted ? ("unlisted:" + agencyName.toLowerCase()) : (srvState.agentSlug || srvState.agentId);
+  var guard = srvLocalGuard(email, agencyKey);
+  if (guard.duplicate) {
+    setSrvStatus("err", "It looks like you have already reviewed this agency with this email. One verified review per student per agency keeps scores honest. If this is wrong, email " + CONTACT_EMAIL + ".");
+    return;
+  }
+
   btn.disabled = true;
-  setSrvStatus("ok", "Processing your submission locally\u2026");
+  setSrvStatus("ok", "Saving your review\u2026");
+  trackEvent("submit", { agent_slug: srvState.agentSlug || null });
 
   var docHash = null, docPath = null, secureUrl = null;
   var chain = Promise.resolve();
-
-  if (file && !SANDBOX) {                      /* sandbox mode never uploads binaries */
+  if (file && !SANDBOX) {
     chain = chain
-      .then(function () { return hashFileSHA256(file); })      /* hash ORIGINAL bytes */
-      .then(function (hex) {
-        docHash = hex;
-        return downscaleImage(file);                            /* compress for storage */
-      })
+      .then(function () { return hashFileSHA256(file); })
+      .then(function (hex) { docHash = hex; return downscaleImage(file); })
       .then(function (blob) {
         var ext = (file.type === "application/pdf") ? "pdf" : "jpg";
-        return sb.storage.from(DOC_BUCKET)
-          .upload(docHash + "." + ext, blob, { upsert: false, contentType: blob.type || file.type });
+        return sb.storage.from(DOC_BUCKET).upload(docHash + "." + ext, blob, { upsert: false, contentType: blob.type || file.type });
       })
       .then(function (res) {
         if (res && res.data && res.data.path) {
           docPath = res.data.path;
-          /* Private-bucket object reference: resolvable ONLY with the
-             service role / dashboard, never publicly. */
           secureUrl = SUPABASE_URL + "/storage/v1/object/" + DOC_BUCKET + "/" + res.data.path;
         }
-        /* Storage duplicate or policy errors are non-fatal: the DB unique
-           constraint on document_crypto_hash is the real gate. */
       })
       .catch(function (e) { console.warn("StudyScore: doc upload skipped (non-fatal)", e); });
   }
 
+  var surveyId = srvUuid();
+  var verificationToken = srvUuid();
+  var notify = srvEl("srvNotify").checked;
+  var wentWell = srvEl("srvWentWell").value.trim() || null;
+  var watchOut = srvEl("srvWatchOut").value.trim() || null;
+
   chain.then(function () {
-    /* Seed/demo agents exist only in this file, not in the agents table.
-       Sending their placeholder UUIDs would violate the surveys.agent_id
-       foreign-key constraint, so they are submitted as a named unlisted
-       agency (agent_id null) and the insert always passes constraints. */
-    var isSeedAgent = agentVal !== "UNLISTED" && SEED_AGENT_IDS[agentVal] === true;
-    var seedAgentName = null;
-    if (isSeedAgent && cache.agents) {
-      for (var si = 0; si < cache.agents.length; si++) {
-        if (cache.agents[si].id === agentVal) {
-          seedAgentName = cache.agents[si].name + (cache.agents[si].city ? " (" + cache.agents[si].city + ")" : "");
-          break;
-        }
-      }
-    }
-    var row = {
-      student_name: studentName,        /* backend-only: blocked from public reads at the DB grant level */
-      student_email: studentEmail,      /* backend-only: blocked from public reads at the DB grant level */
-      agent_id: (agentVal === "UNLISTED" || isSeedAgent) ? null : agentVal,   /* null bypasses the FK trap */
-      unlisted_agent_name: agentVal === "UNLISTED"
-        ? unlistedName
-        : (isSeedAgent ? seedAgentName : null),
-      destination: dest,
-      city: (agentVal === "UNLISTED" && unlistedCity) ? unlistedCity : (document.getElementById("srvCity").value.trim() || null),
-      university: document.getElementById("srvUni").value.trim() || null,
-      fee_transparency: ratings.fee_transparency,
-      communication: ratings.communication,
-      visa_support: ratings.visa_support,
-      post_visa_support: ratings.post_visa_support,
-      overall_satisfaction: ratings.overall_satisfaction,
-      comment: document.getElementById("srvComment").value.trim() || null,
+    var base = {
+      id: surveyId,
+      student_name: srvEl("srvStudentName").value.trim() || null,
+      student_email: email,
+      agent_id: (isUnlisted || isSeedAgent) ? null : srvState.agentId,
+      unlisted_agent_name: isUnlisted ? agencyName : (isSeedAgent ? (agencyName + (srvEl("srvCity").value.trim() ? " (" + srvEl("srvCity").value.trim() + ")" : "")) : null),
+      destination: srvEl("srvDest").value,
+      city: srvEl("srvCity").value.trim() || null,
+      university: srvEl("srvUni").value.trim() || null,
+      fee_transparency: srvState.ratings.fee_transparency || null,
+      visa_support: srvState.na.visa_support ? null : srvState.ratings.visa_support,
+      post_visa_support: srvState.na.post_admit_support ? null : srvState.ratings.post_admit_support,
+      comment: [wentWell, watchOut].filter(Boolean).join("\n\n") || null,
       document_crypto_hash: docHash,
       doc_path: docPath,
       secure_proof_url: secureUrl,
       status: "pending"
     };
-    return SANDBOX ? sandboxInsert("surveys", row) : sb.from("surveys").insert(row);
+    /* Full Sprint 2 payload (needs the migration). New fields are also
+       packed into extra_sprint2 so nothing is lost if columns differ. */
+    var full = Object.assign({}, base, {
+      counselling_quality: srvState.ratings.counselling_quality || null,
+      offer_quality: srvState.ratings.offer_quality || null,
+      post_admit_support: srvState.na.post_admit_support ? null : srvState.ratings.post_admit_support,
+      branch_city: srvEl("srvCity").value.trim() || null,
+      intake_year: srvEl("srvIntake").value || null,
+      journey_stage: srvState.stage,
+      recommend_sibling: srvState.recommend,
+      what_went_well: wentWell,
+      watch_out_for: watchOut,
+      student_whatsapp: srvEl("srvWhatsapp").value.trim() || null,
+      notify_on_publish: notify,
+      verification_token: verificationToken,
+      moderation_status: "pending",
+      velocity_flag: guard.velocity,
+      document_verified: false,
+      survey_version: 2
+    });
+    /* Legacy-compatible fallback: if the migration has not run yet, the
+       full insert fails on unknown columns. Pack every new field as JSON
+       into the existing comment column so the submission is never lost,
+       and leave legacy rating columns that no longer map (communication,
+       overall_satisfaction) null rather than fabricating them. */
+    var packed = {
+      sprint2: true, counselling_quality: full.counselling_quality,
+      offer_quality: full.offer_quality, post_admit_support: full.post_admit_support,
+      branch_city: full.branch_city, intake_year: full.intake_year,
+      journey_stage: full.journey_stage, recommend_sibling: full.recommend_sibling,
+      what_went_well: wentWell, watch_out_for: watchOut,
+      notify_on_publish: notify, verification_token: verificationToken,
+      velocity_flag: guard.velocity
+    };
+    var legacy = Object.assign({}, base, {
+      comment: "[SS2] " + JSON.stringify(packed) + (base.comment ? "\n\n" + base.comment : "")
+    });
+    if (SANDBOX) return sandboxInsert("surveys", full);
+    return sb.from("surveys").insert(full).then(function (res) {
+      if (res.error && (res.error.code === "PGRST204" || res.error.code === "42703" || /column|schema cache/i.test(res.error.message || ""))) {
+        console.warn("StudyScore: Sprint 2 columns missing; using legacy fallback payload. Run supabase/migrations/20261217_sprint2_survey.sql.");
+        return sb.from("surveys").insert(legacy);
+      }
+      return res;
+    });
   }).then(function (res) {
-    btn.disabled = false;
     if (res.error) {
+      btn.disabled = false;
       if (res.error.code === "23505") {
-        showModal("Submission Flagged",
-          "This specific verification document has already been registered on our network tracker. Each document can support only one review. If you believe this is an error, email " + CONTACT_EMAIL + ".");
-        setSrvStatus("err", "Duplicate verification document detected. Submission blocked.");
+        setSrvStatus("err", "This review looks like a duplicate (same email and agency, or the same verification document). Each student can review an agency once. If you believe this is an error, email " + CONTACT_EMAIL + ".");
       } else {
         console.error("StudyScore: survey insert failed", res.error);
         setSrvStatus("err", sbErrText(res.error));
       }
-      return;
+      return null;
     }
-    document.getElementById("mainSurveyForm").reset();
-    document.getElementById("unlistedAgentWrapper").style.display = "none";
-    document.getElementById("srvUnlistedName").required = false;
-    document.getElementById("srvUnlistedCity").required = false;
-    setSrvStatus("ok", "Thank you. Your review has been received and is pending verification. Verified reviews power the public StudyScore.");
-    document.getElementById("mainSurveyForm").classList.add("fade-out");
-    openGuardianOverlay();
+    guard.record();
+    /* Email verification (SS-10): Supabase Auth magic link. The review
+       stays status='pending' and does not count until the database
+       trigger in the migration flips it on email confirmation. If Auth
+       is not configured yet, the review is still saved and we say so
+       honestly instead of claiming an email was sent. */
+    if (SANDBOX) return { emailSent: false, sandbox: true };
+    if (!sb.auth || !sb.auth.signInWithOtp) return { emailSent: false, sandbox: false };
+    return sb.auth.signInWithOtp({
+      email: email,
+      options: {
+        emailRedirectTo: window.location.origin + "/?verified=1#/survey",
+        data: { survey_id: surveyId, verification_token: verificationToken }
+      }
+    }).then(function (otp) {
+      return { emailSent: !otp.error, sandbox: false, otpError: otp.error || null };
+    }).catch(function () { return { emailSent: false, sandbox: false }; });
+  }).then(function (outcome) {
+    if (!outcome) return;
+    btn.disabled = false;
+    var verifiedCount = 0;
+    if (cache.surveys && !isUnlisted && !isSeedAgent) {
+      verifiedCount = cache.surveys.filter(function (s) { return s.agent_id === srvState.agentId; }).length;
+    }
     cache.ts = 0;
+    srvShowThanks({ agencyName: agencyName, verifiedCount: verifiedCount,
+      emailSent: outcome.emailSent, sandbox: outcome.sandbox, notify: notify });
   }).catch(function (err) {
     btn.disabled = false;
     console.error("StudyScore: survey submit crashed", err);
-    setSrvStatus("err", "Network error: could not reach the database at " + SUPABASE_URL +
-      ". Verify this exact URL appears under Supabase dashboard > Settings > API, then retry. (" +
-      (err && err.message ? err.message : err) + ")");
+    setSrvStatus("err", "Network error: we could not save your review. Please retry, or email " + CONTACT_EMAIL + ".");
+  });
+}
+
+function srvShowThanks(info) {
+  var x = info.verifiedCount || 0;
+  var copy;
+  if (info.sandbox) {
+    copy = "Sandbox preview: your review was stored only in this browser, not sent anywhere. On the live site you would now get a verification email.";
+  } else if (info.emailSent) {
+    copy = "Check your email to verify your review. Once verified, it counts toward " + info.agencyName +
+      "\u2019s StudyScore. Early scores publish at 10 verified reviews \u2014 " + info.agencyName +
+      " is at " + x + " of 10 verified reviews so far.";
+  } else {
+    copy = "Your review is saved and pending verification. We could not send the verification email just now, so our team will verify it manually \u2014 it counts only once verified. " +
+      info.agencyName + " is at " + x + " of 10 verified reviews so far.";
+  }
+  srvEl("srvThanksCopy").textContent = copy;
+  srvEl("srvThanksProgress").innerHTML = x >= DISPLAY_FLOOR
+    ? '<div class="progress-label">' + esc(info.agencyName) + ' has ' + x + ' verified reviews &mdash; its ' +
+      (x >= 25 ? 'StudyScore' : 'Early score') + ' is published in the directory.</div>'
+    : progressHtml(x, false);
+  srvEl("srvThanksNotify").textContent = info.notify
+    ? "You asked for one email when this score goes live \u2014 we\u2019ll send exactly that, nothing else."
+    : "";
+  srvShowStep(4);
+}
+
+function initSurveyControls() {
+  srvRenderStars();
+  srvEl("srvStartBtn").addEventListener("click", function () {
+    if (!srvState.started) { srvState.started = true; trackEvent("survey_start", {}); }
+    srvShowStep(1);
+    srvEl("srvAgentSearch").focus();
+  });
+  var search = srvEl("srvAgentSearch");
+  search.addEventListener("input", function () {
+    srvState.agentId = ""; srvState.agentSlug = ""; srvState.agentName = "";
+    srvEl("srvAgentChosen").textContent = "";
+    srvRenderAgentList(search.value);
+  });
+  search.addEventListener("focus", function () { srvRenderAgentList(search.value); });
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest || !e.target.closest(".srv-combo")) srvEl("srvAgentList").style.display = "none";
+  });
+  srvEl("srvAddNewBtn").addEventListener("click", srvSelectUnlisted);
+  srvEl("srvStage").querySelectorAll(".srv-pill").forEach(function (b) {
+    b.addEventListener("click", function () {
+      srvState.stage = b.getAttribute("data-stage");
+      srvEl("srvStage").querySelectorAll(".srv-pill").forEach(function (p) {
+        p.setAttribute("aria-checked", p === b ? "true" : "false");
+      });
+      /* Withdrew before visa: visa + post-admit are not applicable. */
+      if (srvState.stage === "withdrew") {
+        srvState.na.visa_support = true; srvState.ratings.visa_support = 0;
+        srvState.na.post_admit_support = true; srvState.ratings.post_admit_support = 0;
+      }
+      if (srvState.stage === "visa_refused") {
+        srvState.na.post_admit_support = true; srvState.ratings.post_admit_support = 0;
+      }
+      srvRenderStars();
+    });
+  });
+  srvEl("srvRecommend").querySelectorAll(".srv-pill").forEach(function (b) {
+    b.addEventListener("click", function () {
+      srvState.recommend = b.getAttribute("data-rec");
+      srvEl("srvRecommend").querySelectorAll(".srv-pill").forEach(function (p) {
+        p.setAttribute("aria-checked", p === b ? "true" : "false");
+      });
+    });
+  });
+  srvEl("srvToStep2").addEventListener("click", function () {
+    if (!srvValidateStep1()) return;
+    trackEvent("step1_complete", { agent_slug: srvState.agentSlug || null });
+    srvShowStep(2);
+  });
+  srvEl("srvBackTo1").addEventListener("click", function () { srvShowStep(1); });
+  srvEl("srvToStep3").addEventListener("click", function () {
+    if (!srvValidateStep2()) return;
+    trackEvent("step2_complete", { agent_slug: srvState.agentSlug || null });
+    srvShowStep(3);
+    srvEl("srvStudentEmail").focus();
+  });
+  srvEl("srvBackTo2").addEventListener("click", function () { srvShowStep(2); });
+  srvEl("srvShareWa").addEventListener("click", function () {
+    trackEvent("share_click", { agent_slug: srvState.agentSlug || null });
   });
 }
 
@@ -2741,12 +3189,7 @@ document.addEventListener("DOMContentLoaded", function () {
   }).catch(function () { /* counter keeps honest zero/seed defaults */ });
   initDirectoryControls();
   initLeadMagnet(document.getElementById("lmDock"), "", "directory");
-  document.getElementById("srvAgent").addEventListener("change", function () {
-    var un = (this.value === "UNLISTED");
-    document.getElementById("unlistedAgentWrapper").style.display = un ? "flex" : "none";
-    document.getElementById("srvUnlistedName").required = un;
-    document.getElementById("srvUnlistedCity").required = un;
-  });
+  initSurveyControls();
   document.getElementById("mainSurveyForm").addEventListener("submit", function (e) {
     e.preventDefault();
     submitSurvey();
