@@ -1369,6 +1369,16 @@ button.btn{font:inherit;font-weight:600}
 .city-more summary{display:flex;align-items:center;min-height:44px;cursor:pointer;font-weight:700;color:var(--color-action-strong);padding:12px 4px}
 .city-more .city-rows{margin-top:8px}
 @media(max-width:639px){.city-row{grid-template-columns:1fr;gap:8px;padding:16px}.city-row .cr-go{white-space:normal}}
+
+/* ===== Desktop clipping fix: final authoritative overrides ===== */
+.btn{padding:14px 28px!important;min-height:48px!important;line-height:1.25!important;border-radius:10px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;overflow:visible!important;flex-shrink:0!important}
+.btn-sm{padding:12px 20px!important;min-height:44px!important}
+.btn-line{padding:14px 12px!important}
+.hero-search .btn,.hero-search button[type="submit"]{padding:14px 28px!important;min-height:48px!important;line-height:1.25!important;border-radius:10px!important;flex:0 0 auto!important}
+.modal-ov{align-items:flex-start!important;justify-content:center!important;overflow-y:auto!important;padding:16px!important;box-sizing:border-box!important}
+.modal-ov.open{display:flex!important}
+.modal{max-height:calc(100dvh - 32px)!important;overflow-y:auto!important;margin:auto!important;box-sizing:border-box!important;position:relative!important}
+.modal-close{position:sticky!important;top:0!important;z-index:3!important;visibility:visible!important}
 </style>
 
 </head>
