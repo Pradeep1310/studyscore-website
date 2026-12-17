@@ -1351,6 +1351,24 @@ a.btn-dark{color:#fff!important}
 .page-head h1,.hero2 h1{font-size:var(--type-display)}
 #view-directory h1,.dir-head h1{font-size:var(--type-h1)}
 .pf-hero h1{font-size:var(--type-h1)}
+
+/* ===== Retest-fix pass (functional, design locked) ===== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  line-height:1.25;padding:14px 28px;min-height:48px;text-align:center;
+  white-space:normal;overflow:visible;flex-shrink:0;cursor:pointer;text-decoration:none}
+.btn-sm{padding:12px 20px;min-height:44px;line-height:1.25}
+.btn-line{padding:14px 10px}
+.btn-line.btn-sm{padding:12px 10px}
+button.btn{font:inherit;font-weight:600}
+.modal-ov{align-items:flex-start;justify-content:center;padding:16px;overflow-y:auto}
+.modal{max-height:calc(100dvh - 32px);overflow-y:auto;margin:auto;position:relative;scroll-padding-top:64px}
+.modal h3{padding-right:56px}
+.modal-close{position:sticky;top:0;float:right;margin:-12px -12px 8px 16px;display:flex;align-items:center;justify-content:center}
+.city-board{display:block}
+.city-more{display:block;margin-top:12px}
+.city-more summary{display:flex;align-items:center;min-height:44px;cursor:pointer;font-weight:700;color:var(--color-action-strong);padding:12px 4px}
+.city-more .city-rows{margin-top:8px}
+@media(max-width:639px){.city-row{grid-template-columns:1fr;gap:8px;padding:16px}.city-row .cr-go{white-space:normal}}
 </style>
 
 </head>
@@ -1393,7 +1411,7 @@ a.btn-dark{color:#fff!important}
           </div>
         </form>
         <p class="hero-note">Already studied abroad? <a class="hero-rate-link" href="/survey">Rate your agent anonymously</a> &middot; 3 minutes &middot; No login</p>
-        <div class="counter-strip" id="counterStrip"><b id="counterAgents">56</b> agents on file across <b>16</b> cities &middot; first Early score publishes at <b>10</b> verified reviews &middot; claim yours before it lands</div>
+        <div class="counter-strip" id="counterStrip"><b id="counterAgents">56</b> agents on file across <b id="counterCities">15</b> cities plus India-wide agencies &middot; first Early score publishes at <b>10</b> verified reviews &middot; claim yours before it lands</div>
       </div>
       <div class="score-board" aria-label="Score progress">
         <div class="file-head"><span>Score file &middot; India</span><span>Est. 2026</span></div>
@@ -2605,10 +2623,41 @@ function tokenMatch(query, text) {
   var hay = String(text || "").toLowerCase();
   return toks.every(function (tok) { return hay.indexOf(tok) !== -1; });
 }
+var dirRenderSeq = 0;
+var dirPendingFilters = {};
+function syncDirectoryUrl() {
+  if (location.pathname !== "/agents") return;
+  var q = (document.getElementById("dirSearch").value || "").trim();
+  var dest = document.getElementById("dirDest").value || "";
+  var cityEl = document.getElementById("dirCity");
+  var city = cityEl ? (cityEl.value || "") : "";
+  var sortEl = document.getElementById("dirSort");
+  var sort = sortEl ? (sortEl.value || "closest") : "closest";
+  var parts = [];
+  if (q) parts.push("q=" + encodeURIComponent(q));
+  if (dest) parts.push("dest=" + encodeURIComponent(dest));
+  if (city) parts.push("city=" + encodeURIComponent(city));
+  if (sort && sort !== "closest") parts.push("sort=" + encodeURIComponent(sort));
+  history.replaceState(null, "", "/agents" + (parts.length ? "?" + parts.join("&") : ""));
+}
 function renderDirectory() {
   var grid = document.getElementById("dirGrid");
-  grid.setAttribute('aria-busy','true'); grid.innerHTML = skeletonCards();
+  var seq = ++dirRenderSeq;
+  if (!cache.agents) { grid.setAttribute('aria-busy','true'); grid.innerHTML = skeletonCards(); }
   loadData(false).then(function (data) {
+    if (seq !== dirRenderSeq) return; /* stale render: newer keystroke/filter wins */
+    fillDestFilter(data.agents);
+    fillCityFilter(data.agents);
+    if (dirPendingFilters.dest != null) {
+      var dEl = document.getElementById("dirDest");
+      if (dEl && [].some.call(dEl.options, function(o){return o.value===dirPendingFilters.dest;})) dEl.value = dirPendingFilters.dest;
+      dirPendingFilters.dest = null;
+    }
+    if (dirPendingFilters.city != null) {
+      var cEl = document.getElementById("dirCity");
+      if (cEl && [].some.call(cEl.options, function(o){return o.value===dirPendingFilters.city;})) cEl.value = dirPendingFilters.city;
+      dirPendingFilters.city = null;
+    }
     var q = (document.getElementById("dirSearch").value || "").toLowerCase();
     var dest = document.getElementById("dirDest").value || "";
     var cityEl = document.getElementById("dirCity");
@@ -2634,6 +2683,7 @@ function renderDirectory() {
     if (countEl) countEl.textContent = list.length + (list.length === 1 ? " agent listed" : " agents listed") +
       " \u00b7 Early scores publish at " + DISPLAY_FLOOR + " verified reviews per agent" +
       (data.offline ? " \u00b7 Live directory temporarily unavailable \u2014 showing a sample list" : "");
+    grid.removeAttribute('aria-busy');
     grid.innerHTML = list.length
       ? list.map(function (a) { return agentCard(a, scores, 0, data.demo); }).join("")
       : '<div class="dir-empty"><p>No agencies match that search yet.</p><p style="margin-top:12px;"><a href="/agents">Browse all agents</a> &middot; <a href="/survey">Rate an agent who is not listed</a></p></div>';
@@ -2703,6 +2753,7 @@ function setDirSegment(mode) {
 function initDirectoryControls() {
   var onChange = function () { syncDirectoryUrl(); renderDirectory(); };
   document.getElementById("dirSearch").addEventListener("input", onChange);
+  document.getElementById("dirSearch").addEventListener("change", onChange);
   document.getElementById("dirDest").addEventListener("change", onChange);
   var city = document.getElementById("dirCity");
   if (city) city.addEventListener("change", onChange);
@@ -4206,15 +4257,10 @@ function router() {
   } else if (parts[0] === "agents") {
     activate("view-agents");
     document.getElementById("dirSearch").value = query.q || "";
-    loadData(false).then(function (data) {
-      fillDestFilter(data.agents);
-      fillCityFilter(data.agents);
-      document.getElementById("dirDest").value = query.dest || "";
-      var dc = document.getElementById("dirCity"); if (dc) dc.value = query.city || "";
-      var ds = document.getElementById("dirSort"); if (ds) ds.value = query.sort || "closest";
-      injectSchema(directorySchemaLD(data.agents));
-      renderDirectory();
-    });
+    var ds0 = document.getElementById("dirSort"); if (ds0) ds0.value = query.sort || "closest";
+    dirPendingFilters = { dest: query.dest || "", city: query.city || "" };
+    renderDirectory();
+    loadData(false).then(function (data) { injectSchema(directorySchemaLD(data.agents)); });
     routeMeta("agents");
   } else if (parts[0] === "survey" || parts[0] === "rate") {
     if (parts[0] === "rate") {
@@ -4333,10 +4379,17 @@ document.addEventListener("DOMContentLoaded", function () {
       var topCities = realCities.slice(0, 6), restCities = realCities.slice(6);
       board.removeAttribute("aria-busy"); board.innerHTML = realCities.length
         ? '<div class="city-rows">' + topCities.map(cityRow).join("") + '</div>' +
-          (restCities.length ? '<details class="city-more" ontoggle="this.querySelector(\'summary\').textContent=this.open?\'Show fewer cities\':\'Show all ' + (realCities.length + indiaWide.length) + ' cities\'"><summary>Show all ' + (realCities.length + indiaWide.length) + ' cities</summary><div class="city-rows">' + restCities.map(cityRow).join("") + '</div></details>' : '') +
+          (restCities.length ? '<details class="city-more" id="cityMore"><summary id="cityMoreSummary">Show all ' + realCities.length + ' cities</summary><div class="city-rows">' + restCities.map(cityRow).join("") + '</div></details>' : '') +
           (indiaWide.length ? '<p class="cr-meta" style="margin:16px 0 8px;">India-wide agencies</p><div class="city-rows">' + indiaWide.map(cityRow).join("") + '</div>' : '')
         : '<p class="loading">Cities will appear here as agents are listed.</p>';
     }
+    var cc = document.getElementById("counterCities");
+    if (cc) cc.textContent = String(realCities.length);
+    var cm = document.getElementById("cityMore");
+    if (cm) cm.addEventListener("toggle", function () {
+      var s = document.getElementById("cityMoreSummary");
+      if (s) s.textContent = cm.open ? "Show fewer cities" : "Show all " + realCities.length + " cities";
+    });
     var scoreList = document.getElementById("scoreList");
     if (scoreList) {
       scoreList.removeAttribute("aria-busy"); scoreList.innerHTML = cities.slice(0, 4).map(function (c) {
