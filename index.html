@@ -63,7 +63,7 @@
     { "@type": "Question", "name": "Is StudyScore affiliated with any education agency?",
       "acceptedAnswer": { "@type": "Answer", "text": "No. StudyScore is completely independent. We are not affiliated with, sponsored by, or funded by any education agent, university, or recruitment company." } },
     { "@type": "Question", "name": "How will study abroad agents be rated on StudyScore?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Each agent receives a StudyScore from 0 to 100 based on verified student feedback across five parameters: fee transparency (20%), communication quality (15%), visa support quality (25%), post-visa support (10%), and overall student satisfaction (30%). Recent reviews carry more weight than old ones, and a minimum number of verified reviews is required before any score is displayed." } },
+      "acceptedAnswer": { "@type": "Answer", "text": "Each agent receives a StudyScore from 0 to 100 based on verified student feedback across five parameters: visa support (25%), offer quality (25%), fee transparency (20%), counselling quality (15%), and post-admit support (15%). An Early score publishes at 10 verified reviews and a full StudyScore at 25 or more; the review count is always shown beside the score." } },
     { "@type": "Question", "name": "Why do some agent profiles show no metrics yet?",
       "acceptedAnswer": { "@type": "Answer", "text": "Provisional profiles are compiled from publicly available information and remain unclaimed and unverified. StudyScore never publishes estimated or invented figures. Scores and metrics appear only after enough verified, anonymous student reviews have been collected for that agency." } }
   ]
@@ -79,7 +79,7 @@
    warnings. Geometric display type + mono system labels + thin borders.
 ===================================================================== */
 :root {
-  --ticker-h: 34px;
+  --ticker-h: 0px;
   --ink:    #1A2B48;   /* Authority: Deep Navy (headings, structure) */
   --body:   #42526E;
   --muted:  #5E6C84;
@@ -132,6 +132,7 @@ a { color: inherit; }
 
 /* ---- System ticker (Signal-style status strip) ---- */
 .ticker {
+  display: none;
   position: fixed; top: 0; left: 0; right: 0; z-index: 60;
   height: var(--ticker-h);
   background: #1A2B48; color: #D5DEED;
@@ -168,7 +169,7 @@ a { color: inherit; }
 
 /* ---- Nav ---- */
 .nav {
-  position: fixed; top: var(--ticker-h); left: 0; right: 0; z-index: 50;
+  position: fixed; top: 0; left: 0; right: 0; z-index: 50;
   background: rgba(255,255,255,0.94);
   backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--line);
@@ -192,9 +193,9 @@ a { color: inherit; }
 .sec h2 { font-family: var(--disp); font-weight: 700; letter-spacing: -0.02em; color: var(--ink); font-size: clamp(26px, 3.6vw, 38px); line-height: 1.18; margin-bottom: 14px; }
 
 /* ---- Hero ---- */
-.hero { padding: 186px 22px 62px; max-width: 900px; margin: 0 auto; text-align: left; }
+.hero { padding: 128px 22px 54px; max-width: 900px; margin: 0 auto; text-align: left; }
 .badge-pill {
-  display: inline-block;
+  display: inline-block; max-width: 100%; white-space: normal; line-height: 1.5;
   font-family: var(--mono);
   font-size: 10.5px; font-weight: 600;
   letter-spacing: 0.16em; text-transform: uppercase;
@@ -306,7 +307,7 @@ a { color: inherit; }
 .footer .legal { font-size: 11.5px; color: var(--faint); margin-top: 30px; }
 
 /* ---- Page heads ---- */
-.page-head { padding: 184px 0 22px; }
+.page-head { padding: 128px 0 22px; }
 .page-head h1 { font-family: var(--disp); font-weight: 700; letter-spacing: -0.03em; color: var(--ink); font-size: clamp(30px, 4.4vw, 48px); line-height: 1.1; margin-bottom: 14px; }
 .page-head .lede { max-width: 680px; }
 .back-link { font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; color: var(--gold); text-decoration: none; }
@@ -371,7 +372,7 @@ a { color: inherit; }
 .ring-val span { font-size: 12px; color: var(--muted); margin-left: 2px; font-weight: 400; }
 .ring-cap { font-size: 12px; color: var(--muted); margin-top: 8px; }
 
-/* ---- Leaderboard score elements ---- */
+/* ---- Score elements ---- */
 .lb-rank { font-family: var(--mono); font-size: 10px; font-weight: 600; color: var(--gold); letter-spacing: 0.1em; }
 .score-line { display: flex; align-items: baseline; gap: 9px; }
 .score-big { font-family: var(--disp); font-weight: 500; letter-spacing: -0.02em; font-size: 28px; color: var(--ink); line-height: 1; }
@@ -576,14 +577,14 @@ img, svg { max-width: 100%; }
 .lm-success .lms-title { font-family: var(--disp); font-weight: 700; font-size: 16.5px; color: var(--ok); margin-bottom: 6px; }
 .lm-success p { font-size: 14px; color: var(--body); line-height: 1.7; margin-bottom: 16px; }
 
-/* ---- Intermediary Protection Shield notice ---- */
+/* ---- Verification privacy notice ---- */
 .shield-note {
   font-size: 12.5px; color: #44546E; line-height: 1.75;
   background: rgba(26,43,72,0.10); border: 1px solid rgba(26,43,72,0.35);
   border-radius: 12px; padding: 13px 16px; margin: 14px 0 4px;
 }
 
-/* ---- Secure Inbound Gateway lead magnet (fintech block panel) ---- */
+/* ---- Free Safety Playbook lead magnet ---- */
 .lm-card { padding: 28px 30px; margin: 0 0 26px; border-top: 3px solid var(--gold); }
 .lm-card h3 { font-family: var(--disp); font-weight: 700; letter-spacing: -0.01em; font-size: 18px; color: var(--ink); margin-bottom: 8px; }
 .lm-copy { font-size: 14px; color: var(--body); line-height: 1.75; margin-bottom: 4px; }
@@ -711,6 +712,44 @@ button.chip { appearance: none; font: inherit; }
 .legal ul { padding-left: 22px; }
 .legal a { color: var(--gold); }
 
+
+/* ---- Sprint 1: mobile nav, hero paths, counter, sample, progress ---- */
+.nav-actions { display: none; align-items: center; gap: 10px; }
+.nav-burger { display: none; width: 42px; height: 42px; border: 1px solid var(--line); background: var(--card); border-radius: 10px; cursor: pointer; flex-direction: column; align-items: center; justify-content: center; gap: 5px; }
+.nav-burger span { display: block; width: 18px; height: 2px; background: var(--ink); border-radius: 2px; }
+.hero-paths { display: grid; gap: 18px; margin-top: 6px; }
+.hero-search { display: flex; gap: 10px; flex-wrap: wrap; }
+.hero-search .field { flex: 1 1 240px; min-width: 0; }
+.hero-alt { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.counter-strip { margin-top: 34px; padding: 16px 20px; background: var(--ink); color: #D5DEED; border-radius: 12px; font-size: 14px; line-height: 1.6; }
+.counter-strip b { color: #fff; }
+.sample-card { margin-top: 18px; padding: 24px; position: relative; }
+.sample-tag { position: absolute; top: 16px; right: 16px; font-size: 10px; font-weight: 700; letter-spacing: .14em; color: var(--amber); background: var(--amber-bg); border: 1px solid var(--amber-line); padding: 4px 10px; border-radius: 999px; }
+.sample-card h3 { color: var(--ink); font-size: 17px; margin-bottom: 4px; padding-right: 80px; }
+.sample-card .sample-sub { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
+.param-row { display: grid; grid-template-columns: 150px 1fr 44px; gap: 12px; align-items: center; padding: 7px 0; font-size: 13px; }
+.param-row .pbar { height: 8px; background: #E4E9F2; border-radius: 999px; overflow: hidden; }
+.param-row .pfill { height: 100%; background: var(--coral); border-radius: 999px; }
+.param-row .pwt { color: var(--muted); text-align: right; font-weight: 600; }
+.progress-wrap { margin: 4px 0 2px; }
+.progress-track { height: 8px; background: #E4E9F2; border-radius: 999px; overflow: hidden; }
+.progress-fill { height: 100%; background: var(--coral); border-radius: 999px; min-width: 0; }
+.progress-label { font-size: 12.5px; color: var(--muted); margin-top: 6px; }
+.card-actions { display: flex; gap: 16px; flex-wrap: wrap; margin-top: auto; padding-top: 6px; }
+.dir-count { font-size: 13px; color: var(--muted); margin: -8px 0 18px; }
+@media (max-width: 860px) {
+  .nav-inner { padding: 12px 16px; }
+  .nav-actions { display: flex; }
+  .nav-burger { display: flex; }
+  .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; background: #fff; border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; gap: 0; padding: 8px 16px 16px; box-shadow: var(--shadow-md); }
+  .nav-links.open { display: flex; }
+  .nav-links .nl { padding: 13px 8px; border-left: 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+  .nav-links .btn { display: none; }
+  .hero { padding-top: 104px; }
+  .page-head { padding-top: 104px; }
+  .param-row { grid-template-columns: 118px 1fr 40px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }
@@ -718,24 +757,21 @@ button.chip { appearance: none; font: inherit; }
 </head>
 <body>
 
-<!-- ============================ SYSTEM TICKER ============================ -->
-<div class="ticker" aria-hidden="true">
-  <div class="ticker-track">
-    <span id="tickerA"></span>
-    <span id="tickerB"></span>
-  </div>
-</div>
-
 <!-- ============================ NAV ============================ -->
 <nav class="nav">
   <div class="nav-inner">
     <a href="#/" class="brand" aria-label="StudyScore home">Study<i>[</i>Score<i>]</i></a>
-    <div class="nav-links">
-      <a href="#/" class="nl">Home</a>
-      <a href="#/agents" class="nl">Agent Directory</a>
-      <a href="#/blog" class="nl">Global Intel</a>
-      <a href="#/events" class="nl">Global Events</a>
-      <a href="#/survey" class="btn btn-dark btn-sm">Rate Your Agent &#8594;</a>
+    <div class="nav-actions">
+      <a href="#/survey" class="btn btn-dark btn-sm">Rate</a>
+      <button type="button" class="nav-burger" id="navBurger" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+    </div>
+    <div class="nav-links" id="navLinks">
+      <a href="#/agents" class="nl">Check an Agent</a>
+      <a href="#/survey" class="nl">Rate Your Agent</a>
+      <a href="#how-it-works" class="nl">How It Works</a>
+      <a href="#for-agents" class="nl">For Agents</a>
+      <a href="#about" class="nl">About</a>
+      <a href="#/survey" class="btn btn-dark btn-sm">Rate your agent &mdash; 3 min</a>
     </div>
   </div>
 </nav>
@@ -744,11 +780,30 @@ button.chip { appearance: none; font: inherit; }
 <main id="view-home" class="route-view active">
 
   <header class="hero">
-    <span class="badge-pill">India's First Independent Study</span>
-    <h1>Your Agent Got a <em>Score.</em><br>You Just Don't Know It Yet.</h1>
-    <p class="lede">We're building India's first independent, student-powered rating system for study abroad agents. No bias. No sponsorships. Just the truth from students who've been through it.</p>
-    <a href="#/survey" class="btn btn-dark">Share Your Experience &mdash; 3 Minutes</a>
-    <p class="hero-note">Confidential &middot; No login required &middot; Your identity is never published or shared with any agency</p>
+    <span class="badge-pill">India's first independent agent rating</span>
+    <h1>Before you sign with a study abroad agent, check their <em>score.</em></h1>
+    <p class="lede">StudyScores come from verified, anonymous reviews by students who actually used the agent &mdash; not from agent marketing, and never from paid rankings.</p>
+    <div class="hero-paths">
+      <form class="hero-search" id="heroSearchForm" role="search">
+        <input id="heroSearch" type="search" class="field" placeholder="Search agent name or city &mdash; e.g. IDP, Delhi" aria-label="Search agent name or city">
+        <button type="submit" class="btn btn-dark">Check an agent</button>
+      </form>
+      <div class="hero-alt">
+        <a href="#/survey" class="btn btn-line">Studied abroad? Rate your agent</a>
+        <span class="hero-note" style="margin-top:0;">Free. No sign-up. &middot; 3 minutes &middot; Anonymous &middot; No login</span>
+      </div>
+    </div>
+    <div class="counter-strip" id="counterStrip"><b id="counterReviews">0</b> verified student reviews &middot; <b id="counterAgents">10</b> agents listed &middot; Early scores publish at <b>10</b> verified reviews per agent</div>
+    <div class="card sample-card" aria-label="Sample StudyScore card">
+      <span class="sample-tag">SAMPLE</span>
+      <h3>This is what a published StudyScore will look like</h3>
+      <p class="sample-sub">Illustrative only &mdash; no agent has a published score yet. Early scores publish at 10 verified reviews; full scores at 25+.</p>
+      <div class="param-row"><span>Visa support</span><div class="pbar"><div class="pfill" style="width:82%"></div></div><span class="pwt">25%</span></div>
+      <div class="param-row"><span>Offer quality</span><div class="pbar"><div class="pfill" style="width:76%"></div></div><span class="pwt">25%</span></div>
+      <div class="param-row"><span>Fee transparency</span><div class="pbar"><div class="pfill" style="width:64%"></div></div><span class="pwt">20%</span></div>
+      <div class="param-row"><span>Counselling quality</span><div class="pbar"><div class="pfill" style="width:80%"></div></div><span class="pwt">15%</span></div>
+      <div class="param-row"><span>Post-admit support</span><div class="pbar"><div class="pfill" style="width:70%"></div></div><span class="pwt">15%</span></div>
+    </div>
     <div class="stats">
       <div class="stat"><b>25,000+</b><span>Education Agents in India</span></div>
       <div class="stat"><b>Zero</b><span>Independent Rating Systems</span></div>
@@ -772,15 +827,15 @@ button.chip { appearance: none; font: inherit; }
     </div>
   </section>
 
-  <section class="sec sec-alt" aria-label="How StudyScore works">
+  <section class="sec sec-alt" id="how-it-works" aria-label="How StudyScore works">
     <div class="wrap">
       <div class="kicker">How StudyScore Works</div>
       <h2>Students Rate. Data Speaks.<br>The Industry Transforms.</h2>
       <p class="lede" style="max-width:640px;margin:0;">We collect anonymous feedback from students who've actually used study abroad agents and overseas education consultants. We verify it, weight it, and publish India's first independent agent quality scores.</p>
       <div class="steps">
-        <div class="step"><div class="step-num">01</div><h3>Students Share</h3><p>A 3-minute confidential survey about your agent experience &mdash; communication, fee transparency, visa support, and overall satisfaction.</p></div>
+        <div class="step"><div class="step-num">01</div><h3>Students Share</h3><p>A 3-minute confidential survey about your agent experience &mdash; counselling quality, fee transparency, offer quality, visa support, and post-admit support.</p></div>
         <div class="step"><div class="step-num">02</div><h3>Reviews Are Verified</h3><p>Each submission is checked before it counts. Duplicate verification documents are blocked cryptographically, and only verified reviews feed the score.</p></div>
-        <div class="step"><div class="step-num">03</div><h3>Scores Are Born</h3><p>Recent experiences weigh more than old ones, and a Bayesian stabiliser resists review-bombing. Each agent earns a StudyScore out of 100.</p></div>
+        <div class="step"><div class="step-num">03</div><h3>Scores Are Born</h3><p>Recent experiences weigh more than old ones, and a Bayesian stabiliser resists review-bombing. At 10 verified reviews an agent earns a labelled Early score out of 100; at 25 or more, a full StudyScore.</p></div>
         <div class="step"><div class="step-num">04</div><h3>Families Decide Better</h3><p>Future students and parents check StudyScores before choosing a consultant. Informed decisions replace blind trust. Trust before you sign.</p></div>
       </div>
     </div>
@@ -793,12 +848,12 @@ button.chip { appearance: none; font: inherit; }
         <h2>Studied Abroad? Rate Your Agent.</h2>
         <p class="lede" style="max-width:540px;margin:0 0 32px;">3 minutes. Confidential. Your experience will help thousands of future students and parents make better choices. No agent will ever know who you are.</p>
         <a href="#/survey" class="btn btn-dark">Take the 3-Minute Survey &#8594;</a>
-        <p class="hero-note">Your name and email are used only for verification and are never published.<br>The survey covers communication, fee transparency, visa support, and overall experience.</p>
+        <p class="hero-note">Your name and email are used only for verification and are never published.<br>The survey covers counselling quality, fee transparency, offer quality, visa support, and post-admit support.</p>
       </div>
     </div>
   </section>
 
-  <section class="sec" aria-label="About the founder of StudyScore">
+  <section class="sec" id="about" aria-label="About the founder of StudyScore">
     <div class="wrap">
       <div class="kicker">Who's Behind This</div>
       <h2>Built by Someone Who Knows the Study Abroad System From Inside</h2>
@@ -832,6 +887,15 @@ button.chip { appearance: none; font: inherit; }
     </div>
   </section>
 
+  <section class="sec" id="for-agents" aria-label="For study abroad agents">
+    <div class="wrap">
+      <div class="kicker">For Agents</div>
+      <h2>Good agents deserve to be found.</h2>
+      <p class="lede" style="max-width:660px;margin-bottom:24px;">Claiming your profile is free during launch. Agents may pay for tools &mdash; a claimed profile, analytics, and student-initiated contact &mdash; but never for a score, a ranking, a review, or the removal of a review.</p>
+      <a href="#/agents" class="btn btn-dark">Find your profile and claim it</a>
+    </div>
+  </section>
+
   <section class="sec sec-alt" aria-label="Frequently asked questions about StudyScore">
     <div class="wrap-md">
       <div>
@@ -842,7 +906,7 @@ button.chip { appearance: none; font: inherit; }
       <article class="card faq-item"><h3>Is my identity protected?</h3><p>Yes. The survey collects your name and email solely to verify that reviews are genuine and to block fake-review spam. These details are stored securely, never published on the public directory, and never shared with any agency. Optional verification documents are likewise stored privately and never published.</p></article>
       <article class="card faq-item"><h3>How is StudyScore different from Google Reviews?</h3><p>Google Reviews can be manipulated &mdash; agents often ask staff and friends to post fake positive reviews. StudyScore collects structured feedback on specific parameters, counts only verified reviews, weights recent experiences more heavily, and applies a Bayesian stabilisation formula that resists review-bombing and artificial rank manipulation.</p></article>
       <article class="card faq-item"><h3>Is StudyScore affiliated with any education agency?</h3><p>No. StudyScore is completely independent. We are not affiliated with, sponsored by, or funded by any education agent, university, or recruitment company. Our only stakeholder is the student and their family.</p></article>
-      <article class="card faq-item"><h3>How will study abroad agents be rated?</h3><p>Each education agent receives a StudyScore from 0 to 100 based on verified student feedback across five parameters: fee transparency (20%), communication quality (15%), visa support quality (25%), post-visa support (10%), and overall student satisfaction (30%). Recent reviews carry more weight than old ones, and a minimum number of verified reviews is required before any score is displayed.</p></article>
+      <article class="card faq-item"><h3>How will study abroad agents be rated?</h3><p>Each education agent receives a StudyScore from 0 to 100 based on verified student feedback across five parameters: visa support (25%), offer quality (25%), fee transparency (20%), counselling quality (15%), and post-admit support (15%). An Early score publishes at 10 verified reviews and a full StudyScore at 25 or more; the review count is always shown beside the score.</p></article>
       <article class="card faq-item"><h3>Why do some agent profiles show no metrics yet?</h3><p>Provisional profiles are compiled from publicly available information and remain unclaimed and unverified. StudyScore never publishes estimated or invented figures. Scores and metrics appear only after enough verified, anonymous student reviews have been collected for that agency.</p></article>
     </div>
   </section>
@@ -857,23 +921,32 @@ button.chip { appearance: none; font: inherit; }
 
 </main>
 
-<!-- ============================ AGENT DIRECTORY / LEADERBOARD (route: #/agents) ============================ -->
+<!-- ============================ AGENT DIRECTORY (route: #/agents) ============================ -->
 <main id="view-agents" class="route-view seg-explore">
   <div class="wrap">
     <div class="page-head">
       <div class="kicker">Agent Directory</div>
-      <h1>Study Abroad Agent Leaderboard</h1>
-      <p class="lede">Agents ranked by StudyScore, a time-decayed, Bayesian-stabilised rating computed only from verified, anonymous student reviews. Provisional profiles compiled from public information remain unclaimed and show no score until enough verified reviews exist. If you represent an agency listed here, you can claim or correct your profile at any time.</p>
+      <h1>Study abroad agents in India</h1>
+      <p class="lede">Verified student reviews. No paid placements. Early scores publish once an agent reaches 10 verified reviews; full scores at 25+. Until then, each profile shows honest progress toward publishing.</p>
     </div>
     <div class="toolbar">
       <input id="dirSearch" type="search" class="field" placeholder="Search by agency or city" aria-label="Search agencies">
       <select id="dirDest" class="field" aria-label="Filter by destination">
         <option value="">All destinations</option>
       </select>
+      <select id="dirCity" class="field" aria-label="Filter by city">
+        <option value="">All cities</option>
+      </select>
+      <select id="dirSort" class="field" aria-label="Sort agents">
+        <option value="closest">Closest to publishing a score</option>
+        <option value="name">Name (A&ndash;Z)</option>
+        <option value="score">Highest score</option>
+      </select>
     </div>
+    <p class="dir-count" id="dirCount" aria-live="polite"></p>
     <div class="seg-ctrl" role="tablist" aria-label="Directory sections">
-      <button type="button" class="seg-btn active" id="segExplore" role="tab" onclick="setDirSegment('explore')">&#128194; Explore Directory</button>
-      <button type="button" class="seg-btn" id="segGateway" role="tab" onclick="setDirSegment('gateway')">&#128274; Secure Gateway</button>
+      <button type="button" class="seg-btn active" id="segExplore" role="tab" onclick="setDirSegment('explore')">Explore Directory</button>
+      <button type="button" class="seg-btn" id="segGateway" role="tab" onclick="setDirSegment('gateway')">Free Safety Playbook</button>
     </div>
     <div class="dir-layout">
       <div id="dirGrid" class="agents-grid" aria-live="polite"><div class="loading">Loading directory&hellip;</div></div>
@@ -910,9 +983,9 @@ button.chip { appearance: none; font: inherit; }
       <label for="srvStudentEmail">Student email address</label>
       <input type="email" id="srvStudentEmail" name="student_email" class="field" required autocomplete="email" placeholder="Your College/Personal Email (Stays Hidden)">
 
-      <div class="shield-note">&#128274; <b>Intermediary Protection Shield:</b> Your name and email are strictly encrypted on our backend database to verify corporate compliance and shield against fake review spam. StudyScore legally guarantees your identity will never be shown on the public directory or leaked to any third-party consultancy.</div>
+      <div class="shield-note">&#128274; <b>Why we ask:</b> your name and email are used only to verify you are a real student and to block fake reviews. They are never published and never shared with any agency.</div>
 
-      <div class="community-note">&#128330; <b>Community Safeguard:</b> If your study abroad consultant is missing from our active directory tracker, please select &ldquo;&#10133; My Agent is Not Listed / Add New Agent&rdquo; below. By typing their name and branch city, you create an anonymous, permanent legal data link that helps protect your fellow brothers, sisters, and colleagues back home from falling into hidden financial scams. Trust before you sign.</div>
+      <div class="community-note">Agent not listed? Select &ldquo;&#10133; My Agent is Not Listed / Add New Agent&rdquo; below and add their name and branch city, so your review still counts and helps the next student.</div>
 
       <label for="srvAgent">Which agency did you use?</label>
       <select id="srvAgent" name="agent" class="field" required>
@@ -1119,10 +1192,11 @@ button.chip { appearance: none; font: inherit; }
   <div class="brand">Study<i>[</i>Score<i>]</i></div>
   <div class="tag">India's First Independent Rating for Study Abroad Agents &middot; Trust Before You Sign</div>
   <div class="flinks">
-    <a href="#/agents">Agent Directory</a>
-    <a href="#/blog">Global Intel</a>
-    <a href="#/events">Global Events</a>
+    <a href="#/agents">Check an Agent</a>
     <a href="#/survey">Rate Your Agent</a>
+    <a href="#how-it-works">How It Works</a>
+    <a href="#for-agents">For Agents</a>
+    <a href="#about">About</a>
     <a href="#/privacy">Privacy Policy</a>
     <a href="#/terms">Terms of Use</a>
   </div>
@@ -1144,18 +1218,18 @@ button.chip { appearance: none; font: inherit; }
 <div id="guardianOv" class="modal-ov guardian-ov" role="dialog" aria-modal="true" aria-labelledby="guardianTitle">
   <div class="guardian-panel">
     <div class="guardian-emblem" aria-hidden="true"><span></span></div>
-    <h3 id="guardianTitle">&#128737;&#65039; Global Scholar Guardian Vault Secured.</h3>
-    <p>You have successfully locked a permanent, un-alterable cryptographic record into the StudyScore independent consumer index. Your single voice has just anchored a transparent trust loop that will shield thousands of younger brothers, sisters, and future scholars back home from falling into hidden financial sub-agency scams. Your global community stands protected because of your truth.</p>
-    <p class="guardian-share">Share this terminal layout with your fellow colleagues overseas to keep our network expanding. <b>Stand Proud.</b></p>
+    <h3 id="guardianTitle">Thank you &mdash; your review is in.</h3>
+    <p>Your review now enters verification. Once verified, it counts toward your agent's StudyScore &mdash; Early scores publish at 10 verified reviews. No agent will ever know who you are.</p>
+    <p class="guardian-share">Know someone else who used an agent? Send them the survey &mdash; every verified review protects the next family.</p>
     <a class="btn btn-dark" target="_blank" rel="noopener" href="https://wa.me/?text=I%20just%20anonymously%20rated%20my%20study%20abroad%20agent%20on%20StudyScore%20%E2%80%94%20India%27s%20independent%20consumer%20index.%20Rate%20yours%20and%20protect%20the%20next%20student%3A%20https%3A%2F%2Fstudyscore.in%2F%23%2Fsurvey">Share on WhatsApp</a>
     <button type="button" class="btn btn-line" onclick="closeGuardianOverlay()">Continue</button>
   </div>
 </div>
 
-<!-- ============================ CLAIM WORKSPACE MODAL ============================ -->
+<!-- ============================ CLAIM PROFILE MODAL ============================ -->
 <div id="claimOv" class="modal-ov" role="dialog" aria-modal="true" aria-labelledby="claimTitle">
   <div class="modal modal-claim">
-    <h3 id="claimTitle">Secure &amp; Claim Workspace</h3>
+    <h3 id="claimTitle">Is this your agency? Claim your profile</h3>
     <p id="claimAgentLine" style="font-size:13px;color:var(--muted);margin-bottom:6px;"></p>
     <form id="claimForm" novalidate class="lf" style="padding:0;border-top:none;">
       <div class="hp" aria-hidden="true"><label>Leave this field empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
@@ -1177,7 +1251,7 @@ button.chip { appearance: none; font: inherit; }
 <script>
 /* =====================================================================
    StudyScore App v3 - Sequence 2 (Survey Ingestion + Fallback Tracks)
-   and Sequence 3 (Async Dynamic Leaderboards) on the ivory design system.
+   and Sequence 3 (directory) on the ivory design system.
 
    ------------------------- CONFIG (READ ME) --------------------------
    SUPABASE SETUP
@@ -1303,7 +1377,7 @@ var DEMO_MODE     = false; /* LIVE MODE: real database records only. Flip to tru
 
 var LAMBDA        = Math.LN2 / 180;
 var M_FLOOR       = 10;
-var DISPLAY_FLOOR = 3;
+var DISPLAY_FLOOR = 10; /* Early score threshold (locked decision); full score at 25+ */
 var CACHE_TTL     = 60000;
 
 /* --------------------------------------------------------------------
@@ -1423,21 +1497,8 @@ function showModal(title, msg) {
 }
 function closeModal() { document.getElementById("modalOv").classList.remove("open"); }
 
-/* ---------------------- System ticker (truthful) ---------------------- */
-function updateTicker() {
-  var segs = [];
-  if (SANDBOX) segs.push("LOCAL SANDBOX MODE · TEST DATA STAYS ON THIS DEVICE");
-  if (!sb) segs.push("DIRECTORY PREVIEW MODE");
-  if (cache.demo) segs.push("DEMO MODE · SIMULATED REVIEWS");
-  segs.push("STUDENT REVIEWS REGISTER MATRIX");
-  segs.push("100% INDEPENDENT CONSUMER AUDIT NETWORK");
-  segs.push("INDEPENDENT PERFORMANCE DIRECTORY");
-  segs.push("PROTECTING OVERSEAS EDUCATION ASPIRANTS");
-  segs.push("TRUST BEFORE YOU SIGN");
-  var text = segs.join("  \u2022  ") + "  \u2022  ";
-  document.getElementById("tickerA").textContent = text;
-  document.getElementById("tickerB").textContent = text;
-}
+/* Ticker removed in Sprint 1 (SS-01). Kept as a no-op for existing callers. */
+function updateTicker() {}
 
 /* ------------------- Demo mount (synthetic rows) ------------------- */
 function mountDemoSurveys(agents) {
@@ -1547,23 +1608,25 @@ function scoreRing(sc, v, demo) {
     '<circle cx="62" cy="62" r="52" fill="none" stroke="#E4E9F2" stroke-width="10"></circle>' +
     '<circle cx="62" cy="62" r="52" fill="none" stroke="' + col + '" stroke-width="10" stroke-linecap="round" transform="rotate(-90 62 62)" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + off.toFixed(1) + '"></circle>' +
   '</svg><div class="ring-val" style="color:' + col + '">' + sc + '<span>/100</span></div></div>' +
-  '<div class="ring-cap">' + v + (demo ? ' simulated' : ' verified') + ' reviews &middot; ' + (sc >= 80 ? 'Trusted' : (sc >= 50 ? 'Moderate' : 'High Risk')) + '</div>';
+  '<div class="ring-cap">' + (v >= 25 ? 'StudyScore' : 'Early score') + ' &middot; based on ' + v + (demo ? ' simulated' : ' verified') + ' reviews</div>';
+}
+function progressHtml(v, demo) {
+  var pct = Math.min(100, Math.round((v / DISPLAY_FLOOR) * 100));
+  return '<div class="progress-wrap"><div class="progress-track" role="progressbar" aria-valuenow="' + v + '" aria-valuemin="0" aria-valuemax="' + DISPLAY_FLOOR + '" aria-label="' + v + ' of ' + DISPLAY_FLOOR + ' verified reviews needed"><div class="progress-fill" style="width:' + pct + '%"></div></div>' +
+    '<div class="progress-label">Not yet rated &middot; ' + v + ' of ' + DISPLAY_FLOOR + ' ' + (demo ? 'simulated' : 'verified') + ' reviews needed for an Early score</div></div>';
 }
 function scoreBlock(agent, scores, demo) {
   var e = scores.byAgent[agent.id];
   var v = e ? e.v : 0;
-  var simTag = demo ? " &middot; simulated" : "";
   if (v >= DISPLAY_FLOOR) {
     var sc = studyScore(e, scores.cGlobal);
     if (sc !== null) {
+      var label = v >= 25 ? 'StudyScore' : 'Early score';
       return '<div class="score-line"><span class="score-big" style="color:' + scoreColor(sc) + '">' + sc + '</span>' +
-             '<span class="score-sub">StudyScore &middot; ' + v + ' ' + (demo ? 'simulated' : 'verified') + ' reviews</span></div>';
+             '<span class="score-sub">' + label + ' &middot; based on ' + v + ' ' + (demo ? 'simulated' : 'verified') + ' reviews</span></div>';
     }
   }
-  if (v > 0) {
-    return '<div class="score-none">Collecting reviews &middot; ' + v + (demo ? ' simulated' : ' verified') + ' so far (score appears at ' + DISPLAY_FLOOR + ')' + '</div>';
-  }
-  return '<div class="score-none">Not yet rated &middot; awaiting verified student reviews</div>';
+  return progressHtml(v, demo);
 }
 
 /* Public identity mask: if individual review rows are ever rendered on the
@@ -1596,7 +1659,7 @@ function allDestinations(agents) {
 function agentCard(a, scores, rank, demo) {
   return '<article class="card card-hover agent-card">' +
     (rank ? '<span class="lb-rank">RANK #' + rank + '</span>' : '') +
-    '<span class="badge-prov">Unclaimed Provisional Profile</span>' +
+    '<span class="badge-prov">Unclaimed &middot; Provisional</span>' +
     (demo && scores.byAgent[a.id] ? '<span class="badge-demo">Simulated Demo Data</span>' : '') +
     '<h3>' + esc(a.name) + '</h3>' +
     '<div class="loc">' + esc(a.city || "") + (a.state ? ', ' + esc(a.state) : '') + ', India</div>' +
@@ -1606,7 +1669,8 @@ function agentCard(a, scores, rank, demo) {
     '<div class="chiprow">' +
       (a.destinations || []).map(function (d) { return '<span class="chip">' + esc(d) + '</span>'; }).join('') +
     '</div>' +
-    '<a class="view-link" href="' + profileHashOf(a) + '">View profile &#8594;</a>' +
+    '<div class="card-actions"><a class="view-link" href="' + profileHashOf(a) + '">View profile &#8594;</a>' +
+    '<a class="view-link" href="#/survey?agent=' + encodeURIComponent(a.slug) + '">Were you a student here? Rate them</a></div>' +
   '</article>';
 }
 function renderDirectory() {
@@ -1615,35 +1679,43 @@ function renderDirectory() {
   loadData(false).then(function (data) {
     var q = (document.getElementById("dirSearch").value || "").toLowerCase();
     var dest = document.getElementById("dirDest").value || "";
+    var cityEl = document.getElementById("dirCity");
+    var city = cityEl ? (cityEl.value || "") : "";
+    var sortEl = document.getElementById("dirSort");
+    var sortMode = sortEl ? (sortEl.value || "closest") : "closest";
     var scores = computeScores(data.surveys);
     var list = data.agents.filter(function (a) {
       var text = ((a.name || "") + " " + (a.city || "") + " " + (a.state || "")).toLowerCase();
-      return (!q || text.indexOf(q) !== -1) && (!dest || (a.destinations || []).indexOf(dest) !== -1);
+      return (!q || text.indexOf(q) !== -1) &&
+             (!dest || (a.destinations || []).indexOf(dest) !== -1) &&
+             (!city || (a.city || "") === city);
     });
+    function vOf(a) { var e = scores.byAgent[a.id]; return e ? e.v : 0; }
+    function sOf(a) { var e = scores.byAgent[a.id]; return (e && e.v >= DISPLAY_FLOOR) ? studyScore(e, scores.cGlobal) : null; }
     list.sort(function (x, y) {
-      var ex = scores.byAgent[x.id], ey = scores.byAgent[y.id];
-      var sx = (ex && ex.v >= DISPLAY_FLOOR) ? studyScore(ex, scores.cGlobal) : null;
-      var sy = (ey && ey.v >= DISPLAY_FLOOR) ? studyScore(ey, scores.cGlobal) : null;
-      if (sx !== null && sy !== null) return sy - sx;
-      if (sx !== null) return -1;
-      if (sy !== null) return 1;
-      return (x.name || "").localeCompare(y.name || "");
+      if (sortMode === "name") return (x.name || "").localeCompare(y.name || "");
+      if (sortMode === "score") {
+        var sx = sOf(x), sy = sOf(y);
+        if (sx !== null && sy !== null) return sy - sx;
+        if (sx !== null) return -1;
+        if (sy !== null) return 1;
+      }
+      /* closest to publishing: most verified reviews first */
+      var dv = vOf(y) - vOf(x);
+      return dv !== 0 ? dv : (x.name || "").localeCompare(y.name || "");
     });
-    var rank = 0;
-    var head = '<div class="intel-banner"><a href="#/blog">Global Intel: city-level industry reports and news updates &#8594;</a></div>';
-    grid.innerHTML = head + (list.length
-      ? list.map(function (a) {
-          var e = scores.byAgent[a.id];
-          var scored = e && e.v >= DISPLAY_FLOOR && studyScore(e, scores.cGlobal) !== null;
-          return agentCard(a, scores, scored ? ++rank : 0, data.demo);
-        }).join("")
-      : '<div class="dir-empty">No agencies match that search yet. The directory is growing; check back soon.</div>');
+    var countEl = document.getElementById("dirCount");
+    if (countEl) countEl.textContent = list.length + (list.length === 1 ? " agent listed" : " agents listed") +
+      " \u00b7 Early scores publish at " + DISPLAY_FLOOR + " verified reviews per agent";
+    grid.innerHTML = list.length
+      ? list.map(function (a) { return agentCard(a, scores, 0, data.demo); }).join("")
+      : '<div class="dir-empty">No agencies match that search yet. Try a different name or city.</div>';
   });
 }
 function checklistHtml() {
-  return '<div class="card chk-card" id="safetyChecklist" aria-label="StudyScore Pre-Sign Agent Safety Checklist">' +
-    '<button type="button" class="chk-head" onclick="toggleChecklist()" aria-expanded="false">' +
-      '<span>&#128274; Pre-Sign Agent Safety Checklist</span><span class="chk-caret" aria-hidden="true">&#9662;</span>' +
+  return '<div class="card chk-card open" id="safetyChecklist" aria-label="StudyScore Pre-Sign Agent Safety Checklist">' +
+    '<button type="button" class="chk-head" onclick="toggleChecklist()" aria-expanded="true">' +
+      '<span>Pre-Sign Agent Safety Checklist</span><span class="chk-caret" aria-hidden="true">&#9662;</span>' +
     '</button>' +
     '<div class="chk-body">' +
     '<p class="chk-sub">Tick each item you have personally verified with this consultancy before signing anything or paying any fee.</p>' +
@@ -1693,6 +1765,21 @@ function initSafetyChecklist() {
 function initDirectoryControls() {
   document.getElementById("dirSearch").addEventListener("input", renderDirectory);
   document.getElementById("dirDest").addEventListener("change", renderDirectory);
+  var city = document.getElementById("dirCity");
+  if (city) city.addEventListener("change", renderDirectory);
+  var sort = document.getElementById("dirSort");
+  if (sort) sort.addEventListener("change", renderDirectory);
+}
+function fillCityFilter(agents) {
+  var sel = document.getElementById("dirCity");
+  if (!sel || sel.options.length > 1) return;
+  var seen = {}, cities = [];
+  agents.forEach(function (a) { if (a.city && !seen[a.city]) { seen[a.city] = true; cities.push(a.city); } });
+  cities.sort().forEach(function (c) {
+    var o = document.createElement("option");
+    o.value = c; o.textContent = c;
+    sel.appendChild(o);
+  });
 }
 function fillDestFilter(agents) {
   var sel = document.getElementById("dirDest");
@@ -1800,7 +1887,7 @@ function renderProfile(citySlug, agentSlug) {
 
     wrap.innerHTML =
       '<section class="card pf-hero">' +
-        '<span class="badge-prov">Unclaimed Provisional Profile</span> ' +
+        '<span class="badge-prov">Unclaimed &middot; Provisional</span> ' +
         (demoTag ? '<span class="badge-demo">Simulated Demo Data</span>' : '') +
         '<h1>' + esc(a.name) + '</h1>' +
         '<div class="loc">' + esc(a.city || "") + (a.state ? ', ' + esc(a.state) : '') + ', India</div>' +
@@ -1815,34 +1902,28 @@ function renderProfile(citySlug, agentSlug) {
           (a.services || []).map(function (s) { return '<span class="chip chip-gold">' + esc(s) + '</span>'; }).join('') +
           (master ? '<span class="chip">Processing partner: ' + esc(master.name) + '</span>' : '') +
         '</div>' +
-        (a.city ? '<div class="intel-inline"><a href="#/blog?city=' + encodeURIComponent(a.city) + '">Latest ' + esc(a.city) + ' intelligence reports &#8594;</a></div>' : '') +
       '</section>' +
 
       '<div class="claim-panel">' +
         '<div class="claim-left">' +
-          '<span class="pulse-amber" aria-hidden="true"></span>' +
           '<div>' +
-            '<div class="claim-title">Provisional Listing &bull; Independent Performance Audit Active</div>' +
-            '<div class="claim-sub">Compiled from publicly available information. Not claimed or verified by ' + esc(a.name) + '. Scores appear only from verified, anonymous student reviews' + (data.demo ? ', except values explicitly labelled as simulated demo data' : '') + '.</div>' +
-            '<div class="claim-disclaimer">This workspace is indexed by the StudyScore student verification network based on public operational records. Ratings are immutable by unverified third parties. Are you the managing administrator?</div>' +
+            '<div class="claim-title">Unclaimed &middot; Not yet rated</div>' +
+            '<div class="claim-sub">This profile is unclaimed and not yet rated. StudyScore publishes an Early score only after 10 verified student reviews (full score at 25+), and never publishes estimated figures. Claiming is free during launch; agents can pay for tools, never for a score, rank, or review removal.</div>' +
           '</div>' +
         '</div>' +
-        '<button type="button" id="claimBtn" class="btn btn-dark btn-sm btn-claim" style="flex-shrink:0;text-align:center;">Secure &amp; Claim Workspace</button>' +
+        '<button type="button" id="claimBtn" class="btn btn-dark btn-sm btn-claim" style="flex-shrink:0;text-align:center;">Is this your agency? Claim your profile</button>' +
       '</div>' +
 
       '<div class="pf-grid">' +
         '<div>' +
-          '<div class="kicker">Performance Matrix' + (profileDestFilter ? ' &middot; filtered: ' + esc(profileDestFilter) : '') + '</div>' +
-          '<div class="metrics3">' +
-            metricWidget("StudyScore", displayable !== null ? (displayable + '<span class="munit">/100</span>') : "", displayable === null,
-              v > 0 ? ("Collecting: " + v + " of " + DISPLAY_FLOOR + " reviews") : "Awaiting verified student data",
-              displayable !== null ? ("Bayesian, time-decayed, " + v + (data.demo ? " simulated" : " verified") + " reviews") : "Unlocks after verified anonymous reviews") +
-            metricWidget((data.demo ? "Simulated" : "Verified") + " Alumni Count", v > 0 ? String(v) : "", v === 0,
-              "Awaiting verified student data", v > 0 ? ("Students with " + (data.demo ? "simulated" : "verified") + " reviews") : "Unlocks after verified anonymous reviews") +
-            metricWidget("Visa Success Coefficient", "", true,
-              "Awaiting verified student data", "Requires verified outcome data") +
+          '<div class="kicker">StudyScore progress</div>' +
+          '<div class="card" style="padding:24px;margin-bottom:22px;">' +
+            (displayable !== null
+              ? '<p style="font-size:14px;color:var(--body);">' + (v >= 25 ? 'Full StudyScore' : 'Early score') + ' based on ' + v + (data.demo ? ' simulated' : ' verified') + ' reviews.</p>'
+              : progressHtml(v, data.demo)) +
+            '<p style="font-size:13px;color:var(--muted);margin-top:14px;">What the score measures: visa support (25%), offer quality (25%), fee transparency (20%), counselling quality (15%), and post-admit support (15%). Parameter breakdowns publish with the score &mdash; nothing is estimated before then.</p>' +
+            '<p style="margin-top:16px;"><a href="#/survey?agent=' + encodeURIComponent(a.slug) + '" class="btn btn-dark btn-sm">Rate this agency</a></p>' +
           '</div>' +
-          '<p class="matrix-foot">StudyScore publishes figures only from verified, anonymous student reviews' + (data.demo ? ' (demo mode currently shows clearly labelled synthetic values)' : '') + '. Recent reviews weigh more than old ones (180-day half-life), and a Bayesian floor of ' + M_FLOOR + ' resists review-bombing.</p>' +
 
           '<div class="card about-card">' +
             '<div class="kicker">About (as publicly listed)</div>' +
@@ -1858,34 +1939,14 @@ function renderProfile(citySlug, agentSlug) {
 
         '<aside class="pf-aside">' +
           checklistHtml() +
-          '<form id="leadForm" novalidate class="card lf">' +
-            '<h3>Secure Inbound Lead Gateway</h3>' +
-            '<p class="small">Send an inquiry related to ' + esc(a.name) + ' or your study plans. StudyScore routes your message; we are independent and not this agency.</p>' +
-            '<div class="hp" aria-hidden="true"><label>Leave this field empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>' +
-            '<label for="lfName">Your name</label>' +
-            '<input id="lfName" name="name" type="text" required autocomplete="name" class="field">' +
-            '<label for="lfEmail">Email</label>' +
-            '<input id="lfEmail" name="email" type="email" required autocomplete="email" class="field">' +
-            '<label for="lfPhone">WhatsApp / phone (optional)</label>' +
-            '<input id="lfPhone" name="phone" type="tel" autocomplete="tel" class="field">' +
-            '<label for="lfDest">Destination you are considering</label>' +
-            '<select id="lfDest" name="destination" class="field">' +
-              (a.destinations || []).map(function (d) { return '<option value="' + esc(d) + '">' + esc(d) + '</option>'; }).join('') +
-              '<option value="Not sure yet">Not sure yet</option>' +
-            '</select>' +
-            '<label for="lfMsg">Your question</label>' +
-            '<textarea id="lfMsg" name="message" required class="field"></textarea>' +
-            '<button type="submit" id="lfBtn" class="btn btn-dark">Send inquiry</button>' +
-            '<div id="lfStatus" role="status" class="fstatus"></div>' +
-            '<div class="fineprint">By submitting, you agree we may contact you about your inquiry. See our <a href="#/privacy">Privacy Policy</a>.</div>' +
-          '</form>' +
+          '<div class="card lm-card">' +
+            '<h3>Free Safety Playbook</h3>' +
+            '<p class="lm-copy">The 2026 Study Abroad Safety Playbook &mdash; 10 checks before you pay any agent. This profile is unclaimed, so StudyScore does not route messages to ' + esc(a.name) + '.</p>' +
+            '<p style="margin-top:14px;"><a href="./' + PLAYBOOK_URL + '" download="' + PLAYBOOK_URL + '" class="btn btn-dark btn-sm">Download the free playbook</a></p>' +
+          '</div>' +
         '</aside>' +
       '</div>';
 
-    document.getElementById("leadForm").addEventListener("submit", function (ev) {
-      ev.preventDefault();
-      submitLead(a);
-    });
     var cbtn = document.getElementById("claimBtn");
     if (cbtn) cbtn.addEventListener("click", function () { openClaimModal(a); });
     initSafetyChecklist();
@@ -2289,16 +2350,14 @@ function submitSurvey() {
   });
 }
 
-/* ============ Secure Inbound Gateway: lead magnet capture engine ============
+/* ============ Free Safety Playbook: lead magnet capture ============
    Two mounts (directory + blog articles) share one generator; the directory
    instance carries the canonical ids (leadName, leadWhatsapp, leadDestination,
    leadAgent) and the blog instance suffixes them to keep the DOM valid.
    Inserts into public.leads (see leads_setup.sql; anon INSERT only). */
-var LEAD_MAGNET_COPY = "Download the 2026 Bureaucratic Strategy Playbook: How to Bypass Hidden Forex Markups, Private College Traps, and Agent Document Rejections in India. 100% Free Safeguard Report.";
+var LEAD_MAGNET_COPY = "The 2026 Study Abroad Safety Playbook \u2014 10 checks before you pay any agent: hidden charges, private-college traps, and document pitfalls. Free.";
 function leadMagnetHeading(agencyName) {
-  return agencyName
-    ? "Interested in applying via " + agencyName + "? Get the 2026 Bureaucratic Strategy Playbook"
-    : "Interested in applying for overseas education? Get the 2026 Bureaucratic Strategy Playbook";
+  return "Free Safety Playbook";
 }
 function leadMagnetHtml(sfx, agencyName) {
   return '<div class="card lm-card">' +
@@ -2316,7 +2375,7 @@ function leadMagnetHtml(sfx, agencyName) {
       '</select>' +
       '<label for="leadAgent' + sfx + '">Current consultant / agency name</label>' +
       '<input type="text" id="leadAgent' + sfx + '" name="leadAgent" class="field" required placeholder="Agency name, or &quot;None yet&quot;">' +
-      '<button type="submit" class="btn btn-dark lm-btn">Get the Free Safeguard Report</button>' +
+      '<button type="submit" class="btn btn-dark lm-btn">Send me the free playbook</button>' +
       '<div class="fstatus lm-status" role="status"></div>' +
       '<p class="fineprint">Used only to send the report and safety alerts. Never shared with any agency. See our <a href="#/privacy">Privacy Policy</a>.</p>' +
     '</form>' +
@@ -2340,7 +2399,7 @@ function submitLeadMagnet(form, sourcePage) {
     return;
   }
   if (!sb) {
-    setSt("err", "The gateway is temporarily offline. Please email " + CONTACT_EMAIL + " and we will send the report manually.");
+    setSt("err", "This form is temporarily offline. Please email " + CONTACT_EMAIL + " and we will send the playbook manually.");
     return;
   }
   btn.disabled = true;                                    /* prevent request pooling */
@@ -2362,15 +2421,15 @@ function submitLeadMagnet(form, sourcePage) {
     var card = form.closest ? form.closest(".lm-card") : null;
     var successHtml =
       '<div class="lm-success" role="status">' +
-        '<div class="lms-title">&#9989; Access Credentials Verified.</div>' +
-        '<p>Your copy of the 2026 Bureaucratic Strategy Playbook is ready for download.</p>' +
+        '<div class="lms-title">Your playbook is ready.</div>' +
+        '<p>Your copy of the 2026 Study Abroad Safety Playbook is ready for download.</p>' +
         '<a href="./' + PLAYBOOK_URL + '" download="' + PLAYBOOK_URL + '" class="btn btn-dark">&#128229; Download Playbook PDF Instantly</a>' +
       '</div>';
     if (card) {
       card.innerHTML = '<h3>' + esc(leadMagnetHeading(form.getAttribute("data-agency") || "")) + '</h3>' + successHtml;
     } else {
       form.reset();
-      setSt("ok", "Access Credentials Verified. Download your playbook: " + PLAYBOOK_URL);
+      setSt("ok", "Your playbook is ready: " + PLAYBOOK_URL);
     }
   }).catch(function (err) {
     btn.disabled = false;
@@ -2393,7 +2452,7 @@ function initLeadMagnet(container, sfx, sourcePage, agencyName) {
    Strict null-guards everywhere; on empty datasets or network faults the UI
    falls back to a single validation notice instead of breaking. */
 var blogCache = { rows: null, ts: 0 };
-var BLOG_FALLBACK = '<div class="blog-empty">Intelligence Report Under Structural Validation Review.</div>';
+var BLOG_FALLBACK = '<div class="blog-empty">No reports published yet.</div>';
 
 function fetchBlogs(force) {
   var now = Date.now();
@@ -2601,12 +2660,14 @@ function router() {
     renderProfile(parts[1], parts[2]);
   } else if (parts[0] === "agents") {
     activate("view-agents");
+    if (query.q) document.getElementById("dirSearch").value = query.q;
     loadData(false).then(function (data) {
       fillDestFilter(data.agents);
+      fillCityFilter(data.agents);
       injectSchema(directorySchemaLD(data.agents));
     });
     renderDirectory();
-    document.title = "Study Abroad Agent Leaderboard | StudyScore";
+    document.title = "Study Abroad Agents in India | StudyScore";
   } else if (parts[0] === "survey" || parts[0] === "rate") {
     if (parts[0] === "rate") {   /* legacy alias */
       location.replace("#/survey" + (query.agent ? ("?agent=" + encodeURIComponent(query.agent)) : ""));
@@ -2649,7 +2710,35 @@ function router() {
   window.scrollTo(0, 0);
 }
 document.addEventListener("DOMContentLoaded", function () {
-  updateTicker();
+  var burger = document.getElementById("navBurger");
+  var navLinks = document.getElementById("navLinks");
+  if (burger && navLinks) {
+    burger.addEventListener("click", function () {
+      var open = navLinks.classList.toggle("open");
+      burger.setAttribute("aria-expanded", open ? "true" : "false");
+      burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    });
+    navLinks.addEventListener("click", function (e) {
+      if (e.target.closest && e.target.closest("a")) {
+        navLinks.classList.remove("open");
+        burger.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
+  var heroForm = document.getElementById("heroSearchForm");
+  if (heroForm) {
+    heroForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var q = (document.getElementById("heroSearch").value || "").trim();
+      location.hash = "#/agents" + (q ? ("?q=" + encodeURIComponent(q)) : "");
+    });
+  }
+  loadData(false).then(function (data) {
+    var r = document.getElementById("counterReviews");
+    var a = document.getElementById("counterAgents");
+    if (r) r.textContent = String((data.surveys || []).length);
+    if (a) a.textContent = String((data.agents || []).length);
+  }).catch(function () { /* counter keeps honest zero/seed defaults */ });
   initDirectoryControls();
   initLeadMagnet(document.getElementById("lmDock"), "", "directory");
   document.getElementById("srvAgent").addEventListener("change", function () {
