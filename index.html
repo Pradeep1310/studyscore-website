@@ -2006,6 +2006,9 @@ button.btn{font:inherit;font-weight:600}
       </div>
       <h2>Why claim before your first score publishes</h2>
       <p>Every city is racing to its first Early score. When an agent reaches 10 verified reviews, that score goes public &mdash; claimed or not, good or bad. If a competitor claims first, they get the verified badge, the shareable card and the city benchmark while your profile still says &ldquo;unclaimed&rdquo;. Families comparing agents will notice. Claim now and your first score is proof you can share; wait, and it is news you have to react to.</p>
+      <h2>Not listed yet? Add your agency</h2>
+      <p>If your agency is not in the directory yet, request a listing. Listing is <b>free during launch</b> and every request is reviewed manually before a profile is created &mdash; we verify you represent the agency, so no one can list or claim a competitor. A listing never buys a score: your Early score publishes only at 10 verified student reviews, under the same methodology as everyone else.</p>
+      <p style="margin-top:16px;"><button type="button" class="btn btn-dark" onclick="openAddAgencyModal()">Add your agency</button></p>
       <h2>How claiming works</h2>
       <p>Find your agency in the <a href="/agents">directory</a>, open its profile, and choose "Is this your agency? Claim your profile." Tell us who you are and how to verify you represent the agency. Claims are reviewed manually before any profile change is made, so a competitor cannot claim your profile.</p>
       <p>StudyScore does not route student messages to unclaimed agencies, and claiming never changes your score — scores come only from verified student reviews under the <a href="/how-it-works">published methodology</a>.</p>
@@ -2177,9 +2180,52 @@ button.btn{font:inherit;font-weight:600}
         </div>
       </div>
       <div id="clStatus" role="alert" aria-live="assertive" class="fstatus"></div>
+      <p class="fineprint">Not listed in the directory yet? <a href="#" onclick="closeClaimModal();openAddAgencyModal();return false;">Add your agency instead</a>.</p>
       <p class="fineprint">Your progress is saved on this device if you close this. Claims are reviewed manually before any profile change. Stuck? Email <a href="mailto:pradeep@studyscore.in">pradeep@studyscore.in</a>. See our <a href="/privacy">Privacy Policy</a>.</p>
     </form>
     <button type="button" class="btn btn-line btn-sm" style="margin-top:12px;width:100%;" onclick="closeClaimModal()">Cancel</button>
+  </div>
+</div>
+
+<!-- ============================ ADD AGENCY MODAL ============================ -->
+<div id="addOv" class="modal-ov" role="dialog" aria-modal="true" aria-labelledby="addTitle">
+  <div class="modal modal-claim">
+    <button type="button" class="modal-close" aria-label="Close add agency form" onclick="closeAddAgencyModal()">&times;</button>
+    <h3 id="addTitle">Not listed yet? Add your agency</h3>
+    <p style="font-weight:600;">Listing is free during launch. Every request is reviewed manually before a profile is created.</p>
+    <div class="claim-value">
+      <b>What listing does &mdash; and never does.</b>
+      <ul>
+        <li>Your agency gets a profile families can find and rate</li>
+        <li>Your Early score publishes at 10 verified student reviews</li>
+        <li>A score, ranking or review removal is never for sale</li>
+      </ul>
+    </div>
+    <form id="addForm" novalidate class="lf" style="padding:0;border-top:none;">
+      <div class="hp" aria-hidden="true"><label>Leave this field empty<input type="text" name="hp_field" tabindex="-1" autocomplete="off"></label></div>
+      <label for="adName">Agency name</label>
+      <input id="adName" type="text" class="field" required autocomplete="organization" placeholder="e.g. Kamla Poddar Global Education">
+      <label for="adCity">City</label>
+      <input id="adCity" type="text" class="field" required autocomplete="address-level2" placeholder="e.g. Jaipur">
+      <label for="adWebsite">Agency website</label>
+      <input id="adWebsite" type="url" class="field" required placeholder="e.g. youragency.com">
+      <p class="file-hint">We check it names your agency &mdash; this is how we verify you.</p>
+      <label for="adContact">Your name</label>
+      <input id="adContact" type="text" class="field" required autocomplete="name" placeholder="Contact person">
+      <label for="adEmail">Work email</label>
+      <input id="adEmail" type="email" class="field" required autocomplete="email" placeholder="name@yourcompany.com">
+      <label for="adMobile">Mobile / WhatsApp</label>
+      <input id="adMobile" type="tel" class="field" required autocomplete="tel" placeholder="+91 ...">
+      <label for="adYears">Years operating <span class="wtag">(optional)</span></label>
+      <input id="adYears" type="text" class="field" inputmode="numeric" placeholder="e.g. 12">
+      <label for="adDest">Main destinations <span class="wtag">(optional)</span></label>
+      <input id="adDest" type="text" class="field" placeholder="e.g. UK, USA, Canada, Australia">
+      <label style="display:flex;gap:10px;align-items:flex-start;font-weight:500;"><input id="adConsent" type="checkbox" required style="margin-top:4px;"> I represent this agency and agree StudyScore may contact me about this listing request. I understand listing is free during launch, reviewed manually, and a score is never for sale.</label>
+      <button type="submit" id="adBtn" class="btn btn-dark" style="width:100%;">Request listing</button>
+      <div id="adStatus" role="alert" aria-live="assertive" class="fstatus"></div>
+      <p class="fineprint">Nothing is published until we verify you. Stuck? Email <a href="mailto:pradeep@studyscore.in">pradeep@studyscore.in</a>. See our <a href="/privacy">Privacy Policy</a>.</p>
+    </form>
+    <button type="button" class="btn btn-line btn-sm" style="margin-top:12px;width:100%;" onclick="closeAddAgencyModal()">Cancel</button>
   </div>
 </div>
 
@@ -2724,7 +2770,7 @@ function renderDirectory() {
     grid.removeAttribute('aria-busy');
     grid.innerHTML = list.length
       ? list.map(function (a) { return agentCard(a, scores, 0, data.demo); }).join("")
-      : '<div class="dir-empty"><p>No agencies match that search yet.</p><p style="margin-top:12px;"><a href="/agents">Browse all agents</a> &middot; <a href="/survey">Rate an agent who is not listed</a></p></div>';
+      : '<div class="dir-empty"><p>No agencies match that search yet.</p><p style="margin-top:12px;"><a href="/agents">Browse all agents</a> &middot; <a href="/survey">Rate an agent who is not listed</a></p><p style="margin-top:12px;">Run this agency? <a href="#" onclick="openAddAgencyModal();return false;">Add your agency</a> &mdash; free during launch.</p></div>';
   });
 }
 var CHECKLIST_QUESTIONS = [
@@ -3182,6 +3228,110 @@ function submitClaim() {
     console.error("StudyScore: claim submit crashed", err);
     setClaimStatus("err", "Network error - an email draft has been opened with your claim instead.");
     claimMailtoFallback(payload);
+  });
+}
+
+/* ---------------- Add agency (self-listing request) ----------------
+   Reuses insert-only profile_claims: agent_id null, agent_slug prefixed
+   "listing-request:" so requests are distinguishable from claims of
+   existing profiles; extra fields packed into registration_id.
+   FLAG before launch: confirm agent_slug/agent_id nullability + anon
+   INSERT policy allow this shape, else add dedicated listing_requests
+   table (migration proposed in report, not applied). */
+function openAddAgencyModal() {
+  var st = document.getElementById("adStatus");
+  st.className = "fstatus"; st.textContent = "";
+  openModalEl("addOv");
+}
+function closeAddAgencyModal() { closeModalEl("addOv"); }
+function setAddStatus(kind, msg) {
+  var st = document.getElementById("adStatus");
+  st.className = "fstatus " + (kind === "ok" ? "ok" : "err");
+  st.textContent = msg;
+  if (msg) st.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+function addSlug(name) {
+  return name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60);
+}
+function submitAddAgency() {
+  var f = document.getElementById("addForm");
+  var btn = document.getElementById("adBtn");
+  if (f.hp_field && f.hp_field.value) {          /* honeypot */
+    setAddStatus("ok", "Thank you. Your listing request has been recorded for review.");
+    return;
+  }
+  var v = function (id) { return document.getElementById(id).value.trim(); };
+  var name = v("adName"), city = v("adCity"), website = v("adWebsite"),
+      contact = v("adContact"), email = v("adEmail"), mobile = v("adMobile"),
+      years = v("adYears"), dest = v("adDest");
+  var checks = [
+    ["adName", name.length >= 2, "Please add the agency name."],
+    ["adCity", !!city, "Please add the city your agency operates from."],
+    ["adWebsite", /^(https?:\/\/)?[^\s.]+\.[^\s]{2,}$/.test(website), "Please add your agency website, e.g. youragency.com."],
+    ["adContact", contact.length >= 2, "Please add your name."],
+    ["adEmail", /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email), "Please add a valid work email, e.g. name@yourcompany.com."],
+    ["adMobile", /^[+]?[0-9][0-9 -]{8,14}$/.test(mobile), "Please add a valid mobile / WhatsApp number."]
+  ];
+  for (var i = 0; i < checks.length; i++) {
+    var el = document.getElementById(checks[i][0]);
+    el.setAttribute("aria-invalid", checks[i][1] ? "false" : "true");
+    if (!checks[i][1]) { setAddStatus("err", checks[i][2]); el.focus(); return; }
+  }
+  if (!document.getElementById("adConsent").checked) {
+    setAddStatus("err", "Please confirm you represent this agency and agree to be contacted about the listing.");
+    document.getElementById("adConsent").focus(); return;
+  }
+  var detail = "LISTING REQUEST | city: " + city + " | website: " + website +
+    " | contact: " + contact + " | mobile: " + mobile +
+    (years ? " | years: " + years : "") + (dest ? " | destinations: " + dest : "") +
+    " | consent: yes";
+  var payload = {
+    agent_id: null,
+    agent_slug: "listing-request:" + addSlug(name),
+    agent_name: name,
+    corporate_name: name,
+    business_email: email,
+    registration_id: detail,
+    page_url: window.location.origin + "/for-agents",
+    status: "new"
+  };
+  var success = "Listing request received. We review every request manually and will contact you on your work email to verify you represent the agency. Listing is free during launch; a score is never for sale \u2014 your Early score publishes at 10 verified student reviews.";
+  if (SANDBOX) {
+    sandboxInsert("profile_claims", payload);
+    f.reset(); setAddStatus("ok", "Sandbox mode: listing request stored locally on this device only. " + success);
+    return;
+  }
+  if (!sb) {
+    window.location.href = "mailto:" + CONTACT_EMAIL +
+      "?subject=" + encodeURIComponent("Add my agency: " + name) +
+      "&body=" + encodeURIComponent(detail + "\nWork email: " + email);
+    setAddStatus("ok", "An email draft has been opened with your listing request. Press send in your mail app to complete it.");
+    return;
+  }
+  btn.disabled = true;
+  fetch(SUPABASE_URL + "/rest/v1/profile_claims", {
+    method: "POST",
+    headers: {
+      "apikey": SUPABASE_ANON_KEY,
+      "Authorization": "Bearer " + SUPABASE_ANON_KEY,
+      "Content-Type": "application/json",
+      "Prefer": "return=minimal"
+    },
+    body: JSON.stringify(payload)
+  }).then(function (res) {
+    btn.disabled = false;
+    if (!res.ok) {
+      return res.text().then(function (t) {
+        console.error("StudyScore: listing request insert failed", res.status, t);
+        setAddStatus("err", "We could not record your request right now (HTTP " + res.status + "). Please email " + CONTACT_EMAIL + " and we will add you manually.");
+      });
+    }
+    f.reset();
+    setAddStatus("ok", success);
+  }).catch(function (err) {
+    btn.disabled = false;
+    console.error("StudyScore: listing request submit crashed", err);
+    setAddStatus("err", "Network error. Please try again, or email " + CONTACT_EMAIL + ".");
   });
 }
 
@@ -4095,6 +4245,7 @@ document.addEventListener("keydown", function (e) {
   if (e.key === "Escape") {
     e.preventDefault();
     if (ov.id === "claimOv") closeClaimModal();
+    else if (ov.id === "addOv") closeAddAgencyModal();
     else if (ov.id === "guardianOv") closeGuardianOverlay();
     else closeModal();
     return;
@@ -4270,7 +4421,7 @@ function renderCity(citySlug) {
       " \u00b7 Early scores publish at " + DISPLAY_FLOOR + " verified reviews per agent";
     grid.innerHTML = list.length
       ? list.map(function (a) { return agentCard(a, scores, 0, data.demo); }).join("")
-      : '<div class="dir-empty">No agencies listed ' + (national ? 'nationally' : 'in ' + esc(city)) + ' yet. <a href="/agents">Browse the full directory</a> or <a href="/survey">rate your agent</a>.</div>';
+      : '<div class="dir-empty">No agencies listed ' + (national ? 'nationally' : 'in ' + esc(city)) + ' yet. <a href="/agents">Browse the full directory</a> or <a href="/survey">rate your agent</a>. Run an agency here? <a href="#" onclick="openAddAgencyModal();return false;">Add your agency</a>.</div>';
     injectSchema(directorySchemaLD(list));
   });
 }
@@ -4499,6 +4650,13 @@ document.addEventListener("DOMContentLoaded", function () {
   });
   document.getElementById("clBack").addEventListener("click", function () { claimSaveDraft(); claimShowStep(1); });
   document.getElementById("claimForm").addEventListener("input", claimSaveDraft);
+  document.getElementById("addOv").addEventListener("click", function (e) {
+    if (e.target === this) closeAddAgencyModal();
+  });
+  document.getElementById("addForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    submitAddAgency();
+  });
   router();
 });
 window.addEventListener("popstate", router);
