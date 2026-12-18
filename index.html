@@ -1379,6 +1379,34 @@ button.btn{font:inherit;font-weight:600}
 .modal-ov.open{display:flex!important}
 .modal{max-height:calc(100dvh - 32px)!important;overflow-y:auto!important;margin:auto!important;box-sizing:border-box!important;position:relative!important}
 .modal-close{position:sticky!important;top:0!important;z-index:3!important;visibility:visible!important}
+
+/* ===== Compact claim modal + hero button specificity (functional, design locked) ===== */
+/* Hero Check: ID-scoped selector beats .hero-search button/.btn layers on first paint. */
+#heroSearchForm .hero-search button.btn.btn-dark[type="submit"]{padding:14px 28px!important;min-height:48px!important;line-height:1.25!important;border-radius:10px!important;flex:0 0 auto!important;width:auto!important;white-space:nowrap!important}
+/* Claim modal only: fit step 1 within 670px-high viewports without internal scroll where possible. */
+#claimOv .modal-claim{width:min(560px,100%)!important;max-width:560px!important;padding:16px 20px!important}
+#claimOv .modal-close{width:40px!important;height:40px!important;margin:-6px -8px 4px 12px!important;position:sticky!important;top:0!important;z-index:3!important}
+#claimOv h3{font-size:25px!important;line-height:1.15!important;margin:0 52px 2px 0!important;padding-right:0!important}
+#claimAgentLine{font-size:14px!important;line-height:1.35!important;margin:0 0 8px!important}
+#claimOv .claim-value{padding:9px 12px!important;margin-bottom:10px!important;font-size:13px!important;line-height:1.35!important}
+#claimOv .claim-value ul{margin:4px 0 0!important;padding-left:16px!important}
+#claimOv .claim-value li{margin:1px 0!important;line-height:1.35!important}
+#claimOv .claim-value p{margin:5px 0 0!important;line-height:1.35!important}
+#claimOv .claim-step-label{margin:0 0 6px!important;line-height:1.3!important}
+#claimOv .lf label{font-size:13px!important;line-height:1.3!important;margin:6px 0 3px!important}
+#claimOv .lf .field{padding:8px 12px!important;min-height:42px!important;line-height:1.25!important}
+#claimOv .file-hint{font-size:11px!important;line-height:1.35!important;margin:3px 0 0!important}
+#claimOv .lf button{margin-top:10px!important}
+#claimOv .btn{padding:10px 18px!important;min-height:42px!important;line-height:1.25!important}
+#claimOv .btn-sm{padding:8px 14px!important;min-height:38px!important;margin-top:8px!important}
+#claimOv .fineprint{font-size:11px!important;line-height:1.4!important;margin:8px 0 0!important}
+#claimOv .fstatus{margin-top:8px!important}
+#claimStep2>p{font-size:14px!important;line-height:1.4!important;margin:0 0 6px!important}
+#claimOv .claim-methods{gap:6px!important;margin:8px 0!important}
+#claimOv .claim-methods label{padding:7px 10px!important;margin:0!important;font-size:13px!important;line-height:1.35!important;min-height:0!important}
+#claimOv .claim-methods input{width:18px!important;height:18px!important;margin-top:1px!important}
+#claimOv .srv-nav{margin-top:10px!important}
+#claimOv .srv-nav .btn{margin-top:0!important}
 </style>
 
 </head>
