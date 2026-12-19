@@ -1,0 +1,46 @@
+# StudyScore
+
+> India's first independent, student-powered rating system for study abroad
+> agents and overseas education consultants. Tagline: Trust Before You Sign.
+> Verified, anonymous student reviews. No paid rankings, ever.
+
+## How scoring works
+- Five parameters: Visa support 25%, offer quality 25%, fee transparency 20%, counselling quality 15%, post-admit support 15%.
+- Early score publishes at 10 verified reviews; full StudyScore at 25+.
+  Below 10, no score is shown — only honest progress. Review count is
+  always shown beside any score.
+- Agents may pay for tools (claimed profile, analytics), never for score,
+  rank, reviews, or review removal. Reviewer identities are never shared
+  with agents; student data is never sold.
+- Methodology: https://studyscore.in/how-it-works
+- Independence policy: https://studyscore.in/independence
+
+## Directory
+- 56 agents listed across 16 cities: https://studyscore.in/agents
+- [Ahmedabad](https://studyscore.in/agents/ahmedabad): 2 agents listed
+- [Amritsar](https://studyscore.in/agents/amritsar): 1 agents listed
+- [Bengaluru](https://studyscore.in/agents/bengaluru): 6 agents listed
+- [Chandigarh](https://studyscore.in/agents/chandigarh): 3 agents listed
+- [Chennai](https://studyscore.in/agents/chennai): 3 agents listed
+- [Gurugram](https://studyscore.in/agents/gurugram): 2 agents listed
+- [Hyderabad](https://studyscore.in/agents/hyderabad): 4 agents listed
+- [Jalandhar](https://studyscore.in/agents/jalandhar): 3 agents listed
+- [Kolkata](https://studyscore.in/agents/kolkata): 1 agents listed
+- [Ludhiana](https://studyscore.in/agents/ludhiana): 2 agents listed
+- [Mumbai](https://studyscore.in/agents/mumbai): 9 agents listed
+- [Nagpur](https://studyscore.in/agents/nagpur): 1 agents listed
+- [India-wide](https://studyscore.in/agents/national): 6 agents listed
+- [Navi Mumbai](https://studyscore.in/agents/navi-mumbai): 1 agents listed
+- [New Delhi](https://studyscore.in/agents/new-delhi): 8 agents listed
+- [Pune](https://studyscore.in/agents/pune): 4 agents listed
+
+## Key pages
+- Check an agent: https://studyscore.in/agents
+- Rate your agent (anonymous, 3 minutes): https://studyscore.in/survey
+- Safety checklist before you sign: https://studyscore.in/safety-checklist
+- For agents (claim/add your agency, free during launch): https://studyscore.in/for-agents
+- FAQ: https://studyscore.in/faq
+- About: https://studyscore.in/about
+- Guide: how to check if a study abroad agent is genuine:
+  https://studyscore.in/blog-how-to-check-study-abroad-agent-genuine.html
+- Contact: pradeep@studyscore.in
