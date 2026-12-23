@@ -1483,6 +1483,69 @@ img,svg,table{max-width:100%}
 /* Agent card file header runs full-bleed to the card edges. */
 .file-head-card{margin:0 -24px 4px}
 @media(max-width:639px){.file-head-card{margin:0 -16px 4px;padding:12px 16px}.agent-card{padding:0 16px 16px}}
+
+/* ===== v3 layout hardening (23 Dec 2026, post-PR17 live FAIL) =====
+   Live symptoms matched stale cached CSS paired with fresh HTML
+   (unversioned /assets/site.css, GitHub Pages max-age=600) plus real
+   weak spots: display:block tables clip, .wrap max-width:100% damage,
+   card-header inset fought .card padding. Final overrides below win
+   by order + specificity; prerender now cache-busts asset URLs. */
+html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}
+body{position:relative}
+.topbar{position:static;z-index:auto;display:block;visibility:visible;opacity:1}
+.nav{position:sticky;top:0;left:0;right:0;z-index:100;display:block;visibility:visible;opacity:1;
+  background:#FFFDF8;background-color:#FFFDF8;backdrop-filter:none;-webkit-backdrop-filter:none;
+  border-bottom:1px solid var(--reg-line,#D9CFB8);box-shadow:0 1px 0 rgba(22,35,58,.06)}
+.nav .brand,.nav .brand small{visibility:visible;opacity:1}
+.nav-inner{width:100%;max-width:1240px;margin:0 auto;padding:12px 24px;box-sizing:border-box}
+.wrap{width:100%;max-width:1200px;margin:0 auto;box-sizing:border-box}
+.wrap-md{max-width:880px}.wrap-sm{max-width:760px}
+.topbar-inner{max-width:1180px}.footer-grid,.footer-base{max-width:1120px}
+img,svg,video,iframe{max-width:100%;height:auto}
+h1,h2,h3,p,li,td,th,a,span{overflow-wrap:break-word}
+.footer{overflow-x:hidden;overflow-x:clip;padding:56px 24px;box-sizing:border-box}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:32px;width:100%;margin:0 auto;box-sizing:border-box}
+.footer-grid>*,.footer-base>*{min-width:0}
+.footer a,.footer p,.footer-base span{overflow-wrap:anywhere}
+.spec-table,.reg-table,.firewall-table,.compare{display:table;width:100%;max-width:100%;
+  table-layout:fixed;border-collapse:collapse}
+.spec-table th,.spec-table td,.reg-table th,.reg-table td,
+.firewall-table th,.firewall-table td,.compare th,.compare td{
+  overflow-wrap:anywhere;word-break:break-word;vertical-align:top}
+.card.agent-card{padding:0 20px 20px;overflow:hidden}
+.card.agent-card .file-head-card{margin:0 -20px 4px;padding:12px 20px;width:auto;box-sizing:border-box}
+.facts,.bandbox{flex-wrap:wrap}
+.toolbar .field{flex:1 1 min(200px,100%);min-width:0;max-width:100%}
+@media(max-width:1100px){
+  .nav-inner{padding:12px 16px}
+  .nav-actions{display:flex}
+  .nav-burger{display:flex}
+  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:#FFFDF8;
+    flex-direction:column;align-items:stretch;gap:0;padding:8px 16px 16px;white-space:normal;
+    border-bottom:1px solid var(--reg-line,#D9CFB8);box-shadow:0 18px 30px rgba(22,35,58,.14)}
+  .nav-links.open{display:flex}
+  .nav-links .btn{display:none}
+}
+@media(min-width:1101px){
+  .nav-links{display:flex;position:static;background:transparent;box-shadow:none}
+  .nav-burger{display:none}
+}
+@media(max-width:860px){
+  .footer{padding:48px 16px}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:24px}
+  .footer-base{flex-wrap:wrap}
+  .hero2-grid{grid-template-columns:minmax(0,1fr)}
+  .spec-table,.reg-table,.firewall-table{font-size:13.5px}
+  .spec-table th,.spec-table td,.reg-table th,.reg-table td,
+  .firewall-table th,.firewall-table td{padding:10px 6px}
+}
+@media(max-width:639px){
+  .footer-grid{grid-template-columns:1fr;gap:20px}
+  .card.agent-card{padding:0 16px 16px}
+  .card.agent-card .file-head-card{margin:0 -16px 4px;padding:12px 16px}
+  .topbar-inner{padding:8px 16px}
+  .facts div{min-width:42%}
+}
 </style>
 
 </head>
