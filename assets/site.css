@@ -1377,3 +1377,26 @@ button.btn{font:inherit;font-weight:600}
 .card,.agent-card,.city-tile{border-radius:6px}
 .kicker{letter-spacing:.14em}
 @media(max-width:860px){.facts{flex-wrap:wrap}.facts div{min-width:42%}.topbar-inner{padding:8px 16px}.hero2{padding-top:40px}}
+/* ===== v3 live layout fixes (23 Dec 2026) =====
+   Nav was position:fixed under the new in-flow topbar, so the topbar
+   covered the masthead until scroll. Nav is now sticky in flow below
+   the topbar, fully opaque so no text bleeds through on scroll. */
+html,body{overflow-x:clip;max-width:100%}
+.topbar{position:static;z-index:auto}
+.nav{position:sticky;top:0;z-index:50;background:#FFFDF8;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 1px 0 var(--reg-line)}
+.hero2{padding-top:48px}
+.page-head,.hero{padding-top:48px}
+.breadcrumbs{margin-top:24px}
+/* No horizontal overflow: grid/flex children may shrink, tables scroll
+   inside their card, long emails/words wrap instead of clipping. */
+.wrap,.wrap-md,.wrap-sm,.nav-inner,.topbar-inner,.footer-grid,.footer-base{max-width:100%}
+.hero2-grid>* ,.footer-grid>* ,.facts>* ,.decision-grid>* ,.stage-grid>* ,.known-grid>* ,.pf-grid>*{min-width:0}
+.hero2-grid{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)}
+@media(max-width:1023px){.hero2-grid{grid-template-columns:minmax(0,1fr)}}
+.spec-table,.reg-table,.firewall-table{display:block;max-width:100%;overflow-x:auto}
+.footer{overflow-x:clip}
+.footer a,.footer p,.footer-base span{overflow-wrap:anywhere}
+img,svg,table{max-width:100%}
+/* Agent card file header runs full-bleed to the card edges. */
+.file-head-card{margin:0 -24px 4px}
+@media(max-width:639px){.file-head-card{margin:0 -16px 4px;padding:12px 16px}.agent-card{padding:0 16px 16px}}

@@ -297,7 +297,11 @@ function loadData(force) {
       }
       return r;
     });
-  return Promise.all([agentsQ, surveysQ]).then(function (res) {
+  var timeout = new Promise(function (resolve) {
+    setTimeout(function () { resolve(null); }, 6000);
+  });
+  return Promise.race([Promise.all([agentsQ, surveysQ]), timeout]).then(function (res) {
+    if (!res) return finish(SEED_AGENTS.slice(), [], true);
     var aErr = res[0].error, sErr = res[1].error;
     var agents = (!aErr && res[0].data && res[0].data.length) ? res[0].data : SEED_AGENTS.slice();
     var surveys = (!sErr && res[1].data) ? res[1].data : [];
@@ -445,6 +449,8 @@ function cleanSummary(s) {
     .replace(/\[[^\]]*\]/g, " ")
     .replace(/\b(AGG|reverify|internal|TODO|TBD)\b[^.]*\.?/gi, " ")
     .replace(/\s*Provisional profile from public information\.?/gi, "")
+    .replace(/\b(?:website|site|source|page)?\s*accessed\b[^.]*\.?/gi, " ")
+    .replace(/\b(?:last\s+)?(?:checked|verified|updated)\s+(?:in\s+)?(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\s+\d{4}\b\.?/gi, " ")
     .replace(/\s+/g, " ").trim();
 }
 function dedupeAgents(agents) {
@@ -2415,7 +2421,12 @@ document.addEventListener("DOMContentLoaded", function () {
         ? top.name + " is closest to a first Early score. Your verified review could help publish it."
         : "Reviews are being collected now. A rating publishes only at 10 verified reviews. Until then the file says not yet rated.";
     }
-  }).catch(function () {});
+  }).catch(function () {
+    var board = document.getElementById("cityBoard");
+    if (board) { board.removeAttribute("aria-busy"); board.innerHTML = '<p class="loading">The registry could not load just now. <a href="/agents">Browse all agents</a> or refresh this page.</p>'; }
+    var sl = document.getElementById("scoreList");
+    if (sl) { sl.removeAttribute("aria-busy"); sl.innerHTML = '<li><b>Registry</b><span><a href="/agents">Browse all agents</a></span></li>'; }
+  });
   var homeChk = document.getElementById("homeChecklistMount");
   if (homeChk) { homeChk.innerHTML = checklistHtml(); initChecklists(homeChk); }
   var notifyForm = document.getElementById("notifyForm");
