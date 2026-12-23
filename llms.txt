@@ -14,6 +14,7 @@
   with agents; student data is never sold.
 - Methodology: https://studyscore.in/how-it-works
 - Independence policy: https://studyscore.in/independence
+- Trust and integrity: https://studyscore.in/trust
 
 ## Directory
 - 56 agents listed across 16 cities: https://studyscore.in/agents

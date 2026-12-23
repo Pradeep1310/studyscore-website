@@ -757,7 +757,7 @@ button.chip { appearance: none; font: inherit; }
 .req{color:var(--color-risk);font-weight:800}
 
 /* =====================================================================
-   Sample A — "The Stamp" (proposal §3, Pradeep: copy Sample A)
+   Sample A - "The Stamp" (proposal §3, Pradeep: copy Sample A)
    Warm paper, ink, vermilion seal, marigold progress, verified green.
    Fraunces display / Inter body / IBM Plex Mono data. File/record
    aesthetic: mono file headers, rotated status stamps, tick progress,
@@ -1139,6 +1139,17 @@ label,.lf label,.srv-sub>legend,.notify-grid label,.toolbar-field label{
 .profile-notify{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:end}
 .profile-notify label{display:block;margin-bottom:4px}
 .profile-notify .field{width:100%}
+.decision-card{padding:24px;margin-bottom:24px;border-top:3px solid var(--color-action)}
+.decision-grid{display:grid;grid-template-columns:1fr;gap:16px;margin:16px 0}
+@media(min-width:1024px){.decision-grid{grid-template-columns:repeat(3,1fr)}}
+.decision-grid .kicker{margin-bottom:4px}
+.decision-grid p{margin:0;font-weight:600;color:var(--color-text)}
+.ask-list{margin:8px 0 0;padding-left:20px;line-height:1.7}
+.trust-grid{display:grid;grid-template-columns:1fr;gap:16px;margin:24px 0}
+@media(min-width:1024px){.trust-grid{grid-template-columns:1fr 1fr}}
+.trust-grid .card{padding:24px}
+.alert-strip{margin-top:16px;font-weight:700}
+.alert-strip a{color:var(--color-action)}
 .similar-list{display:grid;gap:0}.similar-list a{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px dotted var(--color-border-strong);text-decoration:none;color:var(--color-text-strong);font-weight:600}
 .sticky-actions{display:none}
 .sample-profile{position:relative;border:2px dashed var(--color-progress);background:#fff;border-radius:8px;padding:32px;margin:32px 0}
@@ -1326,3 +1337,43 @@ button.btn{font:inherit;font-weight:600}
 #claimOv .claim-methods input{width:18px!important;height:18px!important;margin-top:1px!important}
 #claimOv .srv-nav{margin-top:10px!important}
 #claimOv .srv-nav .btn{margin-top:0!important}
+/* Visibility firewall v2 */
+.decision-card{padding:24px;margin:24px 0;border-top:3px solid var(--color-action)}
+.decision-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:16px 0}
+.decision-grid>div{background:#F6F0E1;border:1px solid var(--color-border-strong);border-radius:8px;padding:16px}
+.ask-list{margin:8px 0 0;padding-left:20px}.ask-list li{margin:6px 0}
+.firewall-table{width:100%;border-collapse:collapse;margin:16px 0;font-size:var(--type-small)}
+.firewall-table th,.firewall-table td{border-bottom:1px dotted var(--color-border-strong);padding:10px;text-align:left;vertical-align:top}
+.stage-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.stage-grid .card{padding:16px}.band-pill{display:inline-block;border:2px solid var(--color-action);border-radius:999px;padding:4px 12px;font-weight:700;color:var(--color-action-strong)}
+@media(max-width:639px){.decision-grid,.stage-grid{grid-template-columns:1fr}.firewall-table{display:block;overflow-x:auto}}
+
+/* ===== Credible registry v3 (approved mock) ===== */
+:root{--reg-ink:#16233A;--reg-line:#D9CFB8;--reg-line2:#E7DFD0;--reg-white:#FFFDF8}
+.topbar{background:var(--reg-ink);color:#EDE6D6;font-size:12.5px;position:relative;z-index:60}
+.topbar-inner{max-width:1180px;margin:0 auto;padding:8px 24px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.nav{border-bottom:1px solid var(--reg-line)}
+.brand{display:flex;align-items:center;gap:12px}
+.seal{width:38px;height:38px;border:2px solid var(--color-action);border-radius:50%;display:grid;place-items:center;color:var(--color-action);font-family:Georgia,serif;font-size:15px;font-weight:700;flex:0 0 auto}
+.brand small{display:block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--color-text-muted);font-weight:600}
+.hero2{padding-top:64px}
+.facts{display:flex;margin-top:34px;border-top:1px solid var(--reg-line);border-bottom:1px solid var(--reg-line)}
+.facts div{flex:1;padding:16px 14px 14px 0}.facts div+div{border-left:1px solid var(--reg-line2);padding-left:16px}
+.facts b{font-family:var(--font-display);font-size:26px;display:block;line-height:1}.facts span{font-size:12.5px;color:var(--color-text-muted)}
+.doc,.score-board,.sample-profile{background:var(--reg-white);border:1px solid var(--reg-line);border-radius:6px;box-shadow:0 24px 50px rgba(22,35,58,.12)}
+.spec-table,.reg-table{width:100%;border-collapse:collapse;font-size:14.5px}
+.spec-table th,.reg-table th{text-align:left;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--color-text-muted);padding:10px 8px;border-bottom:2px solid var(--reg-ink)}
+.spec-table td,.reg-table td{padding:12px 8px;border-bottom:1px solid var(--reg-line2);vertical-align:top}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:99px;border:1px solid}
+.tag.strong{color:#177245;border-color:#BFE0CF;background:#EFF7F2}.tag.mixed{color:#9A6A12;border-color:#EBD9A8;background:#FBF4DF}
+.tag.weak{color:#A93420;border-color:#EBC4BB;background:#FBF0ED}.tag.unrated{color:var(--color-text);border-color:var(--reg-line);background:#FAF6EE}
+.bandbox{display:flex;align-items:center;gap:18px;margin:20px 0;padding:18px;background:#FAF6EE;border:1px solid var(--reg-line2);border-radius:6px}
+.bandnum{font-family:var(--font-display);font-size:44px;line-height:1;color:var(--color-action-strong)}
+.dark-sec{background:var(--reg-ink);color:#EDE6D6}.dark-sec h2{color:#fff}.dark-sec .lede{color:#C6CEDD}
+.dark-sec .card{background:#1C2A44;border-color:#31415F;color:#EDE6D6}.dark-sec .card p{color:#C6CEDD}
+.fw-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.fw-tab{border:1px solid #31415F;background:transparent;color:#C6CEDD;padding:9px 16px;border-radius:99px;font-weight:700;cursor:pointer}
+.fw-tab.on{background:#fff;color:var(--reg-ink);border-color:#fff}.fw-pane{display:none}.fw-pane.on{display:block}
+.check{list-style:none;padding:0;margin:0}.check li{padding:10px 0;border-bottom:1px solid var(--reg-line2);font-size:15px}.check li:last-child{border:0}
+.card,.agent-card,.city-tile{border-radius:6px}
+.kicker{letter-spacing:.14em}
+@media(max-width:860px){.facts{flex-wrap:wrap}.facts div{min-width:42%}.topbar-inner{padding:8px 16px}.hero2{padding-top:40px}}
