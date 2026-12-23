@@ -10,7 +10,7 @@ No invented reviews/scores: profiles state no score until 10 verified
 reviews (Early) / 25+ (full). Regenerate after editing index.html:
     python3 tools/prerender.py
 """
-import html, json, re, shutil
+import hashlib, html, json, re, shutil
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -116,9 +116,16 @@ def main():
     (ROOT / "assets").mkdir(exist_ok=True)
     (ROOT / "assets/site.css").write_text(css)
     (ROOT / "assets/site.js").write_text(js)
-    shell = re.sub(r"<style>.*?</style>", '<link rel="stylesheet" href="/assets/site.css">',
+    # Cache-bust: GitHub Pages serves max-age=600 and browsers paired
+    # stale site.css with fresh HTML after PR #17 (masthead invisible,
+    # translucent nav, overflow). Versioned URLs force matching assets.
+    css_v = hashlib.sha256(css.encode()).hexdigest()[:10]
+    js_v = hashlib.sha256(js.encode()).hexdigest()[:10]
+    shell = re.sub(r"<style>.*?</style>",
+                   f'<link rel="stylesheet" href="/assets/site.css?v={css_v}">',
                    index, count=1, flags=re.S)
-    shell = re.sub(r"<script>\n.*?</script>", '<script src="/assets/site.js"></script>',
+    shell = re.sub(r"<script>\n.*?</script>",
+                   f'<script src="/assets/site.js?v={js_v}"></script>',
                    shell, count=1, flags=re.S)
 
     manifest_path = ROOT / "tools/prerender-manifest.json"
