@@ -25,7 +25,8 @@
 <link rel="canonical" href="https://studyscore.in/">
 <meta name="robots" content="index, follow">
 <meta name="author" content="Pradeep Pandey">
-<meta name="theme-color" content="#1B2432">
+<meta name="theme-color" content="#0F2342">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -1546,6 +1547,15 @@ h1,h2,h3,p,li,td,th,a,span{overflow-wrap:break-word}
   .topbar-inner{padding:8px 16px}
   .facts div{min-width:42%}
 }
+
+/* Approved A1 Premium Firewall logo (23 Dec 2026): anonymous student
+   dots, single blue wall, public score bars. Animates once on load. */
+.ss-logo{width:42px;height:42px;flex:0 0 auto;display:block}
+.ss-logo .ss-dot{opacity:0;animation:ssFade .55s ease forwards}
+.ss-logo .ss-wall{transform-origin:100px 44px;transform:scaleY(0);animation:ssWall .85s cubic-bezier(.22,1,.36,1) .35s forwards}
+.ss-logo .ss-bar{transform-origin:120px 0;transform:scaleX(0);animation:ssBar .65s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes ssFade{to{opacity:1}}@keyframes ssWall{to{transform:scaleY(1)}}@keyframes ssBar{to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){.ss-logo *{animation:none!important;opacity:1!important;transform:none!important}}
 </style>
 
 </head>
@@ -1556,7 +1566,7 @@ h1,h2,h3,p,li,td,th,a,span{overflow-wrap:break-word}
 <div class="topbar"><div class="topbar-inner"><span>Independent rating registry for study-abroad agents in India</span><span>Methodology v1.0 &nbsp;&middot;&nbsp; Published rules, applied as written</span></div></div>
 <nav class="nav">
   <div class="nav-inner">
-    <a href="/" class="brand" aria-label="StudyScore home"><span class="seal" aria-hidden="true">S</span><span>StudyScore<small>Trust before you sign</small></span></a>
+    <a href="/" class="brand" aria-label="StudyScore home"><svg class="ss-logo" viewBox="0 0 200 200" aria-hidden="true"><rect x="18" y="18" width="164" height="164" rx="26" fill="#0F2342"/><circle class="ss-dot" style="animation-delay:.12s" cx="66" cy="64" r="7.5" fill="#FFFFFF"/><circle class="ss-dot" style="animation-delay:.28s" cx="66" cy="100" r="7.5" fill="#FFFFFF"/><circle class="ss-dot" style="animation-delay:.44s" cx="66" cy="136" r="7.5" fill="#FFFFFF"/><rect class="ss-wall" x="96" y="44" width="5" height="112" rx="2.5" fill="#2F6FC4"/><rect class="ss-bar" style="animation-delay:.72s" x="120" y="57" width="38" height="9" rx="4.5" fill="#FFFFFF"/><rect class="ss-bar" style="animation-delay:.87s" x="120" y="93" width="28" height="9" rx="4.5" fill="#FFFFFF"/><rect class="ss-bar" style="animation-delay:1.02s" x="120" y="129" width="44" height="9" rx="4.5" fill="#FFFFFF"/></svg><span>StudyScore<small>Trust before you sign</small></span></a>
     <div class="nav-actions">
       <a href="/survey" class="btn btn-dark btn-sm">Rate</a>
       <button type="button" class="nav-burger" id="navBurger" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
@@ -2356,7 +2366,7 @@ h1,h2,h3,p,li,td,th,a,span{overflow-wrap:break-word}
 <footer class="footer">
   <div class="footer-grid">
     <div>
-      <div class="brand">Study<i>[</i>Score<i>]</i></div>
+      <div class="brand" style="display:flex;align-items:center;gap:12px"><img src="/favicon.svg" width="42" height="42" alt="" style="border-radius:8px"><span>StudyScore</span></div>
       <p>Independent rating registry for study-abroad agents in India. Scores from verified student journeys only. Trust before you sign.</p>
       <p>An independent initiative - not affiliated with any education agency or institution.</p>
     </div>
