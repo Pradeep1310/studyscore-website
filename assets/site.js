@@ -376,15 +376,19 @@ function scoreColor(sc) {
   /* Sample A bands: <50 seal, 50-69 marigold (dark for text), 70-84 ink-teal, 85+ verified green */
   return sc >= 85 ? "#177245" : (sc >= 70 ? "#1F6F6B" : (sc >= 50 ? "#1B4F9E" : "#A93420"));
 }
+function scoreBand(sc) { var lo = Math.floor(sc / 10) * 10; return lo + '\u2013' + Math.min(100, lo + 9); }
+function paramBand(avg) { return avg >= 4 ? 'Strong' : (avg >= 3 ? 'Mixed' : 'Weak'); }
 function scoreRing(sc, v, demo) {
   var C = 2 * Math.PI * 52;
-  var off = C * (1 - Math.max(0, Math.min(100, sc)) / 100);
+  var shown = v >= 25 ? sc : (Math.floor(sc / 10) * 10 + 5);
+  var off = C * (1 - Math.max(0, Math.min(100, shown)) / 100);
   var col = scoreColor(sc);
-  return '<div class="ring-wrap"><svg class="ring" viewBox="0 0 124 124" role="img" aria-label="StudyScore ' + sc + ' out of 100">' +
+  var label = v >= 25 ? sc + '<span>/100</span>' : scoreBand(sc);
+  return '<div class="ring-wrap"><svg class="ring" viewBox="0 0 124 124" role="img" aria-label="' + (v >= 25 ? 'StudyScore ' + sc + ' out of 100' : 'Early score band ' + scoreBand(sc)) + '">' +
     '<circle cx="62" cy="62" r="52" fill="none" stroke="#E0D9C8" stroke-width="10"></circle>' +
     '<circle cx="62" cy="62" r="52" fill="none" stroke="' + col + '" stroke-width="10" stroke-linecap="round" transform="rotate(-90 62 62)" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + off.toFixed(1) + '"></circle>' +
-  '</svg><div class="ring-val" style="color:' + col + '">' + sc + '<span>/100</span></div></div>' +
-  '<div class="ring-cap">' + (v >= 25 ? 'StudyScore' : 'Early score') + ' &middot; based on ' + v + (demo ? ' simulated' : ' verified') + ' reviews</div>';
+  '</svg><div class="ring-val" style="color:' + col + '">' + label + '</div></div>' +
+  '<div class="ring-cap">' + (v >= 25 ? 'StudyScore' : 'Early score band') + ' &middot; based on ' + v + (demo ? ' simulated' : ' verified') + ' reviews' + (v >= 25 ? '' : ' &middot; exact score at 25+') + '</div>';
 }
 function tickRow(v) {
   var ticks = '';
@@ -401,8 +405,8 @@ function scoreBlock(agent, scores, demo) {
   if (v >= DISPLAY_FLOOR) {
     var sc = studyScore(e, scores.cGlobal);
     if (sc !== null) {
-      var label = v >= 25 ? 'StudyScore' : 'Early score';
-      return '<div class="score-line"><span class="score-big" style="color:' + scoreColor(sc) + '">' + sc + '</span>' +
+      var label = v >= 25 ? 'StudyScore' : 'Early score band';
+      return '<div class="score-line"><span class="score-big" style="color:' + scoreColor(sc) + '">' + (v >= 25 ? sc : scoreBand(sc)) + '</span>' +
              '<span class="score-sub">' + label + ' &middot; based on ' + v + ' ' + (demo ? 'simulated' : 'verified') + ' reviews</span></div>';
     }
   }
@@ -417,7 +421,7 @@ function scoreBlock(agent, scores, demo) {
    no 'target_university'/'intake_season' column), so the mask derives its
    season tag from the review date. */
 function maskedReviewLabel(survey) {
-  var uni = survey && survey.university ? survey.university : "University withheld";
+  var uni = "University withheld"; /* never publish university: too identifying in small cohorts */
   var when = "";
   if (survey && survey.created_at) {
     var d = new Date(survey.created_at);
@@ -538,16 +542,16 @@ function renderDirectory() {
     grid.removeAttribute('aria-busy');
     grid.innerHTML = list.length
       ? list.map(function (a) { return agentCard(a, scores, 0, data.demo); }).join("")
-      : '<div class="dir-empty"><p>No agencies match that search yet.</p><p style="margin-top:12px;"><a href="/agents">Browse all agents</a> &middot; <a href="/survey">Rate an agent who is not listed</a></p><p style="margin-top:12px;">Run this agency? <a href="#" onclick="openAddAgencyModal();return false;">Add your agency</a> &mdash; free during launch.</p></div>';
+      : '<div class="dir-empty"><p>No agencies match that search yet.</p><p style="margin-top:12px;"><a href="/agents">Browse all agents</a> &middot; <a href="/survey">Rate an agent who is not listed</a></p><p style="margin-top:12px;">Run this agency? <a href="#" onclick="openAddAgencyModal();return false;">Add your agency</a> - free during launch.</p></div>';
   });
 }
 var CHECKLIST_QUESTIONS = [
-  "What is your total fee, in writing — and what is not included?",
+  "What is your total fee, in writing - and what is not included?",
   "Which universities will you apply to for me, and why those?",
-  "Who writes my SOP — me, or you? Will I see every draft?",
+  "Who writes my SOP - me, or you? Will I see every draft?",
   "What happens to my money if my visa is refused?",
   "Will you show me the offer letter and fee receipt directly from the university?",
-  "Who helps me after the visa — accommodation, banking, arrival?",
+  "Who helps me after the visa - accommodation, banking, arrival?",
   "Can I speak to a student you sent last year?"
 ];
 function checklistHtml() {
@@ -559,9 +563,9 @@ function checklistHtml() {
       return '<label class="chk-row"><input type="checkbox" class="chk-item"><span><b>' + (i + 1) + '.</b> ' + esc(q) + '</span></label>';
     }).join("") +
     '<div class="chk-meter" aria-hidden="true"><div class="chk-fill"></div></div>' +
-    '<div class="chk-flag" role="status">Not started — tick what the agent has answered in writing</div>' +
+    '<div class="chk-flag" role="status">Not started - tick what the agent has answered in writing</div>' +
     '<div class="chk-actions">' +
-      '<a class="btn btn-dark btn-sm" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent("Before you pay a study abroad agent, ask these seven questions — studyscore.in/safety-checklist") + '">Share on WhatsApp</a>' +
+      '<a class="btn btn-dark btn-sm" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent("Before you pay a study abroad agent, ask these seven questions - studyscore.in/safety-checklist") + '">Share on WhatsApp</a>' +
       '<button type="button" class="btn btn-line btn-sm" data-chk-copy>Copy the checklist</button>' +
       '<button type="button" class="btn btn-line btn-sm" data-chk-print>Print</button>' +
     '</div><div class="fstatus" data-chk-status role="status"></div>' +
@@ -577,15 +581,15 @@ function initChecklists(root) {
       var pct = items.length ? Math.round(done / items.length * 100) : 0;
       if (fill) fill.style.width = pct + "%";
       if (!flag) return;
-      if (done === 0) { flag.textContent = "Not started — tick what the agent has answered in writing"; flag.className = "chk-flag"; }
-      else if (done < items.length) { flag.textContent = done + " of " + items.length + " answered — keep asking before you pay"; flag.className = "chk-flag risk-mid"; }
-      else { flag.textContent = "All seven answered in writing — now check their StudyScore progress"; flag.className = "chk-flag risk-ok"; }
+      if (done === 0) { flag.textContent = "Not started - tick what the agent has answered in writing"; flag.className = "chk-flag"; }
+      else if (done < items.length) { flag.textContent = done + " of " + items.length + " answered - keep asking before you pay"; flag.className = "chk-flag risk-mid"; }
+      else { flag.textContent = "All seven answered in writing - now check their StudyScore progress"; flag.className = "chk-flag risk-ok"; }
     };
     items.forEach(function (i) { i.addEventListener("change", update); }); update();
     var copy = card.querySelector("[data-chk-copy]"), status = card.querySelector("[data-chk-status]");
     if (copy) copy.addEventListener("click", function () {
       var text = "Before you pay a study abroad agent, ask these seven questions:\n" +
-        CHECKLIST_QUESTIONS.map(function (q, i) { return (i + 1) + ". " + q; }).join("\n") + "\n— studyscore.in/safety-checklist";
+        CHECKLIST_QUESTIONS.map(function (q, i) { return (i + 1) + ". " + q; }).join("\n") + "\n- studyscore.in/safety-checklist";
       var done = function () { if (status) { status.className = "fstatus ok"; status.textContent = "Checklist copied. Share it with your family."; } };
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done).catch(done); else done();
     });
@@ -678,7 +682,7 @@ function metricWidget(label, valueHtml, pending, waitLabel, note) {
            '<svg class="spark" viewBox="0 0 120 26" aria-hidden="true"><line x1="4" y1="20" x2="116" y2="20"></line></svg>' +
            '<div class="mnote">' + esc(note || "") + '</div>';
   } else {
-    body = '<div class="mvalue pending">&mdash;</div>' +
+    body = '<div class="mvalue pending">-</div>' +
            '<svg class="spark" viewBox="0 0 120 26" aria-hidden="true"><line x1="4" y1="20" x2="116" y2="20"></line></svg>' +
            '<div class="track"></div>' +
            '<div class="mwait">' + esc(waitLabel || "Awaiting verified student data") + '</div>' +
@@ -737,6 +741,45 @@ function renderProfile(citySlug, agentSlug) {
       (a.services && a.services.length) ? "Services listed: " + a.services.join(", ") : null,
       cleanSummary(a.summary) ? cleanSummary(a.summary) : null
     ].filter(Boolean);
+    /* Decision summary: strongest/weakest/fee only from real verified
+       data at/above the display floor; otherwise honest unknown. */
+    var PARAM_LABELS = { visa_support: "Visa support", offer_quality: "Offer quality",
+      fee_transparency: "Fee transparency", counselling_quality: "Counselling quality",
+      post_admit_support: "Post-admit support" };
+    var paramAvg = {};
+    if (displayable !== null) {
+      SCORE_WEIGHTS.forEach(function (w) {
+        var vals = surveysForView.filter(function (sv) {
+          return sv.agent_id === a.id && sv[w[0]] != null;
+        }).map(function (sv) { return sv[w[0]]; });
+        if (vals.length) paramAvg[w[0]] = vals.reduce(function (x, y) { return x + y; }, 0) / vals.length;
+      });
+    }
+    var paramKeys = Object.keys(paramAvg).sort(function (x, y) { return paramAvg[y] - paramAvg[x]; });
+    var fmtParam = function (k) { return v >= 25 ? paramAvg[k].toFixed(1) + "/5" : paramBand(paramAvg[k]); };
+    var strongest = paramKeys.length ? PARAM_LABELS[paramKeys[0]] + " (" + fmtParam(paramKeys[0]) + ")" : "Unknown yet";
+    var weakest = paramKeys.length ? PARAM_LABELS[paramKeys[paramKeys.length - 1]] + " (" + fmtParam(paramKeys[paramKeys.length - 1]) + ")" : "Unknown yet";
+    var feeSignal = paramAvg.fee_transparency != null ? fmtParam("fee_transparency") + " from verified students" : "Unknown yet: ask for every fee in writing";
+    var decisionHtml =
+      '<section class="card decision-card" aria-label="Decision summary">' +
+        '<div class="kicker">Decide in 30 seconds</div>' +
+        '<h2 style="margin:4px 0 0;">' + (displayable !== null
+          ? (v >= 25 ? displayable + '/100 &middot; full StudyScore' : scoreBand(displayable) + ' &middot; Early score band') + ' from ' + v + ' verified reviews'
+          : 'Not yet rated &middot; ' + v + ' of 10 verified reviews') + '</h2>' +
+        '<p>Anonymous to the agent and public, verified by StudyScore. The agent sees this same aggregate in the same batch, with no preview or individual detail.</p>' +
+        '<div class="decision-grid">' +
+          '<div><div class="kicker">Strongest</div><p>' + esc(strongest) + '</p></div>' +
+          '<div><div class="kicker">Weakest</div><p>' + esc(weakest) + '</p></div>' +
+          '<div><div class="kicker">Fee transparency</div><p>' + esc(feeSignal) + '</p></div>' +
+        '</div>' +
+        (displayable !== null ? '' : '<p>Nothing here is estimated. Unknown stays unknown until 10 verified reviews publish an Early score. <a href="#profileNotifyForm">Set a score alert</a> and be first to know.</p>') +
+        '<h3>Ask before you pay</h3><ul class="ask-list">' +
+          '<li>What is your total fee, in writing, and what does it exclude?</li>' +
+          '<li>Which universities will you apply to for me, and why those?</li>' +
+          '<li>What happens to my money if the visa is refused?</li>' +
+          '<li>Who exactly will handle my case, and how do I reach them?</li>' +
+        '</ul><p style="margin-top:12px;"><a href="/safety-checklist">Full seven-question checklist</a> &middot; <a href="/trust">How scores are protected</a></p>' +
+      '</section>';
     wrap.innerHTML =
       '<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/agents">Agents</a> / <a href="/agents/' + esc(a.city_slug || "national") + '">' + esc(a.city || "India-wide") + '</a> / <span>' + esc(a.name) + '</span></nav>' +
       '<section class="card pf-hero">' +
@@ -748,7 +791,8 @@ function renderProfile(citySlug, agentSlug) {
         (displayable !== null ? scoreRing(displayable, v, data.demo) : scoreBlock(a, scores, data.demo)) +
         '<div class="chiprow" style="margin:12px 0 8px;">' +
           (a.destinations || []).map(function (d) {
-            if (v < DISPLAY_FLOOR) return '<span class="chip">' + esc(d) + '</span>';
+            var sliceN = data.surveys.filter(function (sv) { return sv.agent_id === a.id && sv.destination === d; }).length;
+            if (v < 25 || sliceN < 10 || (v - sliceN) < 10) return '<span class="chip" title="Destination slice suppressed until slice has 10+ and total 25+">' + esc(d) + '</span>';
             var on = profileDestFilter === d;
             return '<button type="button" class="chip chip-click' + (on ? ' chip-active' : '') + '" data-dest="' + esc(d) + '" title="Filter this profile\'s review statistics by destination">' + esc(d) + (on ? ' &#10005;' : '') + '</button>';
           }).join('') +
@@ -763,12 +807,13 @@ function renderProfile(citySlug, agentSlug) {
         '<div class="claim-left">' +
           '<div>' +
             '<div class="claim-title">Unclaimed &middot; Not yet rated</div>' +
-            '<div class="claim-sub">This profile is unclaimed and not yet rated &mdash; but its score will publish at 10 verified student reviews whether it is claimed or not (full score at 25+). Families can watch this profile and ask to be notified when the score lands. Claim before the first score publishes: get the verified badge, shareable score card and city benchmark, and do not let a competitor in your city be the first claimed profile families see. Claiming is free during launch; agents can pay for tools, never for a score, rank, or review removal.</div>' +
+            '<div class="claim-sub">This profile is unclaimed. Its Early score band will publish in a batch at 10 verified reviews whether claimed or not; exact score only at 25+. Claim for factual profile control, neutral invite-all-students tools and right of reply. You will see the same public aggregate as families, at the same time, never individual reviews or identity. Claiming is free during launch; pays for tools, does not affect score.</div>' +
           '</div>' +
         '</div>' +
         '<button type="button" id="claimBtn" class="btn btn-dark btn-sm btn-claim" style="flex-shrink:0;text-align:center;">Is this your agency? Claim your profile</button>' +
       '</div>' +
 
+      decisionHtml +
       '<div class="pf-grid">' +
         '<div>' +
           '<div class="kicker">StudyScore progress</div>' +
@@ -776,7 +821,7 @@ function renderProfile(citySlug, agentSlug) {
             (displayable !== null
               ? '<p style="font-size:var(--type-small);color:var(--color-text);">' + (v >= 25 ? 'Full StudyScore' : 'Early score') + ' based on ' + v + (data.demo ? ' simulated' : ' verified') + ' reviews.</p>'
               : '<p style="font-size:var(--type-small);color:var(--color-text);">Not yet rated. Progress is shown above; no score is estimated before 10 verified reviews.</p>') +
-            '<p style="font-size:var(--type-body);font-weight:500;color:var(--color-text);margin-top:12px;">What the score measures: visa support (25%), offer quality (25%), fee transparency (20%), counselling quality (15%), and post-admit support (15%). Parameter breakdowns publish with the score &mdash; nothing is estimated before then.</p>' +
+            '<p style="font-size:var(--type-body);font-weight:500;color:var(--color-text);margin-top:12px;">What the score measures: visa support (25%), offer quality (25%), fee transparency (20%), counselling quality (15%), and post-admit support (15%). Parameter breakdowns publish with the score - nothing is estimated before then.</p>' +
             '<p style="margin-top:16px;"><a href="/survey?agent=' + encodeURIComponent(a.slug) + '" class="btn btn-dark btn-sm">Rate this agency</a></p>' +
           '</div>' +
 
@@ -792,7 +837,7 @@ function renderProfile(citySlug, agentSlug) {
             '<div class="card" style="padding:24px;"><div class="kicker">Not known yet</div><ul>' +
               (displayable !== null
                 ? '<li>Parameter detail beyond the published score.</li><li>Whether recent reviews move the score up or down.</li>'
-                : '<li>No verified score yet &mdash; ' + needed + ' more verified review' + (needed === 1 ? '' : 's') + ' needed for an Early score.</li><li>Fee transparency, offer quality and visa support as students experienced them.</li><li>Nothing here is estimated. Unknown stays unknown until students verify it.</li>') +
+                : '<li>No verified score yet - ' + needed + ' more verified review' + (needed === 1 ? '' : 's') + ' needed for an Early score.</li><li>Fee transparency, offer quality and visa support as students experienced them.</li><li>Nothing here is estimated. Unknown stays unknown until students verify it.</li>') +
             '</ul></div>' +
           '</div>' +
           '<div class="card" style="padding:24px;margin-bottom:24px;"><h3 style="margin-top:0;">Be first to know ' + esc(a.name) + '&rsquo;s score</h3>' +
@@ -816,7 +861,7 @@ function renderProfile(citySlug, agentSlug) {
           checklistHtml() +
           '<div class="card lm-card">' +
             '<h3>Free Safety Playbook</h3>' +
-            '<p class="lm-copy">The 2026 Study Abroad Safety Playbook &mdash; 10 checks before you pay any agent. This profile is unclaimed, so StudyScore does not route messages to ' + esc(a.name) + '.</p>' +
+            '<p class="lm-copy">The 2026 Study Abroad Safety Playbook - 10 checks before you pay any agent. This profile is unclaimed, so StudyScore does not route messages to ' + esc(a.name) + '.</p>' +
             '<p style="margin-top:12px;"><a href="' + PLAYBOOK_URL + '" download="studyscore-playbook-2026.pdf" class="btn btn-dark btn-sm">Download the free playbook</a></p>' +
           '</div>' +
         '</aside>' +
@@ -840,10 +885,10 @@ function renderProfile(citySlug, agentSlug) {
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact) && !/^[+]?[0-9][0-9 -]{8,14}$/.test(contact)) {
         setSt("err", "Please enter a valid WhatsApp number or email."); return;
       }
-      if (!sb || SANDBOX) { setSt("ok", "Email " + CONTACT_EMAIL + " and we will add you manually — nothing has been stored yet."); return; }
+      if (!sb || SANDBOX) { setSt("ok", "Email " + CONTACT_EMAIL + " and we will add you manually - nothing has been stored yet."); return; }
       sb.from("score_notifications").insert([{ agent_name: a.name, contact: contact, source_page: profilePathOf(a) }])
         .then(function (res) {
-          if (res.error) { setSt("ok", "Email " + CONTACT_EMAIL + " and we will add you manually — nothing has been stored yet."); return; }
+          if (res.error) { setSt("ok", "Email " + CONTACT_EMAIL + " and we will add you manually - nothing has been stored yet."); return; }
           setSt("ok", "Done. You will be first to know when " + a.name + "'s score publishes."); pnf.reset();
         }).catch(function () { setSt("err", "Could not save just now. Please retry."); });
     });
@@ -859,7 +904,7 @@ function renderProfile(citySlug, agentSlug) {
         renderProfile(citySlug, agentSlug);
       });
     }
-    setMeta(a.name + (a.city && a.name.toLowerCase().indexOf(a.city.toLowerCase()) === -1 ? " " + a.city : "") + " — Student Reviews & StudyScore",
+    setMeta(a.name + (a.city && a.name.toLowerCase().indexOf(a.city.toLowerCase()) === -1 ? " " + a.city : "") + " - Student Reviews & StudyScore",
       "Verified anonymous student reviews for " + a.name + " in " + (a.city || "India") + ". No paid placements. Early scores publish at 10 verified reviews.",
       profilePathOf(a));
     injectSchema(agentSchemaLD(a));
@@ -893,7 +938,7 @@ function claimSaveDraft() {
 function openClaimModal(a) {
   claimAgent = a;
   document.getElementById("claimAgentLine").textContent =
-    "Claiming: " + a.name + (a.city ? " (" + a.city + ")" : "") + " — free during launch";
+    "Claiming: " + a.name + (a.city ? " (" + a.city + ")" : "") + " - free during launch";
   var st = document.getElementById("clStatus");
   st.className = "fstatus"; st.textContent = "";
   claimShowStep(1);
@@ -905,7 +950,7 @@ function openClaimModal(a) {
       document.getElementById("clMobile").value = draft.mobile || "";
       document.getElementById("clVerifyDetail").value = draft.detail || "";
       document.querySelectorAll("input[name=clMethod]").forEach(function (r) { r.checked = r.value === draft.method; });
-      if (draft.email) st.textContent = "Welcome back — your saved progress is restored.";
+      if (draft.email) st.textContent = "Welcome back - your saved progress is restored.";
     } else {
       document.getElementById("clName").value = a.name;
     }
@@ -1177,7 +1222,7 @@ function downscaleImage(file) {
 }
 /* ================= Sprint 2: rating-first survey (SS-09..SS-12) =================
    Rating first, identity last. Steps 1-2 collect no identity detail.
-   Analytics (SS-12): anonymous funnel events only — event name, a random
+   Analytics (SS-12): anonymous funnel events only - event name, a random
    per-page-load session id, agency slug, timestamp. No identity, no free
    text. Events go to dataLayer/console and, when the review_events table
    exists (see supabase/migrations/20261217_sprint2_survey.sql), to
@@ -1292,7 +1337,7 @@ function srvRenderAgentList(filter) {
           '" data-slug="' + esc(a.slug) + '" data-name="' + esc(a.name) + '" data-city="' + esc(a.city || "") + '">' +
           esc(a.name) + (a.city ? ' <small>(' + esc(a.city) + ')</small>' : "") + "</button>";
       }).join("")
-    : '<div class="srv-combo-opt" aria-disabled="true">No match &mdash; use &ldquo;My agent isn&rsquo;t listed&rdquo; below.</div>';
+    : '<div class="srv-combo-opt" aria-disabled="true">No match - use &ldquo;My agent isn&rsquo;t listed&rdquo; below.</div>';
   list.style.display = "";
   srvEl("srvAgentSearch").setAttribute("aria-expanded", "true");
   list.querySelectorAll(".srv-combo-opt[data-id]").forEach(function (b) {
@@ -1365,12 +1410,12 @@ function initSurveyView(preselectSlug) {
     var banner = srvEl("srvVerifiedBanner");
     banner.style.display = "";
     if (/expired|otp_expired/i.test(location.search + location.hash)) {
-      banner.innerHTML = "<b>That verification link has expired.</b> Submit again is not needed &mdash; email <a href=\"mailto:" + CONTACT_EMAIL + "\">" + CONTACT_EMAIL + "</a> and we will send a fresh link, or use Resend after submitting. Your review counts only once verified.";
+      banner.innerHTML = "<b>That verification link has expired.</b> Submit again is not needed - email <a href=\"mailto:" + CONTACT_EMAIL + "\">" + CONTACT_EMAIL + "</a> and we will send a fresh link, or use Resend after submitting. Your review counts only once verified.";
     } else if (/error/i.test(location.search + location.hash)) {
-      banner.innerHTML = "<b>That verification link did not work.</b> It may have expired or already been used. If you already verified, you are done &mdash; tapping again changes nothing. Otherwise email <a href=\"mailto:" + CONTACT_EMAIL + "\">" + CONTACT_EMAIL + "</a> for a fresh link.";
+      banner.innerHTML = "<b>That verification link did not work.</b> It may have expired or already been used. If you already verified, you are done - tapping again changes nothing. Otherwise email <a href=\"mailto:" + CONTACT_EMAIL + "\">" + CONTACT_EMAIL + "</a> for a fresh link.";
     } else {
       trackEvent("email_verified", {});
-      banner.innerHTML = "<b>Email verified.</b> Thank you &mdash; once moderation checks pass, your review counts toward the agency&rsquo;s StudyScore. Early scores publish at 10 verified reviews. Already verified earlier? Then this tap changed nothing, which is exactly right.";
+      banner.innerHTML = "<b>Email verified.</b> Thank you - once moderation checks pass, your review counts toward the agency&rsquo;s StudyScore. Early scores publish at 10 verified reviews. Already verified earlier? Then this tap changed nothing, which is exactly right.";
     }
   }
 }
@@ -1410,6 +1455,7 @@ function submitSurvey() {
   }
   var email = srvEl("srvStudentEmail").value.trim();
   if (!/^\S+@\S+\.\S+$/.test(email)) { srvError("Please enter a valid email address \u2014 it is used only to verify your review.", "srvStudentEmail"); return; }
+  if (!srvEl("srvConsentVerify").checked || !srvEl("srvConsentAggregate").checked) { srvError("Please tick both consent boxes: verify me, and include me in aggregates. Verbatim publication is optional and separate."); return; }
   if (!srvEl("srvHonest").checked) { srvError("Please confirm this is your own honest experience."); return; }
   var fileInput = srvEl("srvFile");
   var file = fileInput.files && fileInput.files[0] ? fileInput.files[0] : null;
@@ -1491,6 +1537,9 @@ function submitSurvey() {
       watch_out_for: watchOut,
       student_whatsapp: srvEl("srvWhatsapp").value.trim() || null,
       notify_on_publish: notify,
+      consent_verify: srvEl("srvConsentVerify").checked,
+      consent_aggregate: srvEl("srvConsentAggregate").checked,
+      consent_verbatim: srvEl("srvConsentVerbatim").checked,
       verification_token: verificationToken,
       moderation_status: "pending",
       velocity_flag: guard.velocity,
@@ -1509,6 +1558,8 @@ function submitSurvey() {
       journey_stage: full.journey_stage, recommend_sibling: full.recommend_sibling,
       what_went_well: wentWell, watch_out_for: watchOut,
       notify_on_publish: notify, verification_token: verificationToken,
+      consent_verify: true, consent_aggregate: true,
+      consent_verbatim: srvEl("srvConsentVerbatim").checked,
       velocity_flag: guard.velocity
     };
     var legacy = Object.assign({}, base, {
@@ -1584,7 +1635,7 @@ function srvShowThanks(info) {
   }
   srvEl("srvThanksCopy").textContent = copy;
   srvEl("srvThanksProgress").innerHTML = x >= DISPLAY_FLOOR
-    ? '<div class="progress-label">' + esc(info.agencyName) + ' has ' + x + ' verified reviews &mdash; its ' +
+    ? '<div class="progress-label">' + esc(info.agencyName) + ' has ' + x + ' verified reviews - its ' +
       (x >= 25 ? 'StudyScore' : 'Early score') + ' is published in the directory.</div>'
     : progressHtml(x, false);
   srvEl("srvThanksNotify").textContent = info.notify
@@ -1778,7 +1829,9 @@ function initLeadMagnet(container, sfx, sourcePage, agencyName) {
    Strict null-guards everywhere; on empty datasets or network faults the UI
    falls back to a single validation notice instead of breaking. */
 var blogCache = { rows: null, ts: 0 };
-var BLOG_FALLBACK = '<div class="blog-empty">No reports published yet.</div>';
+var BLOG_FALLBACK = '<article class="card card-hover blog-card"><span class="bmeta">Guide</span><h3>How to check if a study abroad agent is genuine</h3><p>Separate a real consultant from a sales operation, before you pay.</p><a class="view-link" href="/blog-how-to-check-study-abroad-agent-genuine.html">Read the guide</a></article>' +
+  '<article class="card card-hover blog-card"><span class="bmeta">Checklist</span><h3>Before you pay: seven questions to ask</h3><p>Pin fees, offers, refunds and support down in writing.</p><a class="view-link" href="/safety-checklist">Use the safety checklist</a></article>' +
+  '<article class="card card-hover blog-card"><span class="bmeta">Methodology</span><h3>How StudyScore scores work</h3><p>Five parameters, verification, and the 10-review threshold.</p><a class="view-link" href="/how-it-works">Read the methodology</a></article>';
 
 function fetchBlogs(force) {
   var now = Date.now();
@@ -2088,27 +2141,29 @@ function closeAllModals() {
    (#/agents, /?verified=1#/survey, #about) are rewritten in place to
    clean paths, preserving query parameters such as ?verified=1. */
 var ROUTE_META = {
-  "": ["StudyScore — India's First Independent Rating for Study Abroad Agents | Trust Before You Sign",
-       "India's first independent, student-powered rating system for study abroad agents. Verified anonymous reviews. Trust before you sign.", "/"],
-  "agents": ["Study Abroad Agents in India — Verified Student Reviews | StudyScore",
+  "": ["StudyScore - Independent Rating Registry for Study Abroad Agents | Trust Before You Sign",
+       "Independent rating registry for study abroad agents. Verified anonymous reviews. Trust before you sign.", "/"],
+  "agents": ["Study Abroad Agents in India - Verified Student Reviews | StudyScore",
        "Check study abroad agents in India before you sign. Verified anonymous student reviews, no paid placements. Early scores publish at 10 verified reviews.", "/agents"],
-  "survey": ["Rate Your Study Abroad Agent — Anonymous, 3 Minutes | StudyScore",
+  "survey": ["Rate Your Study Abroad Agent - Anonymous, 3 Minutes | StudyScore",
        "Rate your study abroad agent anonymously in 3 minutes. You rate first; email only at the end to verify. Help future students check before they sign.", "/survey"],
-  "how-it-works": ["How StudyScore Works — Methodology | StudyScore",
+  "how-it-works": ["How StudyScore Works - Methodology | StudyScore",
        "How a StudyScore is produced: five weighted parameters, email verification, Early scores at 10 verified reviews, full scores at 25+.", "/how-it-works"],
-  "about": ["About StudyScore — Why We Exist | StudyScore",
+  "about": ["About StudyScore - Why We Exist | StudyScore",
        "StudyScore was founded to give Indian families independent data on study abroad agents. What we will never do: sell rankings or student data.", "/about"],
-  "for-agents": ["For Agents — Claim Your Free Profile | StudyScore",
-       "Good agents deserve to be found. Claiming is free during launch. Agents pay for tools, never for scores, rankings, or review removal.", "/for-agents"],
-  "faq": ["FAQ — Anonymous Reviews, Scores and Independence | StudyScore",
+  "for-agents": ["For Agents - Claim Your Free Profile | StudyScore",
+       "Claim the file before the evidence does. Claiming is free during launch. Agents pay for tools, never for scores, rankings, or review removal.", "/for-agents"],
+  "faq": ["FAQ - Anonymous Reviews, Scores and Independence | StudyScore",
        "Is it really anonymous? Why no score yet? Can agents pay for a better score? Answers for students, parents, and agents.", "/faq"],
-  "independence": ["Independence Policy — What Money Can't Buy | StudyScore",
+  "trust": ["Trust and Integrity - How StudyScore Protects the Score | StudyScore",
+       "Verification, anti-gaming guards, disputes, grievance route, independence rules, thresholds and weights. How StudyScore protects every score.", "/trust"],
+  "independence": ["Independence Policy - What Money Can't Buy | StudyScore",
        "How StudyScore makes money and what money can't buy. Agents pay for tools, never for scores. Student data is never sold.", "/independence"],
-  "safety-checklist": ["Free Safety Checklist — Before You Sign With an Agent | StudyScore",
+  "safety-checklist": ["Free Safety Checklist - Before You Sign With an Agent | StudyScore",
        "Tick each item you have personally verified before signing or paying any fee. Free, ungated checklist and playbook.", "/safety-checklist"],
   "privacy": ["Privacy Policy | StudyScore", "What StudyScore collects, why, and how reviewer identity is protected.", "/privacy"],
   "terms": ["Terms of Use | StudyScore", "Terms for using StudyScore, provisional profiles, scores, and survey submissions.", "/terms"],
-  "blog": ["Global Intel — City Intelligence Reports | StudyScore", "Regional updates and industry news for students and families evaluating study abroad consultancies.", "/blog"],
+  "blog": ["Global Intel - City Intelligence Reports | StudyScore", "Regional updates and industry news for students and families evaluating study abroad consultancies.", "/blog"],
   "events": ["Global Immigration & Education Events | StudyScore", "Education and immigration events ledger.", "/events"]
 };
 function setMeta(title, desc, path) {
@@ -2179,7 +2234,7 @@ function renderCity(citySlug) {
     var national = String(citySlug || "").toLowerCase() === "national";
     document.getElementById("cityTitle").textContent = national
       ? "National study abroad agents in India" : "Study abroad agents in " + city;
-    setMeta((national ? "National Study Abroad Agents in India" : "Study Abroad Agents in " + city) + " — Verified Student Reviews | StudyScore",
+    setMeta((national ? "National Study Abroad Agents in India" : "Study Abroad Agents in " + city) + " - Verified Student Reviews | StudyScore",
       "Check " + (national ? "national study abroad agents in India" : "study abroad agents in " + city) + " before you sign. Verified anonymous student reviews, no paid placements. Early scores publish at 10 verified reviews.",
       "/agents/" + citySlug);
     var scores = computeScores(data.surveys);
@@ -2235,6 +2290,8 @@ function router() {
     activate("view-for-agents"); routeMeta("for-agents"); injectSchema(null);
   } else if (parts[0] === "faq") {
     activate("view-faq"); routeMeta("faq"); injectSchema(null);
+  } else if (parts[0] === "trust") {
+    activate("view-trust"); routeMeta("trust"); injectSchema(null);
   } else if (parts[0] === "independence") {
     activate("view-independence"); routeMeta("independence"); injectSchema(null);
   } else if (parts[0] === "safety-checklist") {
@@ -2328,7 +2385,7 @@ document.addEventListener("DOMContentLoaded", function () {
       var cityRow = function (c) {
         return '<a class="city-row" href="/agents/' + esc(c.slug) + '"><span><b>' + esc(c.name) + '</b><br><span class="cr-meta">' +
           c.n + (c.n === 1 ? ' agent' : ' agents') + ' listed &middot; ' + c.reviews + ' verified reviews</span></span>' +
-          '<span class="cr-meta">' + (c.closest >= 10 ? 'First Early score published' : c.closest > 0 ? 'Closest agent ' + c.closest + ' of 10' : 'Race open \u2014 first to 10 publishes') + '</span>' +
+          '<span class="cr-meta">' + (c.closest >= 10 ? 'First Early score published' : c.closest > 0 ? 'Closest agent ' + c.closest + ' of 10' : 'Threshold open \u2014 first to 10 publishes') + '</span>' +
           tickRow(Math.min(c.closest, 10)) + '<span class="cr-go">View agents &#8594;</span></a>';
       };
       var realCities = cities.filter(function (c) { return c.slug !== "national" && c.slug !== "other"; });
@@ -2350,13 +2407,13 @@ document.addEventListener("DOMContentLoaded", function () {
     var scoreList = document.getElementById("scoreList");
     if (scoreList) {
       scoreList.removeAttribute("aria-busy"); scoreList.innerHTML = cities.slice(0, 4).map(function (c) {
-        return '<li><b>' + esc(c.name) + '</b><span>' + c.n + ' agents listed<br>' + (c.closest > 0 ? 'Closest agent: ' + c.closest + ' of 10 verified reviews' : 'Race open \u2014 first to 10 publishes') + '</span></li>';
+        return '<li><b>' + esc(c.name) + '</b><span>' + c.n + ' agents listed<br>' + (c.closest > 0 ? 'Closest agent: ' + c.closest + ' of 10 verified reviews' : 'Threshold open \u2014 first to 10 publishes') + '</span></li>';
       }).join("");
       var note = document.getElementById("scoreNote");
       var top = cities[0];
       if (note && top) note.textContent = top.closest > 0
         ? top.name + " is closest to a first Early score. Your verified review could help publish it."
-        : "Reviews are being collected now. Your verified review could help publish the first score in your city.";
+        : "Reviews are being collected now. A rating publishes only at 10 verified reviews. Until then the file says not yet rated.";
     }
   }).catch(function () {});
   var homeChk = document.getElementById("homeChecklistMount");
@@ -2373,7 +2430,7 @@ document.addEventListener("DOMContentLoaded", function () {
       setSt("err", "Please enter a valid WhatsApp number or email."); return;
     }
     var staged = function () {
-      setSt("ok", "Notify-me opens with the first scores. Email " + CONTACT_EMAIL + " with \"" + agent + "\" and we will add you manually — nothing has been stored yet.");
+      setSt("ok", "Notify-me opens with the first scores. Email " + CONTACT_EMAIL + " with \"" + agent + "\" and we will add you manually - nothing has been stored yet.");
     };
     if (!sb || SANDBOX) { staged(); return; }
     /* score_notifications migration ships with this design; until it is
