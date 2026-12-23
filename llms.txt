@@ -1,13 +1,13 @@
 # StudyScore
 
-> India's first independent, student-powered rating system for study abroad
-> agents and overseas education consultants. Tagline: Trust Before You Sign.
+> Independent rating registry for study abroad agents and overseas
+> education consultants in India. Tagline: Trust Before You Sign.
 > Verified, anonymous student reviews. No paid rankings, ever.
 
 ## How scoring works
 - Five parameters: Visa support 25%, offer quality 25%, fee transparency 20%, counselling quality 15%, post-admit support 15%.
 - Early score publishes at 10 verified reviews; full StudyScore at 25+.
-  Below 10, no score is shown — only honest progress. Review count is
+  Below 10, no score is shown - only honest progress. Review count is
   always shown beside any score.
 - Agents may pay for tools (claimed profile, analytics), never for score,
   rank, reviews, or review removal. Reviewer identities are never shared

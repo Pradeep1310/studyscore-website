@@ -23,21 +23,23 @@ CITY_LABEL = {"national": "India-wide", "new-delhi": "New Delhi",
               "bengaluru": "Bengaluru"}
 
 META = {
- "agents": ("Study Abroad Agents in India — Verified Student Reviews | StudyScore",
+ "agents": ("Study Abroad Agents in India - Verified Student Reviews | StudyScore",
    "Check study abroad agents in India before you sign. Verified anonymous student reviews, no paid placements. Early scores publish at 10 verified reviews.", "view-agents"),
- "survey": ("Rate Your Study Abroad Agent — Anonymous, 3 Minutes | StudyScore",
+ "survey": ("Rate Your Study Abroad Agent - Anonymous, 3 Minutes | StudyScore",
    "Rate your study abroad agent anonymously in 3 minutes. You rate first; email only at the end to verify. Help future students check before they sign.", "view-survey"),
- "how-it-works": ("How StudyScore Works — Methodology | StudyScore",
+ "how-it-works": ("How StudyScore Works - Methodology | StudyScore",
    "How a StudyScore is produced: five weighted parameters, email verification, Early scores at 10 verified reviews, full scores at 25+.", "view-methodology"),
- "about": ("About StudyScore — Why We Exist | StudyScore",
+ "about": ("About StudyScore - Why We Exist | StudyScore",
    "StudyScore was founded to give Indian families independent data on study abroad agents. What we will never do: sell rankings or student data.", "view-about"),
- "for-agents": ("For Agents — Claim Your Free Profile | StudyScore",
+ "for-agents": ("For Agents - Claim Your Free Profile | StudyScore",
    "Good agents deserve to be found. Claiming is free during launch. Agents pay for tools, never for scores, rankings, or review removal.", "view-for-agents"),
- "faq": ("FAQ — Anonymous Reviews, Scores and Independence | StudyScore",
+ "faq": ("FAQ - Anonymous Reviews, Scores and Independence | StudyScore",
    "Is it really anonymous? Why no score yet? Can agents pay for a better score? Answers for students, parents, and agents.", "view-faq"),
- "independence": ("Independence Policy — What Money Can't Buy | StudyScore",
+ "trust": ("Trust and Integrity - How StudyScore Protects the Score | StudyScore",
+   "Verification, anti-gaming guards, disputes, grievance route, independence rules, thresholds and weights.", "view-trust"),
+ "independence": ("Independence Policy - What Money Can't Buy | StudyScore",
    "How StudyScore makes money and what money can't buy. Agents pay for tools, never for scores. Student data is never sold.", "view-independence"),
- "safety-checklist": ("Free Safety Checklist — Before You Sign With an Agent | StudyScore",
+ "safety-checklist": ("Free Safety Checklist - Before You Sign With an Agent | StudyScore",
    "Tick each item you have personally verified before signing or paying any fee. Free, ungated checklist and playbook.", "view-safety"),
  "privacy": ("Privacy Policy | StudyScore",
    "What StudyScore collects, why, and how reviewer identity is protected.", "view-privacy"),
@@ -59,7 +61,7 @@ def agent_list_html(agents):
     items = "".join(
         f'<article class="card pcard"><h3><a href="/agents/{a["city"]}/{a["slug"]}">'
         f'{esc(a["name"])}</a></h3><p>{esc(city_label(a["city"]))} &middot; '
-        f'No score yet &mdash; Early score publishes at 10 verified reviews.</p>'
+        f'No score yet - Early band publishes at 10 verified reviews.</p>'
         f'<a class="view-link" href="/agents/{a["city"]}/{a["slug"]}">View profile &#8594;</a></article>'
         for a in agents)
     return f'<div class="agents-grid">{items}</div>'
@@ -143,7 +145,7 @@ def main():
             label = city_label(city)
             national = city == "national"
             title = (f"{'National Study Abroad Agents in India' if national else 'Study Abroad Agents in ' + label}"
-                     " — Verified Student Reviews | StudyScore")
+                     " - Verified Student Reviews | StudyScore")
             desc = (f"Study abroad agents in {label}: {len(lst)} listed on StudyScore. "
                     "Verified anonymous student reviews, no paid placements. "
                     "Scores publish at 10 verified reviews per agent.")
@@ -162,7 +164,7 @@ def main():
         elif len(parts) == 3 and parts[0] == "agents":
             city, slug = parts[1], parts[2]
             name, label = agent_name(slug), city_label(city)
-            title = f"{name}, {label} — Reviews & Score Progress | StudyScore"
+            title = f"{name}, {label} - Reviews & Score Progress | StudyScore"
             desc = (f"Check {name} in {label} before you sign. No score yet: "
                     "StudyScore publishes an Early score at 10 verified student "
                     "reviews and a full score at 25+. No paid placements.")
@@ -172,6 +174,19 @@ def main():
                 f'<h1>{esc(name)}</h1>'
                 f'<p class="lede">Study abroad agent listed in {esc(label)} on StudyScore, '
                 "India's independent, student-powered rating system for study abroad agents.</p></div>"
+                '<section class="card decision-card"><div class="kicker">Decide in 30 seconds</div>'
+                '<h2>Not yet rated</h2>'
+                '<div class="decision-grid">'
+                '<div><div class="kicker">Strongest</div><p>Unknown yet</p></div>'
+                '<div><div class="kicker">Weakest</div><p>Unknown yet</p></div>'
+                '<div><div class="kicker">Fee transparency</div><p>Unknown yet: ask for every fee in writing</p></div></div>'
+                '<h3>Ask before you pay</h3><ul class="ask-list">'
+                '<li>What is your total fee, in writing, and what does it exclude?</li>'
+                '<li>Which universities will you apply to for me, and why those?</li>'
+                '<li>What happens to my money if the visa is refused?</li>'
+                '<li>Who exactly will handle my case, and how do I reach them?</li></ul>'
+                f'<p><a href="/safety-checklist">Full seven-question checklist</a> &middot; '
+                '<a href="/trust">How scores are protected</a></p></section>'
                 '<section class="card"><h2>No score yet</h2>'
                 "<p>This profile has no published score. StudyScore never publishes "
                 "estimated or invented figures: an <b>Early score</b> publishes at "
@@ -205,20 +220,21 @@ def main():
         for c, v in sorted(cities.items()))
     (ROOT / "llms.txt").write_text(f"""# StudyScore
 
-> India's first independent, student-powered rating system for study abroad
-> agents and overseas education consultants. Tagline: Trust Before You Sign.
+> Independent rating registry for study abroad agents and overseas
+> education consultants in India. Tagline: Trust Before You Sign.
 > Verified, anonymous student reviews. No paid rankings, ever.
 
 ## How scoring works
 - Five parameters: {WEIGHTS}
 - Early score publishes at 10 verified reviews; full StudyScore at 25+.
-  Below 10, no score is shown — only honest progress. Review count is
+  Below 10, no score is shown - only honest progress. Review count is
   always shown beside any score.
 - Agents may pay for tools (claimed profile, analytics), never for score,
   rank, reviews, or review removal. Reviewer identities are never shared
   with agents; student data is never sold.
 - Methodology: {SITE}/how-it-works
 - Independence policy: {SITE}/independence
+- Trust and integrity: {SITE}/trust
 
 ## Directory
 - {len(agents)} agents listed across {len(cities)} cities: {SITE}/agents
