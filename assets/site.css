@@ -1463,3 +1463,12 @@ h1,h2,h3,p,li,td,th,a,span{overflow-wrap:break-word}
   .topbar-inner{padding:8px 16px}
   .facts div{min-width:42%}
 }
+
+/* Approved A1 Premium Firewall logo (23 Dec 2026): anonymous student
+   dots, single blue wall, public score bars. Animates once on load. */
+.ss-logo{width:42px;height:42px;flex:0 0 auto;display:block}
+.ss-logo .ss-dot{opacity:0;animation:ssFade .55s ease forwards}
+.ss-logo .ss-wall{transform-origin:100px 44px;transform:scaleY(0);animation:ssWall .85s cubic-bezier(.22,1,.36,1) .35s forwards}
+.ss-logo .ss-bar{transform-origin:120px 0;transform:scaleX(0);animation:ssBar .65s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes ssFade{to{opacity:1}}@keyframes ssWall{to{transform:scaleY(1)}}@keyframes ssBar{to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){.ss-logo *{animation:none!important;opacity:1!important;transform:none!important}}
